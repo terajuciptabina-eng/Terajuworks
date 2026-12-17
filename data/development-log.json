@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261217-e5d3bc9",
+    "date": "2026-12-17",
+    "title": "ci: rebase import before push to avoid concurrent workflow conflicts",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "ci: rebase import before push to avoid concurrent workflow conflicts",
+    "details": "Automatic entry from commit e5d3bc9. Changed files: .github/workflows/import-terajuworks.yml.",
+    "commit": "e5d3bc9ccac62252272551d37926ff25d258c4a8",
+    "updatedAt": "2026-12-17T05:55:12.766Z"
+  },
+  {
     "id": "DEV-20261217-c7c8c18",
     "date": "2026-12-17",
     "title": "pages: publish TerajuWorks entry point at domain root",
