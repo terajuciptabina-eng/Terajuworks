@@ -53,8 +53,15 @@ jobs:
           cp "$SOURCE_DIR/package.json" ./package.json
           touch .nojekyll
 
-          # Corporate root pages and CNAME are intentionally left untouched.
-          test -f TerajuWorks/index.html
+          # Publish the existing app entry point at the domain root.
+          # Keep the nested source tree intact; copy its sibling assets/pages unchanged.
+          rsync -a --exclude='index.html' "$SOURCE_DIR/TerajuWorks/" ./
+          cp "$SOURCE_DIR/TerajuWorks/index.html" ./index.html
+
+          # Preserve the custom domain and verify the root entry point.
+          test -f CNAME
+          test -f index.html
+          test -f api/auth.js
           test -f api/auth.js
           test -f api/project-control.js
 
