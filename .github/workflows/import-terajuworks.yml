@@ -59,6 +59,22 @@ jobs:
           rsync -a --exclude='index.html' "$SOURCE_DIR/TerajuWorks/" ./
           cp "$SOURCE_DIR/TerajuWorks/index.html" ./index.html
 
+          # Keep the legacy nested entry URL from becoming a second public landing URL.
+          cat > ./TerajuWorks/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <link rel="canonical" href="https://terajuworks.hellogomogie.com/">
+            <meta http-equiv="refresh" content="0;url=https://terajuworks.hellogomogie.com/">
+            <title>TERAJUWORKS</title>
+            <script>window.location.replace("https://terajuworks.hellogomogie.com/");</script>
+          </head>
+          <body><p>Redirecting to <a href="https://terajuworks.hellogomogie.com/">TERAJUWORKS</a>…</p></body>
+          </html>
+          EOF
+
           # Preserve the custom domain and verify the root entry point.
           test -f CNAME
           test -f index.html
