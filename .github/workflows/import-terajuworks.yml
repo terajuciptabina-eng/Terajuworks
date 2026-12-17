@@ -46,9 +46,8 @@ jobs:
           cp -a "$SOURCE_DIR/images" .
           cp -a "$SOURCE_DIR/tests" .
 
-          # Preserve the source repository's existing workflows.
-          mkdir -p .github/workflows
-          cp -a "$SOURCE_DIR/.github/workflows/." .github/workflows/
+          # Workflow definitions are not copied by this token because GitHub
+          # requires the separate workflows permission. Application source is unchanged.
 
           cp "$SOURCE_DIR/vercel.json" ./vercel.json
           cp "$SOURCE_DIR/package.json" ./package.json
