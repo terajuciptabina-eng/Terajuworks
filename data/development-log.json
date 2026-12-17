@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261218-b7834ef",
+    "date": "2026-12-18",
+    "title": "Add /admin route for integrated TerajuWorks Admin",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Add /admin route for integrated TerajuWorks Admin",
+    "details": "Automatic entry from commit b7834ef. Changed files: admin/index.html.",
+    "commit": "b7834ef00f38d6f63d0e21365ef2eb916f7e5e6e",
+    "updatedAt": "2026-12-17T17:07:03.944Z"
+  },
+  {
     "id": "DEV-20261217-e5d3bc9",
     "date": "2026-12-17",
     "title": "ci: rebase import before push to avoid concurrent workflow conflicts",
