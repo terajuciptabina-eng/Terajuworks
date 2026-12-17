@@ -209,6 +209,17 @@
     "updatedAt": "2026-12-17T05:57:47.245Z"
   },
   {
+    "id": "DEV-20261217-2906af0",
+    "date": "2026-12-17",
+    "title": "chore: remove legacy import workflow and keep TerajuWorks repository independent",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "chore: remove legacy import workflow and keep TerajuWorks repository independent",
+    "details": "Automatic entry from commit 2906af0. Changed files: .github/workflows/import-terajuworks.yml.",
+    "commit": "2906af0ec3eb20b394d4647dabb4f9ccb14c5d34",
+    "updatedAt": "2026-12-17T11:47:25.658Z"
+  },
+  {
     "id": "DEV-20261217-2657681",
     "date": "2026-12-17",
     "title": "chore: preserve original TerajuWorks workflow",
