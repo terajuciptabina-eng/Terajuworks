@@ -132,6 +132,17 @@
     "updatedAt": "2026-12-17T05:49:17.630Z"
   },
   {
+    "id": "DEV-20261217-6d781d2",
+    "date": "2026-12-17",
+    "title": "fix(terajuworks): update quotation footer workspace URL",
+    "module": "RenovationPlanner",
+    "status": "Completed",
+    "summary": "fix(terajuworks): update quotation footer workspace URL",
+    "details": "Automatic entry from commit 6d781d2. Changed files: TerajuWorks/renovationplanner-v2.html.",
+    "commit": "6d781d242752693d33b401b22e255dbec300ab89",
+    "updatedAt": "2026-12-17T11:39:28.129Z"
+  },
+  {
     "id": "DEV-20261217-6c50588",
     "date": "2026-12-17",
     "title": "pages: serve TerajuWorks at custom domain root",
