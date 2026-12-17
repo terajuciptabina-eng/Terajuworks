@@ -39,7 +39,7 @@ jobs:
           test -d "$SOURCE_DIR/tests"
 
           # Copy the application and its supporting source without editing its contents.
-          rm -rf TerajuWorks api data images tests
+          rm -rf TerajuWorks api images tests
           cp -a "$SOURCE_DIR/TerajuWorks" .
           cp -a "$SOURCE_DIR/api" .
           mkdir -p data
@@ -81,5 +81,5 @@ jobs:
           # Retry-safe push: preserve concurrent commits by rebasing with the imported
           # source tree taking precedence only where the import intentionally updates files.
           git fetch origin main
-          git rebase -X theirs origin/main
+          git rebase origin/main
           git push origin HEAD:main
