@@ -88,6 +88,17 @@
     "updatedAt": "2026-12-17T05:04:58.817Z"
   },
   {
+    "id": "DEV-20261217-b63042f",
+    "date": "2026-12-17",
+    "title": "fix(cors): sync TerajuWorks allowed production origin",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix(cors): sync TerajuWorks allowed production origin",
+    "details": "Automatic entry from commit b63042f. Changed files: api/cors.js.",
+    "commit": "b63042fa3ad25c9a1a83f2a188acd4d467df6356",
+    "updatedAt": "2026-12-17T11:46:05.850Z"
+  },
+  {
     "id": "DEV-20261217-a8d9a94",
     "date": "2026-12-17",
     "title": "Create temporary homeowner account HME-20261217-LVVY",
