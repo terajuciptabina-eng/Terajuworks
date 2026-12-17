@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-17T05:55:12.766Z"
   },
   {
+    "id": "DEV-20261217-d960d4c",
+    "date": "2026-12-17",
+    "title": "test(cors): cover separated TerajuWorks frontend",
+    "module": "General",
+    "status": "Completed",
+    "summary": "test(cors): cover separated TerajuWorks frontend",
+    "details": "Automatic entry from commit d960d4c. Changed files: tests/cors-origin.test.js.",
+    "commit": "d960d4cd8dde31a2b82beba1baf183233f246c3c",
+    "updatedAt": "2026-12-17T11:40:44.762Z"
+  },
+  {
     "id": "DEV-20261217-cf3c6fa",
     "date": "2026-12-17",
     "title": "fix(terajuworks): update quotation footer workspace URL",
