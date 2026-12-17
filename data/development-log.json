@@ -22,6 +22,17 @@
     "updatedAt": "2026-12-17T05:54:23.289Z"
   },
   {
+    "id": "DEV-20261217-c60511d",
+    "date": "2026-12-17",
+    "title": "fix(terajuworks): update signup links for new domain",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix(terajuworks): update signup links for new domain",
+    "details": "Automatic entry from commit c60511d. Changed files: TerajuWorks/auth-github.js.",
+    "commit": "c60511d3cb340469cbcd5aa38440091a5d2b14fb",
+    "updatedAt": "2026-12-17T11:37:13.813Z"
+  },
+  {
     "id": "DEV-20261217-c04c204",
     "date": "2026-12-17",
     "title": "Create CNAME",
