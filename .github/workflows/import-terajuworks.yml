@@ -30,7 +30,7 @@ jobs:
             https://api.github.com/repos/terajuciptabina-eng/terajuciptabina/tarball/main \
             -o /tmp/terajuworks-source/source.tar.gz
           tar -xzf /tmp/terajuworks-source/source.tar.gz -C /tmp/terajuworks-source
-          SOURCE_DIR="$(printf '%s\n' /tmp/terajuworks-source/* | sed -n '1p')"
+          SOURCE_DIR="$(find /tmp/terajuworks-source -mindepth 1 -maxdepth 1 -type d -print -quit)"
 
           test -d "$SOURCE_DIR/TerajuWorks"
           test -d "$SOURCE_DIR/api"
