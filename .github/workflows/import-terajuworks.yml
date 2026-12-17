@@ -77,4 +77,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore: import TerajuWorks from source repository"
+          # Rebase on commits created by concurrent repository workflows.
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
