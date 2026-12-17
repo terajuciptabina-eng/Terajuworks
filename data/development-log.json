@@ -99,6 +99,17 @@
     "updatedAt": "2026-12-17T05:49:17.630Z"
   },
   {
+    "id": "DEV-20261217-6c50588",
+    "date": "2026-12-17",
+    "title": "pages: serve TerajuWorks at custom domain root",
+    "module": "General",
+    "status": "Completed",
+    "summary": "pages: serve TerajuWorks at custom domain root",
+    "details": "Automatic entry from commit 6c50588. Changed files: index.html.",
+    "commit": "6c50588a8fd1f33efd18ce2014bd5e7ae9713d7f",
+    "updatedAt": "2026-12-17T05:55:32.220Z"
+  },
+  {
     "id": "DEV-20261217-2657681",
     "date": "2026-12-17",
     "title": "chore: preserve original TerajuWorks workflow",
