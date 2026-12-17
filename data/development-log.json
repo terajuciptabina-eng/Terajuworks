@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261217-c7c8c18",
+    "date": "2026-12-17",
+    "title": "pages: publish TerajuWorks entry point at domain root",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "pages: publish TerajuWorks entry point at domain root",
+    "details": "Automatic entry from commit c7c8c18. Changed files: .github/workflows/import-terajuworks.yml.",
+    "commit": "c7c8c181f5c1423f8d5014200ec9c53828f83f4d",
+    "updatedAt": "2026-12-17T05:54:23.289Z"
+  },
+  {
     "id": "DEV-20261217-c04c204",
     "date": "2026-12-17",
     "title": "Create CNAME",
