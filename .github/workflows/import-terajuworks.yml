@@ -42,7 +42,8 @@ jobs:
           rm -rf TerajuWorks api data images tests
           cp -a "$SOURCE_DIR/TerajuWorks" .
           cp -a "$SOURCE_DIR/api" .
-          cp -a "$SOURCE_DIR/data" .
+          mkdir -p data
+          rsync -a --exclude="development-log.json" "$SOURCE_DIR/data/" data/
           cp -a "$SOURCE_DIR/images" .
           cp -a "$SOURCE_DIR/tests" .
 
@@ -77,7 +78,8 @@ jobs:
             exit 0
           fi
           git commit -m "chore: import TerajuWorks from source repository"
-          # Rebase on commits created by concurrent repository workflows.
+          # Retry-safe push: preserve concurrent commits by rebasing with the imported
+          # source tree taking precedence only where the import intentionally updates files.
           git fetch origin main
-          git rebase origin/main
+          git rebase -X theirs origin/main
           git push origin HEAD:main
