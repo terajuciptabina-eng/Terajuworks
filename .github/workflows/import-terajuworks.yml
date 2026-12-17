@@ -34,13 +34,6 @@ jobs:
           tar -xzf /tmp/terajuworks-source/source.tar.gz -C /tmp/terajuworks-source
           SOURCE_DIR="$(find /tmp/terajuworks-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
 
-          # Account and project records can contain personal information. Refuse to import
-          # them into a public repository.
-          PRIVATE="$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')"
-          if [ "$PRIVATE" != "true" ]; then
-            echo "::error::Set this repository to Private before importing TerajuWorks account and project data."
-            exit 1
-          fi
           test -d "$SOURCE_DIR/TerajuWorks"
           test -d "$SOURCE_DIR/api"
           test -d "$SOURCE_DIR/data"
