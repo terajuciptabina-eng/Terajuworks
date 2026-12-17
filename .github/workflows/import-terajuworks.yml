@@ -1,8 +1,9 @@
-name: Import TerajuWorks source
+name: "Import TerajuWorks source"
 
-on:
+'on':
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - .github/workflows/import-terajuworks.yml
   workflow_dispatch:
@@ -12,7 +13,6 @@ permissions:
 
 jobs:
   import-source:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'chore: import TerajuWorks from source repository'
     runs-on: ubuntu-latest
     steps:
       - name: Check out independent repository
@@ -21,8 +21,6 @@ jobs:
           persist-credentials: true
 
       - name: Download source repository snapshot
-        env:
-          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -32,13 +30,15 @@ jobs:
             https://api.github.com/repos/terajuciptabina-eng/terajuciptabina/tarball/main \
             -o /tmp/terajuworks-source/source.tar.gz
           tar -xzf /tmp/terajuworks-source/source.tar.gz -C /tmp/terajuworks-source
-          SOURCE_DIR="$(find /tmp/terajuworks-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          SOURCE_DIR="$(printf '%s\n' /tmp/terajuworks-source/* | sed -n '1p')"
 
           test -d "$SOURCE_DIR/TerajuWorks"
           test -d "$SOURCE_DIR/api"
           test -d "$SOURCE_DIR/data"
+          test -d "$SOURCE_DIR/images"
+          test -d "$SOURCE_DIR/tests"
 
-          # Preserve the existing application directory so all relative paths remain valid.
+          # Copy the application and its supporting source without editing its contents.
           rm -rf TerajuWorks api data images tests
           cp -a "$SOURCE_DIR/TerajuWorks" .
           cp -a "$SOURCE_DIR/api" .
@@ -46,7 +46,7 @@ jobs:
           cp -a "$SOURCE_DIR/images" .
           cp -a "$SOURCE_DIR/tests" .
 
-          # Keep the product's existing CI and development-control workflows.
+          # Preserve the source repository's existing workflows.
           mkdir -p .github/workflows
           cp -a "$SOURCE_DIR/.github/workflows/." .github/workflows/
 
@@ -54,7 +54,7 @@ jobs:
           cp "$SOURCE_DIR/package.json" ./package.json
           touch .nojekyll
 
-          # The company CNAME and corporate root pages are intentionally not copied.
+          # Corporate root pages and CNAME are intentionally left untouched.
           test -f TerajuWorks/index.html
           test -f api/auth.js
           test -f api/project-control.js
