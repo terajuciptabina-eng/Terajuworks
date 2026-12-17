@@ -132,6 +132,17 @@
     "updatedAt": "2026-12-17T05:15:00.635Z"
   },
   {
+    "id": "DEV-20261217-77fd688",
+    "date": "2026-12-17",
+    "title": "ci: run integrity tests on main updates",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "ci: run integrity tests on main updates",
+    "details": "Automatic entry from commit 77fd688. Changed files: .github/workflows/country-market-integrity.yml.",
+    "commit": "77fd6882380c8c7cd5809af6e575734b18d589f1",
+    "updatedAt": "2026-12-17T11:45:23.028Z"
+  },
+  {
     "id": "DEV-20261217-74abd03",
     "date": "2026-12-17",
     "title": "pages: configure TerajuWorks custom domain",
