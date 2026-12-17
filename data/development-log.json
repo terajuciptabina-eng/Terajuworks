@@ -154,6 +154,17 @@
     "updatedAt": "2026-12-17T05:41:45.555Z"
   },
   {
+    "id": "DEV-20261217-10cefc5",
+    "date": "2026-12-17",
+    "title": "docs(terajuworks): document live frontend and shared API architecture",
+    "module": "Documentation",
+    "status": "Completed",
+    "summary": "docs(terajuworks): document live frontend and shared API architecture",
+    "details": "Automatic entry from commit 10cefc5. Changed files: README.md.",
+    "commit": "10cefc5875b36f8291368a4c523c7040c72ca639",
+    "updatedAt": "2026-12-17T11:37:48.430Z"
+  },
+  {
     "id": "DEV-20261212-de2652d",
     "date": "2026-12-12",
     "title": "Save build quotation Q001 (EST-BLD-001-S)",
