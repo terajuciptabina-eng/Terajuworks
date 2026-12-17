@@ -187,6 +187,17 @@
     "updatedAt": "2026-12-17T05:41:45.555Z"
   },
   {
+    "id": "DEV-20261217-15cca70",
+    "date": "2026-12-17",
+    "title": "fix(terajuworks): update BuildPlanner website fallback",
+    "module": "BuildPlanner",
+    "status": "Completed",
+    "summary": "fix(terajuworks): update BuildPlanner website fallback",
+    "details": "Automatic entry from commit 15cca70. Changed files: TerajuWorks/buildplanner-v2.html.",
+    "commit": "15cca70c83bcd7e5e6253e04608380dab823c536",
+    "updatedAt": "2026-12-17T11:44:24.801Z"
+  },
+  {
     "id": "DEV-20261217-10cefc5",
     "date": "2026-12-17",
     "title": "docs(terajuworks): document live frontend and shared API architecture",
