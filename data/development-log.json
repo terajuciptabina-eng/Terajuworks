@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-17T05:55:12.766Z"
   },
   {
+    "id": "DEV-20261217-dc8092f",
+    "date": "2026-12-17",
+    "title": "fix(terajuworks): update BuildPlanner website fallback",
+    "module": "BuildPlanner",
+    "status": "Completed",
+    "summary": "fix(terajuworks): update BuildPlanner website fallback",
+    "details": "Automatic entry from commit dc8092f. Changed files: buildplanner-v2.html.",
+    "commit": "dc8092f121f5a70a647da9fec210eb340e2a7bf5",
+    "updatedAt": "2026-12-17T11:44:34.718Z"
+  },
+  {
     "id": "DEV-20261217-d960d4c",
     "date": "2026-12-17",
     "title": "test(cors): cover separated TerajuWorks frontend",
