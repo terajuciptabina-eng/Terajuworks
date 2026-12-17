@@ -55,6 +55,17 @@
     "updatedAt": "2026-12-17T05:15:00.635Z"
   },
   {
+    "id": "DEV-20261217-74abd03",
+    "date": "2026-12-17",
+    "title": "pages: configure TerajuWorks custom domain",
+    "module": "General",
+    "status": "Completed",
+    "summary": "pages: configure TerajuWorks custom domain",
+    "details": "Automatic entry from commit 74abd03. Changed files: CNAME.",
+    "commit": "74abd036b6331d0fbe4b23f1e3c83781fa7f7db7",
+    "updatedAt": "2026-12-17T05:43:27.544Z"
+  },
+  {
     "id": "DEV-20261217-2657681",
     "date": "2026-12-17",
     "title": "chore: preserve original TerajuWorks workflow",
