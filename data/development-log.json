@@ -110,6 +110,17 @@
     "updatedAt": "2026-12-17T05:55:32.220Z"
   },
   {
+    "id": "DEV-20261217-4aff142",
+    "date": "2026-12-17",
+    "title": "fix: prevent import conflicts with generated development log",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "fix: prevent import conflicts with generated development log",
+    "details": "Automatic entry from commit 4aff142. Changed files: .github/workflows/import-terajuworks.yml.",
+    "commit": "4aff142f4def79ba577aad6ac707c67321af507b",
+    "updatedAt": "2026-12-17T05:57:47.245Z"
+  },
+  {
     "id": "DEV-20261217-2657681",
     "date": "2026-12-17",
     "title": "chore: preserve original TerajuWorks workflow",
