@@ -1,0 +1,70 @@
+name: Import TerajuWorks source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-terajuworks.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'chore: import TerajuWorks from source repository'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out independent repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Download source repository snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/terajuworks-source
+          curl --fail --silent --show-error --location \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/terajuciptabina-eng/terajuciptabina/tarball/main \
+            -o /tmp/terajuworks-source/source.tar.gz
+          tar -xzf /tmp/terajuworks-source/source.tar.gz -C /tmp/terajuworks-source
+          SOURCE_DIR="$(find /tmp/terajuworks-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -d "$SOURCE_DIR/TerajuWorks"
+          test -d "$SOURCE_DIR/api"
+          test -d "$SOURCE_DIR/data"
+
+          # Preserve the existing application directory so all relative paths remain valid.
+          rm -rf TerajuWorks api data images tests
+          cp -a "$SOURCE_DIR/TerajuWorks" .
+          cp -a "$SOURCE_DIR/api" .
+          cp -a "$SOURCE_DIR/data" .
+          cp -a "$SOURCE_DIR/images" .
+          cp -a "$SOURCE_DIR/tests" .
+
+          # Keep the product's existing CI and development-control workflows.
+          mkdir -p .github/workflows
+          cp -a "$SOURCE_DIR/.github/workflows/." .github/workflows/
+
+          cp "$SOURCE_DIR/vercel.json" ./vercel.json
+          cp "$SOURCE_DIR/package.json" ./package.json
+
+          # The company CNAME and corporate root pages are intentionally not copied.
+          test -f TerajuWorks/index.html
+          test -f api/auth.js
+          test -f api/project-control.js
+
+      - name: Commit imported source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to import."
+            exit 0
+          fi
+          git commit -m "chore: import TerajuWorks from source repository"
+          git push origin HEAD:main
