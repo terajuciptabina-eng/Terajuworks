@@ -498,7 +498,7 @@ ${workspaceUrl}`;
         trackEvent('sign_up', { signup_role: role, generated_id: legacyId, method: 'email_password' });
         generated.innerHTML = '<strong>Your existing ' + (isHomeowner ? 'Homeowner' : 'Contractor') + ' ID:</strong><br><span class="mt-1 inline-block text-lg font-bold tracking-wide text-slate-950">' + escapeHtml(legacyId) + '</span><br><span class="text-xs text-slate-500">Your account is created. Check your email to activate it before signing in.</span>';
         generated.classList.remove('hidden');
-        showSignupPopup(legacyRecord, legacyEmailSent, email, '', secure.verificationEmailSent === true);
+        let whatsappUrl = '';\n        try { whatsappUrl = openSignupWhatsApp(legacyRecord, name, legacyRecord?.profile?.phone || phone); } catch (whatsappError) { console.warn('WhatsApp link unavailable:', whatsappError); }\n        showSignupPopup(legacyRecord, legacyEmailSent, email, whatsappUrl, secure.verificationEmailSent === true);
         if (role === 'contractor') setError('After activating your email, sign in to complete your Contractor Profile.');
       } else {
         const result = await authRequest('/auth/login', {role,email,password});
