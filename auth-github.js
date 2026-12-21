@@ -86,6 +86,11 @@
   passwordField.id = 'accountPasswordField';
   passwordField.innerHTML = '<span class="mb-2 block text-sm font-semibold">Password</span><input id="accountPasswordInput" type="password" minlength="9" autocomplete="new-password" required class="w-full rounded-2xl border border-slate-300 bg-white/90 px-4 py-3 outline-none transition focus:border-[#b58a3a] focus:ring-2 focus:ring-[#b58a3a]/15" placeholder="At least 9 characters"><span class="mt-1 block text-xs text-slate-500" id="passwordHint">Minimum 9 characters.</span>';
   const passwordInput = passwordField.querySelector('input');
+  const passwordConfirmField = document.createElement('label');
+  passwordConfirmField.className = 'block';
+  passwordConfirmField.id = 'accountPasswordConfirmField';
+  passwordConfirmField.innerHTML = '<span class="mb-2 block text-sm font-semibold">Confirm password</span><input id="accountPasswordConfirmInput" type="password" minlength="9" autocomplete="new-password" required class="w-full rounded-2xl border border-slate-300 bg-white/90 px-4 py-3 outline-none transition focus:border-[#b58a3a] focus:ring-2 focus:ring-[#b58a3a]/15" placeholder="Enter password again">';
+  const passwordConfirmInput = passwordConfirmField.querySelector('input');
   const oauthActions = document.createElement('div');
   oauthActions.id = 'oauthActions';
   oauthActions.className = 'grid grid-cols-2 gap-2';
@@ -95,7 +100,7 @@
   accountHelp.className = 'flex flex-wrap justify-between gap-3 text-xs';
   accountHelp.innerHTML = '<button type="button" id="forgotPasswordButton" class="font-semibold text-slate-600 underline">Forgot password?</button><button type="button" id="resendVerificationButton" class="font-semibold text-slate-600 underline">Resend activation email</button>';
   const submitButton = document.getElementById('authButton');
-  form.insertBefore(passwordField, submitButton);
+  form.insertBefore(passwordField, submitButton);\n  form.insertBefore(passwordConfirmField, submitButton);
   form.insertBefore(oauthActions, submitButton);
   form.insertBefore(accountHelp, submitButton);
   async function authRequest(path, body) {
@@ -128,7 +133,7 @@
     mode = next; clearError(); generated.classList.add('hidden'); const signup = next === 'signup';
     title.textContent = signup ? `Create ${isHomeowner ? 'homeowner' : 'contractor'} account` : `${isHomeowner ? 'Homeowner' : 'Contractor'} sign in`;
     description.textContent = signup ? `Create your ${isHomeowner ? 'home project' : 'contractor'} workspace.` : 'Sign in securely using your registered email and password.';
-    idField.classList.add('hidden'); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.remove('hidden'); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); passwordField.classList.remove('hidden'); passwordInput.autocomplete = signup ? 'new-password' : 'current-password'; document.getElementById('passwordHint').textContent = signup ? 'Minimum 9 characters.' : 'Enter your account password.'; oauthActions.classList.toggle('hidden', signup); accountHelp.classList.toggle('hidden', signup); if(countryInput) countryInput.required = signup;
+    idField.classList.add('hidden'); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.remove('hidden'); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); passwordField.classList.remove('hidden'); passwordConfirmField.classList.toggle('hidden', !signup); passwordConfirmInput.required = signup; passwordConfirmInput.autocomplete = 'new-password'; passwordInput.autocomplete = signup ? 'new-password' : 'current-password'; document.getElementById('passwordHint').textContent = signup ? 'Minimum 9 characters.' : 'Enter your account password.'; oauthActions.classList.toggle('hidden', signup); accountHelp.classList.toggle('hidden', signup); if(countryInput) countryInput.required = signup;
     idInput.required = false; nameInput.required = signup; if (emailInput) emailInput.required = true; if (phoneInput) phoneInput.required = signup; passwordInput.required = true; passwordInput.minLength = signup ? 9 : 1; button.textContent = signup ? 'Create workspace' : 'Enter workspace';
     signInTab.className = signup ? 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500' : 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950';
     signUpTab.className = signup ? 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950' : 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500';
@@ -469,7 +474,7 @@ ${workspaceUrl}`;
       const email = String(emailInput?.value || '').trim().toLowerCase();
       const password = String(passwordInput.value || '');
       if (!validEmail(email)) throw new Error('Please enter a valid email address.');
-      if (!password || (mode === 'signup' && password.length < 9)) throw new Error('Password must contain at least 9 characters.');
+      if (!password || (mode === 'signup' && password.length < 9)) throw new Error('Password must contain at least 9 characters.');\n      if (mode === 'signup' && password !== passwordConfirmInput.value) throw new Error('Passwords do not match.');
       if (mode === 'signup') {
         const name = nameInput.value.trim(), phone = phoneInput?.value.trim() || '', country = String(countryInput?.value || '').trim().toUpperCase();
         if (!name) throw new Error('Name is required.');
