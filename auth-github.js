@@ -1,7 +1,8 @@
 (() => {
   const role = document.body.dataset.role;
   if (!role) return;
-  const API_BASE = 'https://terajuciptabina.vercel.app';
+  const API_BASE = 'https://auth.terajuworks.hellogomogie.com';
+  const AUTH_API_BASE = 'https://auth.terajuworks.hellogomogie.com';
   const isHomeowner = role === 'homeowner';
   const idKey = isHomeowner ? 'homeownerId' : 'contractorId';
   const storageKey = `teraju.${role}.github.v1`;
@@ -79,19 +80,66 @@
     return true;
   };
 
+
+  const passwordField = document.createElement('label');
+  passwordField.className = 'block';
+  passwordField.id = 'accountPasswordField';
+  passwordField.innerHTML = '<span class="mb-2 block text-sm font-semibold">Password</span><input id="accountPasswordInput" type="password" minlength="9" autocomplete="new-password" required class="w-full rounded-2xl border border-slate-300 bg-white/90 px-4 py-3 outline-none transition focus:border-[#b58a3a] focus:ring-2 focus:ring-[#b58a3a]/15" placeholder="At least 9 characters"><span class="mt-1 block text-xs text-slate-500" id="passwordHint">Minimum 9 characters.</span>';
+  const passwordInput = passwordField.querySelector('input');
+  const passwordConfirmField = document.createElement('label');
+  passwordConfirmField.className = 'block';
+  passwordConfirmField.id = 'accountPasswordConfirmField';
+  passwordConfirmField.innerHTML = '<span class="mb-2 block text-sm font-semibold">Confirm password</span><input id="accountPasswordConfirmInput" type="password" minlength="9" autocomplete="new-password" required class="w-full rounded-2xl border border-slate-300 bg-white/90 px-4 py-3 outline-none transition focus:border-[#b58a3a] focus:ring-2 focus:ring-[#b58a3a]/15" placeholder="Enter password again">';
+  const passwordConfirmInput = passwordConfirmField.querySelector('input');
+  const oauthActions = document.createElement('div');
+  oauthActions.id = 'oauthActions';
+  oauthActions.className = 'grid grid-cols-2 gap-2';
+  oauthActions.innerHTML = '<button type="button" id="googleAuthButton" class="rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800">Continue with Google</button><button type="button" id="facebookAuthButton" class="rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800">Continue with Facebook</button>';
+  const accountHelp = document.createElement('div');
+  accountHelp.id = 'accountHelpActions';
+  accountHelp.className = 'flex flex-wrap justify-between gap-3 text-xs';
+  accountHelp.innerHTML = '<button type="button" id="forgotPasswordButton" class="font-semibold text-slate-600 underline">Forgot password?</button><button type="button" id="resendVerificationButton" class="font-semibold text-slate-600 underline">Resend activation email</button>';
+  const submitButton = document.getElementById('authButton');
+  form.insertBefore(passwordField, submitButton);
+  form.insertBefore(passwordConfirmField, submitButton);
+  form.insertBefore(oauthActions, submitButton);
+  form.insertBefore(accountHelp, submitButton);
+  async function authRequest(path, body) {
+    const response = await fetch(AUTH_API_BASE + path, { method: body ? 'POST' : 'GET', credentials:'include', headers: body ? {'Content-Type':'application/json'} : {}, body: body ? JSON.stringify(body) : undefined }).catch(() => null);
+    if (!response) throw new Error('Secure account service is not reachable yet.');
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || data.message || 'Account request failed.');
+    return data;
+  }
+  function startOAuth(provider) { window.location.assign(AUTH_API_BASE + '/auth/oauth/' + provider + '?role=' + encodeURIComponent(role)); }
+  document.getElementById('googleAuthButton').addEventListener('click', () => startOAuth('google'));
+  document.getElementById('facebookAuthButton').addEventListener('click', () => startOAuth('facebook'));
+  document.getElementById('forgotPasswordButton').addEventListener('click', async () => {
+    const email = String(emailInput?.value || '').trim().toLowerCase();
+    if (!validEmail(email)) return setError('Enter your registered email address first.');
+    try { await authRequest('/auth/forgot', { role, email }); clearError(); alert('If the account exists, password reset instructions will be emailed.'); }
+    catch (err) { setError(err.message); }
+  });
+  document.getElementById('resendVerificationButton').addEventListener('click', async () => {
+    const email = String(emailInput?.value || '').trim().toLowerCase();
+    if (!validEmail(email)) return setError('Enter your registered email address first.');
+    try { await authRequest('/auth/resend-verification', { role, email }); clearError(); alert('If the account requires verification, an activation email will be sent.'); }
+    catch (err) { setError(err.message); }
+  });
+
   if (emailInput) { emailInput.type = 'email'; emailInput.autocomplete = 'email'; }
   if (phoneInput) { phoneInput.type = 'tel'; phoneInput.autocomplete = 'tel'; phoneInput.inputMode = 'tel'; phoneInput.placeholder = 'Enter your local phone number'; }
 
   function setMode(next) {
     mode = next; clearError(); generated.classList.add('hidden'); const signup = next === 'signup';
     title.textContent = signup ? `Create ${isHomeowner ? 'homeowner' : 'contractor'} account` : `${isHomeowner ? 'Homeowner' : 'Contractor'} sign in`;
-    description.textContent = signup ? `Create your ${isHomeowner ? 'home project' : 'contractor'} workspace.` : `Enter the ${isHomeowner ? 'Homeowner' : 'Contractor'} ID generated during Sign Up.`;
-    idField.classList.toggle('hidden', signup); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.toggle('hidden', !signup); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); if(countryInput) countryInput.required = signup;
-    idInput.required = !signup; nameInput.required = signup; if (emailInput) emailInput.required = signup; if (phoneInput) phoneInput.required = signup; button.textContent = signup ? 'Create workspace' : 'Enter workspace';
+    description.textContent = signup ? `Create your ${isHomeowner ? 'home project' : 'contractor'} workspace.` : 'Sign in securely using your registered email and password.';
+    idField.classList.add('hidden'); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.remove('hidden'); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); passwordField.classList.remove('hidden'); passwordConfirmField.classList.toggle('hidden', !signup); passwordConfirmInput.required = signup; passwordConfirmInput.autocomplete = 'new-password'; passwordInput.autocomplete = signup ? 'new-password' : 'current-password'; document.getElementById('passwordHint').textContent = signup ? 'Minimum 9 characters.' : 'Enter your account password.'; oauthActions.classList.toggle('hidden', signup); accountHelp.classList.toggle('hidden', signup); if(countryInput) countryInput.required = signup;
+    idInput.required = false; nameInput.required = signup; if (emailInput) emailInput.required = true; if (phoneInput) phoneInput.required = signup; passwordInput.required = true; passwordInput.minLength = signup ? 9 : 1; button.textContent = signup ? 'Create workspace' : 'Enter workspace';
     signInTab.className = signup ? 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500' : 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950';
     signUpTab.className = signup ? 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950' : 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500';
   }
-  function showSignupPopup(record, emailSent, email, whatsappUrl) {
+  function showSignupPopup(record, emailSent, email, whatsappUrl, activationSent = false) {
     // Signup confirmation must never sit above or block the Contractor Profile onboarding modal.
     const existing = document.getElementById('terajuSignupPopup');
     existing?.remove();
@@ -101,12 +149,13 @@
     popup.setAttribute('role', 'status');
     popup.setAttribute('aria-live', 'polite');
     popup.style.cssText = 'position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;width:min(92vw,420px);max-height:42vh;overflow:auto;padding:14px 16px;border:1px solid #d9c49a;border-radius:16px;background:rgba(255,255,255,.98);box-shadow:0 12px 34px rgba(15,23,42,.16);font-family:inherit;color:#0f172a;opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease';
-    const note = emailSent
-      ? 'Your ID has also been sent to ' + escapeHtml(email) + '.'
-      : 'Account created, but the ID email could not be sent yet. Please keep this ID.';
-    const noteClass = emailSent ? 'color:#64748b' : 'color:#b45309';
-    popup.innerHTML = '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#64748b">Account created</div><div style="margin-top:5px;font-size:13px;font-weight:700">Your ' + label + ' ID</div><div style="margin-top:3px;font-size:19px;font-weight:800;letter-spacing:.04em;overflow-wrap:anywhere">' + escapeHtml(record[idKey]) + '</div><div style="margin-top:6px;font-size:11px;line-height:1.45;' + noteClass + '">' + note + '</div></div><button type="button" id="terajuSignupPopupClose" aria-label="Dismiss account confirmation" style="flex:0 0 auto;width:32px;height:32px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#475569;font-size:20px;line-height:1">×</button></div>' +
-      (whatsappUrl ? '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:10px;padding:9px 12px;border-radius:10px;background:#166534;color:#fff;text-align:center;font-size:12px;font-weight:700;text-decoration:none">Continue to WhatsApp in a new tab ↗</a>' : '<div style="margin-top:8px;font-size:11px;color:#b45309">WhatsApp could not be prepared. You can continue in your workspace.</div>');
+    const note = activationSent
+      ? 'Activation link sent to ' + escapeHtml(email) + '. Open it to verify your email and activate your account.'
+      : 'Your account was created, but the activation email could not be sent. Switch to Sign in and use Resend activation email.';
+    const noteClass = activationSent ? 'color:#166534' : 'color:#b45309';
+    const idNote = emailSent ? 'Your account ID notice was also emailed.' : 'The account ID email was not sent; keep the ID shown above.';
+    popup.innerHTML = '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#64748b">Account created</div><div style="margin-top:5px;font-size:13px;font-weight:700">Your ' + label + ' ID</div><div style="margin-top:3px;font-size:19px;font-weight:800;letter-spacing:.04em;overflow-wrap:anywhere">' + escapeHtml(record[idKey]) + '</div><div style="margin-top:6px;font-size:11px;line-height:1.45;' + noteClass + '">' + note + '</div><div style="margin-top:5px;font-size:10px;line-height:1.4;color:#64748b">' + idNote + '</div></div><button type="button" id="terajuSignupPopupClose" aria-label="Dismiss account confirmation" style="flex:0 0 auto;width:32px;height:32px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#475569;font-size:20px;line-height:1">×</button></div>' +
+      (whatsappUrl ? '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:10px;padding:9px 12px;border-radius:10px;background:#166534;color:#fff;text-align:center;font-size:12px;font-weight:700;text-decoration:none">Continue to WhatsApp in a new tab ↗</a>' : '<div style="margin-top:8px;font-size:11px;color:#64748b">Check your inbox to activate your account. You can close this notice after saving your ID.</div>');
     document.body.appendChild(popup);
     popup.querySelector('#terajuSignupPopupClose')?.addEventListener('click', () => popup.remove());
     const whatsappLink = popup.querySelector('a[href^="https://wa.me/"]');
@@ -211,7 +260,7 @@ ${workspaceUrl}`;
     homeProfileSave.textContent = 'Saving…';
     setHomeProfileStatus('');
     try {
-      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'homeowner', id:currentRecord[idKey], profile }) });
+      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'homeowner', id:currentRecord[idKey], profile }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Unable to save homeowner profile.');
       currentRecord = data.record || { ...currentRecord, profile:{ ...(currentRecord.profile||{}), ...profile } };
@@ -293,7 +342,7 @@ ${workspaceUrl}`;
     if (profile.logoDataUrl.length > 900000) return setProfileStatus('Logo image is too large. Please use a smaller image.');
     profileSave.disabled = true; profileSave.textContent = 'Saving…'; setProfileStatus('');
     try {
-      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'contractor', id:currentRecord[idKey], profile }) });
+      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'contractor', id:currentRecord[idKey], profile }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Unable to save contractor profile.');
       currentRecord = data.record || { ...currentRecord, profile:{ ...(currentRecord.profile||{}), ...profile } };
@@ -338,6 +387,7 @@ ${workspaceUrl}`;
     try {
       const response = await fetch(API_BASE + '/api/auth', {
         method:'PATCH',
+        credentials:'include',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           role:'contractor',
@@ -372,6 +422,7 @@ ${workspaceUrl}`;
     try {
       const response = await fetch(API_BASE + '/api/auth', {
         method:'PATCH',
+        credentials:'include',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           role:'contractor',
@@ -401,7 +452,7 @@ ${workspaceUrl}`;
   homeProfileSave?.addEventListener('click', saveHomeProfile, true);
 
   async function getAccount(id) {
-    const response = await fetch(`${API_BASE}/api/auth?role=${encodeURIComponent(role)}&id=${encodeURIComponent(id)}`).catch(() => null);
+    const response = await fetch(`${API_BASE}/api/auth?role=${encodeURIComponent(role)}&id=${encodeURIComponent(id)}`, {credentials:'include'}).catch(() => null);
     if (!response) throw new Error('Unable to reach the account service.'); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.message || 'Account not found.'); return data;
   }
   async function syncLocalAccount(record) {
@@ -415,57 +466,72 @@ ${workspaceUrl}`;
     }
   }
   async function postAccount(body) {
-    const response = await fetch(`${API_BASE}/api/auth`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(() => null);
+    const response = await fetch(`${API_BASE}/api/auth`, {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(() => null);
     if (!response) throw new Error('Unable to reach the account service.'); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.message || 'Account request failed.'); return data;
   }
   form.addEventListener('submit', async event => {
     event.preventDefault(); event.stopImmediatePropagation(); clearError();
     button.disabled = true; button.textContent = mode === 'signup' ? 'Creating…' : 'Signing in…';
     try {
+      const email = String(emailInput?.value || '').trim().toLowerCase();
+      const password = String(passwordInput.value || '');
+      if (!validEmail(email)) throw new Error('Please enter a valid email address.');
+      if (!password || (mode === 'signup' && password.length < 9)) throw new Error('Password must contain at least 9 characters.');
+      if (mode === 'signup' && password !== passwordConfirmInput.value) throw new Error('Passwords do not match.');
       if (mode === 'signup') {
-        const name = nameInput.value.trim(), email = emailInput?.value.trim() || '', phone = phoneInput?.value.trim() || '', country = String(countryInput?.value || '').trim().toUpperCase();
+        const name = nameInput.value.trim(), phone = phoneInput?.value.trim() || '', country = String(countryInput?.value || '').trim().toUpperCase();
         if (!name) throw new Error('Name is required.');
-        if (!validEmail(email)) throw new Error('Please enter a valid email address.');
         if (!DIAL_CODES[country]) throw new Error('Please select your country of registration.');
         if (!validPhone(phone, country)) throw new Error('Please enter a valid local phone number for the selected country.');
-        const data = await postAccount({role,name,email,phone,country});
-        trackEvent('sign_up', { signup_role: role, generated_id: data.id, method: 'github_account_store' });
-        generated.innerHTML = `<strong>Your ${isHomeowner ? 'Homeowner' : 'Contractor'} ID:</strong><br><span class=\"mt-1 inline-block text-lg font-bold tracking-wide text-slate-950\">${escapeHtml(data.id)}</span><br><span class=\"text-xs text-slate-500\">Keep this ID. You will use it to sign in later.</span>`;
+        const pendingKey = 'teraju.pending.' + role + '.' + email;
+        let legacyId = sessionStorage.getItem(pendingKey) || '';
+        let legacyRecord;
+        if (legacyId) legacyRecord = await getAccount(legacyId);
+        else {
+          const legacy = await postAccount({role,name,email,phone,country});
+          legacyId = legacy.id || legacy.record?.[idKey];
+          if (!legacyId) throw new Error('Legacy account reference was not returned.');
+          sessionStorage.setItem(pendingKey, legacyId);
+          legacyRecord = legacy.record;
+        }
+        const secure = await authRequest('/auth/signup', {role,name,email,password,legacyAccountId:legacyId});
+        sessionStorage.removeItem(pendingKey);
+        trackEvent('sign_up', { signup_role: role, generated_id: legacyId, method: 'email_password' });
+        generated.innerHTML = '<strong>Your existing ' + (isHomeowner ? 'Homeowner' : 'Contractor') + ' ID:</strong><br><span class="mt-1 inline-block text-lg font-bold tracking-wide text-slate-950">' + escapeHtml(legacyId) + '</span><br><span class="text-xs text-slate-500">Your account is created. Check your email to activate it before signing in.</span>';
         generated.classList.remove('hidden');
-        showPortal(data.record);
-        // Build the WhatsApp destination without navigating away from the new workspace.
-        // The user opens it deliberately from the success popup, in a separate tab.
         let whatsappUrl = '';
-        try { whatsappUrl = openSignupWhatsApp(data.record, name, data.record?.profile?.phone || phone); } catch (whatsappError) { console.warn('WhatsApp link unavailable:', whatsappError); }
-        showSignupPopup(data.record, data.emailSent === true, email, whatsappUrl);
-        if (role === 'contractor') openProfile(data.record, { onboarding: true });
+        try { whatsappUrl = openSignupWhatsApp(legacyRecord, name, legacyRecord?.profile?.phone || phone); } catch (whatsappError) { console.warn('WhatsApp link unavailable:', whatsappError); }
+        showSignupPopup(legacyRecord, legacy.emailSent === true, email, whatsappUrl, secure.verificationEmailSent === true);
+        if (role === 'contractor') setError('After activating your email, sign in to complete your Contractor Profile.');
       } else {
-        const id = idInput.value.trim().toUpperCase();
-        if (!id) throw new Error(`Please enter your ${isHomeowner ? 'Homeowner' : 'Contractor'} ID.`);
-        const account = await getAccount(id);
-        trackEvent('login', { login_role: role, method: 'github_account_store' });
+        const result = await authRequest('/auth/login', {role,email,password});
+        let account;
+        try { account = await getAccount(result.account.id); }
+        catch { account = { [idKey]: result.account.id, role, country:'', profile:{name:result.account.name,email:result.account.email,phone:''}, state:'active' }; }
+        trackEvent('login', { login_role: role, method: 'email_password' });
         showPortal(account);
+        if (role === 'contractor' && !account.profile?.contractorProfileConfigured) openProfile(account, { onboarding:true });
       }
     } catch (err) {
       setError(err.message || 'Unable to complete the request.');
-    }
-    finally { button.disabled = false; button.textContent = mode === 'signup' ? 'Create workspace' : 'Enter workspace'; }
+    } finally { button.disabled = false; button.textContent = mode === 'signup' ? 'Create workspace' : 'Sign in'; }
   }, true);
   signInTab.addEventListener('click', () => setMode('signin'), true); signUpTab.addEventListener('click', () => setMode('signup'), true);
-  document.getElementById('logout')?.addEventListener('click', () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
-  const query = new URLSearchParams(location.search);
-  const queryId = String(query.get(idKey) || query.get('id') || '').trim().toUpperCase();
-  const local = getLocal();
-  if (queryId) {
-    if (local?.[idKey] === queryId) {
-      showPortal(local); syncLocalAccount(local);
-    } else {
-      getAccount(queryId).then(account => showPortal(account)).catch(() => {
-        if (local?.[idKey]) { showPortal(local); syncLocalAccount(local); }
-        else setMode('signin');
-      });
+  document.getElementById('logout')?.addEventListener('click', async () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } try { await authRequest('/auth/logout', {}); } catch {} localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
+  const hadCachedAccount = !!getLocal();
+  setMode(hadCachedAccount ? 'signin' : 'signup');
+  authRequest('/auth/me').then(async result => {
+    if (!result.account) throw new Error('No active session');
+    let account;
+    try { account = await getAccount(result.account.legacy_account_id || result.account.id); }
+    catch { account = { [idKey]: result.account.legacy_account_id || result.account.id, role, profile:{name:result.account.full_name,email:result.account.email}, state:'active' }; }
+    showPortal(account);
+  }).catch(() => {
+    localStorage.removeItem(storageKey);
+    setMode(hadCachedAccount ? 'signin' : 'signup');
+    if (new URLSearchParams(location.search).get('oauth') === 'signup_required') {
+      setMode('signup');
+      setError('No existing TERAJUWORKS account was found for this email. Create your account with email and password first, verify it, then use Google or Facebook to sign in.');
     }
-  } else if (local?.[idKey]) {
-    showPortal(local); syncLocalAccount(local);
-  } else setMode('signup');
+  });
 })();
