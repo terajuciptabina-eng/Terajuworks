@@ -12,7 +12,7 @@
  const post=async(endpoint,body)=>{const r=await fetch(API+endpoint,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||d.message||'Unable to complete request.');return d;};
  if(mode==='verify'){
   form.hidden=true;
-  if(!token){say('Verification link is missing or invalid.');return;}
+  if(!token){if(new URLSearchParams(location.search).get('sent')==='1'){say('Check your inbox. We sent a verification link to the email address on your account.',true);return;}say('Verification link is missing or invalid.');return;}
   post('/auth/verify',{token}).then(()=>{say('Email verified successfully. You can now sign in to your workspace.',true);}).catch(e=>say(e.message));
   return;
  }
