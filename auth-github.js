@@ -415,6 +415,7 @@ ${workspaceUrl}`;
     try {
       const response = await fetch(API_BASE + '/api/auth', {
         method:'PATCH',
+        credentials:'include',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           role:'contractor',
