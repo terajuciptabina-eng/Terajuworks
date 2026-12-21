@@ -131,7 +131,7 @@
     signInTab.className = signup ? 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500' : 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950';
     signUpTab.className = signup ? 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950' : 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500';
   }
-  function showSignupPopup(record, emailSent, email, whatsappUrl) {
+  function showSignupPopup(record, emailSent, email, whatsappUrl, activationSent = false) {
     // Signup confirmation must never sit above or block the Contractor Profile onboarding modal.
     const existing = document.getElementById('terajuSignupPopup');
     existing?.remove();
@@ -146,7 +146,7 @@
       : 'Account created, but the ID email could not be sent yet. Please keep this ID.';
     const noteClass = emailSent ? 'color:#64748b' : 'color:#b45309';
     popup.innerHTML = '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#64748b">Account created</div><div style="margin-top:5px;font-size:13px;font-weight:700">Your ' + label + ' ID</div><div style="margin-top:3px;font-size:19px;font-weight:800;letter-spacing:.04em;overflow-wrap:anywhere">' + escapeHtml(record[idKey]) + '</div><div style="margin-top:6px;font-size:11px;line-height:1.45;' + noteClass + '">' + note + '</div></div><button type="button" id="terajuSignupPopupClose" aria-label="Dismiss account confirmation" style="flex:0 0 auto;width:32px;height:32px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#475569;font-size:20px;line-height:1">×</button></div>' +
-      (whatsappUrl ? '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:10px;padding:9px 12px;border-radius:10px;background:#166534;color:#fff;text-align:center;font-size:12px;font-weight:700;text-decoration:none">Continue to WhatsApp in a new tab ↗</a>' : '<div style="margin-top:8px;font-size:11px;color:#b45309">WhatsApp could not be prepared. You can continue in your workspace.</div>');
+      (whatsappUrl ? '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:10px;padding:9px 12px;border-radius:10px;background:#166534;color:#fff;text-align:center;font-size:12px;font-weight:700;text-decoration:none">Continue to WhatsApp in a new tab ↗</a>' : '<div style="margin-top:8px;font-size:11px;color:#64748b">Check your inbox to activate your account. You can close this notice after saving your ID.</div>');
     document.body.appendChild(popup);
     popup.querySelector('#terajuSignupPopupClose')?.addEventListener('click', () => popup.remove());
     const whatsappLink = popup.querySelector('a[href^="https://wa.me/"]');
@@ -487,7 +487,7 @@ ${workspaceUrl}`;
         trackEvent('sign_up', { signup_role: role, generated_id: legacyId, method: 'email_password' });
         generated.innerHTML = '<strong>Your existing ' + (isHomeowner ? 'Homeowner' : 'Contractor') + ' ID:</strong><br><span class="mt-1 inline-block text-lg font-bold tracking-wide text-slate-950">' + escapeHtml(legacyId) + '</span><br><span class="text-xs text-slate-500">Your account is created. Check your email to activate it before signing in.</span>';
         generated.classList.remove('hidden');
-        showSignupPopup(legacyRecord, secure.verificationEmailSent === true, email, '');
+        showSignupPopup(legacyRecord, legacyEmailSent, email, '', secure.verificationEmailSent === true);
         if (role === 'contractor') setError('After activating your email, sign in to complete your Contractor Profile.');
       } else {
         const result = await authRequest('/auth/login', {role,email,password});
@@ -504,11 +504,11 @@ ${workspaceUrl}`;
   }, true);
   signInTab.addEventListener('click', () => setMode('signin'), true); signUpTab.addEventListener('click', () => setMode('signup'), true);
   document.getElementById('logout')?.addEventListener('click', async () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } try { await authRequest('/auth/logout', {}); } catch {} localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
-  authRequest('/auth/me').then(async result => {
+  const hadCachedAccount = !!getLocal();\n  authRequest('/auth/me').then(async result => {
     if (!result.account) throw new Error('No active session');
     let account;
     try { account = await getAccount(result.account.legacy_account_id || result.account.id); }
     catch { account = { [idKey]: result.account.legacy_account_id || result.account.id, role, profile:{name:result.account.full_name,email:result.account.email}, state:'active' }; }
     showPortal(account);
-  }).catch(() => { localStorage.removeItem(storageKey); setMode('signin'); });
+  }).catch(() => { localStorage.removeItem(storageKey); setMode(hadCachedAccount ? 'signin' : 'signup'); });
 })();
