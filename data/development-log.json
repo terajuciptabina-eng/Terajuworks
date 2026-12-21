@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-21T15:11:37.045Z"
   },
   {
+    "id": "DEV-20261221-3c84e31",
+    "date": "2026-12-21",
+    "title": "Add Google and Facebook sign-up buttons (#2)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Add Google and Facebook sign-up buttons (#2)",
+    "details": "Automatic entry from commit 3c84e31. Changed files: contractor.html, homeowner.html.",
+    "commit": "3c84e31170437d75d76fcdf8147c3216ac79a2ac",
+    "updatedAt": "2026-12-21T15:18:41.716Z"
+  },
+  {
     "id": "DEV-20261218-b7834ef",
     "date": "2026-12-18",
     "title": "Add /admin route for integrated TerajuWorks Admin",
