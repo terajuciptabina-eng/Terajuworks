@@ -1,7 +1,8 @@
 (() => {
   const role = document.body.dataset.role;
   if (!role) return;
-  const API_BASE = 'https://terajuciptabina.vercel.app';\n  const AUTH_API_BASE = 'https://auth.terajuworks.hellogomogie.com';
+  const API_BASE = 'https://terajuciptabina.vercel.app';
+  const AUTH_API_BASE = 'https://auth.terajuworks.hellogomogie.com';
   const isHomeowner = role === 'homeowner';
   const idKey = isHomeowner ? 'homeownerId' : 'contractorId';
   const storageKey = `teraju.${role}.github.v1`;
@@ -119,7 +120,8 @@
     try { await authRequest('/auth/resend-verification', { role, email }); clearError(); alert('If the account requires verification, an activation email will be sent.'); }
     catch (err) { setError(err.message); }
   });
-\n  if (emailInput) { emailInput.type = 'email'; emailInput.autocomplete = 'email'; }
+
+  if (emailInput) { emailInput.type = 'email'; emailInput.autocomplete = 'email'; }
   if (phoneInput) { phoneInput.type = 'tel'; phoneInput.autocomplete = 'tel'; phoneInput.inputMode = 'tel'; phoneInput.placeholder = 'Enter your local phone number'; }
 
   function setMode(next) {
@@ -504,7 +506,8 @@ ${workspaceUrl}`;
   }, true);
   signInTab.addEventListener('click', () => setMode('signin'), true); signUpTab.addEventListener('click', () => setMode('signup'), true);
   document.getElementById('logout')?.addEventListener('click', async () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } try { await authRequest('/auth/logout', {}); } catch {} localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
-  const hadCachedAccount = !!getLocal();\n  authRequest('/auth/me').then(async result => {
+  const hadCachedAccount = !!getLocal();
+  authRequest('/auth/me').then(async result => {
     if (!result.account) throw new Error('No active session');
     let account;
     try { account = await getAccount(result.account.legacy_account_id || result.account.id); }
