@@ -507,6 +507,7 @@ ${workspaceUrl}`;
   signInTab.addEventListener('click', () => setMode('signin'), true); signUpTab.addEventListener('click', () => setMode('signup'), true);
   document.getElementById('logout')?.addEventListener('click', async () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } try { await authRequest('/auth/logout', {}); } catch {} localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
   const hadCachedAccount = !!getLocal();
+  setMode(hadCachedAccount ? 'signin' : 'signup');
   authRequest('/auth/me').then(async result => {
     if (!result.account) throw new Error('No active session');
     let account;
