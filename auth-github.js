@@ -335,7 +335,7 @@ ${workspaceUrl}`;
     if (profile.logoDataUrl.length > 900000) return setProfileStatus('Logo image is too large. Please use a smaller image.');
     profileSave.disabled = true; profileSave.textContent = 'Saving…'; setProfileStatus('');
     try {
-      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'contractor', id:currentRecord[idKey], profile }) });
+      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'contractor', id:currentRecord[idKey], profile }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Unable to save contractor profile.');
       currentRecord = data.record || { ...currentRecord, profile:{ ...(currentRecord.profile||{}), ...profile } };
@@ -380,6 +380,7 @@ ${workspaceUrl}`;
     try {
       const response = await fetch(API_BASE + '/api/auth', {
         method:'PATCH',
+        credentials:'include',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           role:'contractor',
