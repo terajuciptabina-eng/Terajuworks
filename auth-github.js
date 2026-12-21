@@ -519,6 +519,10 @@ ${workspaceUrl}`;
   document.getElementById('logout')?.addEventListener('click', async () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } try { await authRequest('/auth/logout', {}); } catch {} localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
   const hadCachedAccount = !!getLocal();
   setMode(hadCachedAccount ? 'signin' : 'signup');
+  if (new URLSearchParams(location.search).get('oauth') === 'signup_required') {
+    setMode('signup');
+    setError('No existing TERAJUWORKS account was found for this email. Create your account with email and password first, verify it, then use Google or Facebook to sign in.');
+  }
   authRequest('/auth/me').then(async result => {
     if (!result.account) throw new Error('No active session');
     let account;
