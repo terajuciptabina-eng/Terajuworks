@@ -55,6 +55,17 @@
     "updatedAt": "2026-12-21T19:34:42.279Z"
   },
   {
+    "id": "DEV-20261222-20b885d",
+    "date": "2026-12-22",
+    "title": "Unify legacy migration controls into original TerajuWorks Admin",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Unify legacy migration controls into original TerajuWorks Admin",
+    "details": "Automatic entry from commit 20b885d. Changed files: admin.html.",
+    "commit": "20b885d9a2e90a411f9279eb560f0c6ad4e241a2",
+    "updatedAt": "2026-12-21T19:41:09.912Z"
+  },
+  {
     "id": "DEV-20261221-a102561",
     "date": "2026-12-21",
     "title": "TerajuWorks secure email and social sign-in",
