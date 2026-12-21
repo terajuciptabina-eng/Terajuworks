@@ -253,7 +253,7 @@ ${workspaceUrl}`;
     homeProfileSave.textContent = 'Saving…';
     setHomeProfileStatus('');
     try {
-      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'homeowner', id:currentRecord[idKey], profile }) });
+      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'homeowner', id:currentRecord[idKey], profile }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Unable to save homeowner profile.');
       currentRecord = data.record || { ...currentRecord, profile:{ ...(currentRecord.profile||{}), ...profile } };
@@ -443,7 +443,7 @@ ${workspaceUrl}`;
   homeProfileSave?.addEventListener('click', saveHomeProfile, true);
 
   async function getAccount(id) {
-    const response = await fetch(`${API_BASE}/api/auth?role=${encodeURIComponent(role)}&id=${encodeURIComponent(id)}`).catch(() => null);
+    const response = await fetch(`${API_BASE}/api/auth?role=${encodeURIComponent(role)}&id=${encodeURIComponent(id)}`, {credentials:'include'}).catch(() => null);
     if (!response) throw new Error('Unable to reach the account service.'); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.message || 'Account not found.'); return data;
   }
   async function syncLocalAccount(record) {
@@ -457,7 +457,7 @@ ${workspaceUrl}`;
     }
   }
   async function postAccount(body) {
-    const response = await fetch(`${API_BASE}/api/auth`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(() => null);
+    const response = await fetch(`${API_BASE}/api/auth`, {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(() => null);
     if (!response) throw new Error('Unable to reach the account service.'); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.message || 'Account request failed.'); return data;
   }
   form.addEventListener('submit', async event => {
