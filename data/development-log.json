@@ -88,6 +88,17 @@
     "updatedAt": "2026-12-21T19:34:42.279Z"
   },
   {
+    "id": "DEV-20261222-2725f4a",
+    "date": "2026-12-22",
+    "title": "fix: route cost estimate history through auth gateway",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "fix: route cost estimate history through auth gateway",
+    "details": "Automatic entry from commit 2725f4a. Changed files: quotations.html.",
+    "commit": "2725f4a3e36da96acfc8e81b69a5278d6bdb2e24",
+    "updatedAt": "2026-12-21T20:06:55.976Z"
+  },
+  {
     "id": "DEV-20261222-2495f7d",
     "date": "2026-12-22",
     "title": "Route Legacy Account Migration card to dedicated page",
