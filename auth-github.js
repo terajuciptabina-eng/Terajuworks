@@ -1,7 +1,7 @@
 (() => {
   const role = document.body.dataset.role;
   if (!role) return;
-  const API_BASE = 'https://terajuciptabina.vercel.app';
+  const API_BASE = 'https://terajuciptabina.vercel.app';\n  const AUTH_API_BASE = 'https://auth.terajuworks.hellogomogie.com';
   const isHomeowner = role === 'homeowner';
   const idKey = isHomeowner ? 'homeownerId' : 'contractorId';
   const storageKey = `teraju.${role}.github.v1`;
@@ -79,15 +79,55 @@
     return true;
   };
 
-  if (emailInput) { emailInput.type = 'email'; emailInput.autocomplete = 'email'; }
+
+  const passwordField = document.createElement('label');
+  passwordField.className = 'block';
+  passwordField.id = 'accountPasswordField';
+  passwordField.innerHTML = '<span class="mb-2 block text-sm font-semibold">Password</span><input id="accountPasswordInput" type="password" minlength="9" autocomplete="new-password" required class="w-full rounded-2xl border border-slate-300 bg-white/90 px-4 py-3 outline-none transition focus:border-[#b58a3a] focus:ring-2 focus:ring-[#b58a3a]/15" placeholder="At least 9 characters"><span class="mt-1 block text-xs text-slate-500" id="passwordHint">Minimum 9 characters.</span>';
+  const passwordInput = passwordField.querySelector('input');
+  const oauthActions = document.createElement('div');
+  oauthActions.id = 'oauthActions';
+  oauthActions.className = 'grid grid-cols-2 gap-2';
+  oauthActions.innerHTML = '<button type="button" id="googleAuthButton" class="rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800">Continue with Google</button><button type="button" id="facebookAuthButton" class="rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800">Continue with Facebook</button>';
+  const accountHelp = document.createElement('div');
+  accountHelp.id = 'accountHelpActions';
+  accountHelp.className = 'flex flex-wrap justify-between gap-3 text-xs';
+  accountHelp.innerHTML = '<button type="button" id="forgotPasswordButton" class="font-semibold text-slate-600 underline">Forgot password?</button><button type="button" id="resendVerificationButton" class="font-semibold text-slate-600 underline">Resend activation email</button>';
+  const submitButton = document.getElementById('authButton');
+  form.insertBefore(passwordField, submitButton);
+  form.insertBefore(oauthActions, submitButton);
+  form.insertBefore(accountHelp, submitButton);
+  async function authRequest(path, body) {
+    const response = await fetch(AUTH_API_BASE + path, { method: body ? 'POST' : 'GET', credentials:'include', headers: body ? {'Content-Type':'application/json'} : {}, body: body ? JSON.stringify(body) : undefined }).catch(() => null);
+    if (!response) throw new Error('Secure account service is not reachable yet.');
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || data.message || 'Account request failed.');
+    return data;
+  }
+  function startOAuth(provider) { window.location.assign(AUTH_API_BASE + '/auth/oauth/' + provider + '?role=' + encodeURIComponent(role)); }
+  document.getElementById('googleAuthButton').addEventListener('click', () => startOAuth('google'));
+  document.getElementById('facebookAuthButton').addEventListener('click', () => startOAuth('facebook'));
+  document.getElementById('forgotPasswordButton').addEventListener('click', async () => {
+    const email = String(emailInput?.value || '').trim().toLowerCase();
+    if (!validEmail(email)) return setError('Enter your registered email address first.');
+    try { await authRequest('/auth/forgot', { role, email }); clearError(); alert('If the account exists, password reset instructions will be emailed.'); }
+    catch (err) { setError(err.message); }
+  });
+  document.getElementById('resendVerificationButton').addEventListener('click', async () => {
+    const email = String(emailInput?.value || '').trim().toLowerCase();
+    if (!validEmail(email)) return setError('Enter your registered email address first.');
+    try { await authRequest('/auth/resend-verification', { role, email }); clearError(); alert('If the account requires verification, an activation email will be sent.'); }
+    catch (err) { setError(err.message); }
+  });
+\n  if (emailInput) { emailInput.type = 'email'; emailInput.autocomplete = 'email'; }
   if (phoneInput) { phoneInput.type = 'tel'; phoneInput.autocomplete = 'tel'; phoneInput.inputMode = 'tel'; phoneInput.placeholder = 'Enter your local phone number'; }
 
   function setMode(next) {
     mode = next; clearError(); generated.classList.add('hidden'); const signup = next === 'signup';
     title.textContent = signup ? `Create ${isHomeowner ? 'homeowner' : 'contractor'} account` : `${isHomeowner ? 'Homeowner' : 'Contractor'} sign in`;
-    description.textContent = signup ? `Create your ${isHomeowner ? 'home project' : 'contractor'} workspace.` : `Enter the ${isHomeowner ? 'Homeowner' : 'Contractor'} ID generated during Sign Up.`;
-    idField.classList.toggle('hidden', signup); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.toggle('hidden', !signup); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); if(countryInput) countryInput.required = signup;
-    idInput.required = !signup; nameInput.required = signup; if (emailInput) emailInput.required = signup; if (phoneInput) phoneInput.required = signup; button.textContent = signup ? 'Create workspace' : 'Enter workspace';
+    description.textContent = signup ? `Create your ${isHomeowner ? 'home project' : 'contractor'} workspace.` : 'Sign in securely using your registered email and password.';
+    idField.classList.add('hidden'); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.remove('hidden'); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); passwordField.classList.remove('hidden'); passwordInput.autocomplete = signup ? 'new-password' : 'current-password'; document.getElementById('passwordHint').textContent = signup ? 'Minimum 9 characters.' : 'Enter your account password.'; oauthActions.classList.toggle('hidden', signup); accountHelp.classList.toggle('hidden', signup); if(countryInput) countryInput.required = signup;
+    idInput.required = false; nameInput.required = signup; if (emailInput) emailInput.required = true; if (phoneInput) phoneInput.required = signup; passwordInput.required = true; passwordInput.minLength = signup ? 9 : 1; button.textContent = signup ? 'Create workspace' : 'Enter workspace';
     signInTab.className = signup ? 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500' : 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950';
     signUpTab.className = signup ? 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950' : 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500';
   }
@@ -422,50 +462,53 @@ ${workspaceUrl}`;
     event.preventDefault(); event.stopImmediatePropagation(); clearError();
     button.disabled = true; button.textContent = mode === 'signup' ? 'Creating…' : 'Signing in…';
     try {
+      const email = String(emailInput?.value || '').trim().toLowerCase();
+      const password = String(passwordInput.value || '');
+      if (!validEmail(email)) throw new Error('Please enter a valid email address.');
+      if (!password || (mode === 'signup' && password.length < 9)) throw new Error('Password must contain at least 9 characters.');
       if (mode === 'signup') {
-        const name = nameInput.value.trim(), email = emailInput?.value.trim() || '', phone = phoneInput?.value.trim() || '', country = String(countryInput?.value || '').trim().toUpperCase();
+        const name = nameInput.value.trim(), phone = phoneInput?.value.trim() || '', country = String(countryInput?.value || '').trim().toUpperCase();
         if (!name) throw new Error('Name is required.');
-        if (!validEmail(email)) throw new Error('Please enter a valid email address.');
         if (!DIAL_CODES[country]) throw new Error('Please select your country of registration.');
         if (!validPhone(phone, country)) throw new Error('Please enter a valid local phone number for the selected country.');
-        const data = await postAccount({role,name,email,phone,country});
-        trackEvent('sign_up', { signup_role: role, generated_id: data.id, method: 'github_account_store' });
-        generated.innerHTML = `<strong>Your ${isHomeowner ? 'Homeowner' : 'Contractor'} ID:</strong><br><span class=\"mt-1 inline-block text-lg font-bold tracking-wide text-slate-950\">${escapeHtml(data.id)}</span><br><span class=\"text-xs text-slate-500\">Keep this ID. You will use it to sign in later.</span>`;
+        const pendingKey = 'teraju.pending.' + role + '.' + email;
+        let legacyId = sessionStorage.getItem(pendingKey) || '';
+        let legacyRecord;
+        if (legacyId) legacyRecord = await getAccount(legacyId);
+        else {
+          const legacy = await postAccount({role,name,email,phone,country});
+          legacyId = legacy.id || legacy.record?.[idKey];
+          if (!legacyId) throw new Error('Legacy account reference was not returned.');
+          sessionStorage.setItem(pendingKey, legacyId);
+          legacyRecord = legacy.record;
+        }
+        const secure = await authRequest('/auth/signup', {role,name,email,password,legacyAccountId:legacyId});
+        sessionStorage.removeItem(pendingKey);
+        trackEvent('sign_up', { signup_role: role, generated_id: legacyId, method: 'email_password' });
+        generated.innerHTML = '<strong>Your existing ' + (isHomeowner ? 'Homeowner' : 'Contractor') + ' ID:</strong><br><span class="mt-1 inline-block text-lg font-bold tracking-wide text-slate-950">' + escapeHtml(legacyId) + '</span><br><span class="text-xs text-slate-500">Your account is created. Check your email to activate it before signing in.</span>';
         generated.classList.remove('hidden');
-        showPortal(data.record);
-        // Build the WhatsApp destination without navigating away from the new workspace.
-        // The user opens it deliberately from the success popup, in a separate tab.
-        let whatsappUrl = '';
-        try { whatsappUrl = openSignupWhatsApp(data.record, name, data.record?.profile?.phone || phone); } catch (whatsappError) { console.warn('WhatsApp link unavailable:', whatsappError); }
-        showSignupPopup(data.record, data.emailSent === true, email, whatsappUrl);
-        if (role === 'contractor') openProfile(data.record, { onboarding: true });
+        showSignupPopup(legacyRecord, secure.verificationEmailSent === true, email, '');
+        if (role === 'contractor') setError('After activating your email, sign in to complete your Contractor Profile.');
       } else {
-        const id = idInput.value.trim().toUpperCase();
-        if (!id) throw new Error(`Please enter your ${isHomeowner ? 'Homeowner' : 'Contractor'} ID.`);
-        const account = await getAccount(id);
-        trackEvent('login', { login_role: role, method: 'github_account_store' });
+        const result = await authRequest('/auth/login', {role,email,password});
+        let account;
+        try { account = await getAccount(result.account.id); }
+        catch { account = { [idKey]: result.account.id, role, country:'', profile:{name:result.account.name,email:result.account.email,phone:''}, state:'active' }; }
+        trackEvent('login', { login_role: role, method: 'email_password' });
         showPortal(account);
+        if (role === 'contractor' && !account.profile?.contractorProfileConfigured) openProfile(account, { onboarding:true });
       }
     } catch (err) {
       setError(err.message || 'Unable to complete the request.');
-    }
-    finally { button.disabled = false; button.textContent = mode === 'signup' ? 'Create workspace' : 'Enter workspace'; }
+    } finally { button.disabled = false; button.textContent = mode === 'signup' ? 'Create workspace' : 'Sign in'; }
   }, true);
   signInTab.addEventListener('click', () => setMode('signin'), true); signUpTab.addEventListener('click', () => setMode('signup'), true);
-  document.getElementById('logout')?.addEventListener('click', () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
-  const query = new URLSearchParams(location.search);
-  const queryId = String(query.get(idKey) || query.get('id') || '').trim().toUpperCase();
-  const local = getLocal();
-  if (queryId) {
-    if (local?.[idKey] === queryId) {
-      showPortal(local); syncLocalAccount(local);
-    } else {
-      getAccount(queryId).then(account => showPortal(account)).catch(() => {
-        if (local?.[idKey]) { showPortal(local); syncLocalAccount(local); }
-        else setMode('signin');
-      });
-    }
-  } else if (local?.[idKey]) {
-    showPortal(local); syncLocalAccount(local);
-  } else setMode('signup');
+  document.getElementById('logout')?.addEventListener('click', async () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } try { await authRequest('/auth/logout', {}); } catch {} localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
+  authRequest('/auth/me').then(async result => {
+    if (!result.account) throw new Error('No active session');
+    let account;
+    try { account = await getAccount(result.account.legacy_account_id || result.account.id); }
+    catch { account = { [idKey]: result.account.legacy_account_id || result.account.id, role, profile:{name:result.account.full_name,email:result.account.email}, state:'active' }; }
+    showPortal(account);
+  }).catch(() => { localStorage.removeItem(storageKey); setMode('signin'); });
 })();
