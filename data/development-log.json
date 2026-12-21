@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-21T17:09:18.604Z"
   },
   {
+    "id": "DEV-20261222-353d6b0",
+    "date": "2026-12-22",
+    "title": "Fix inline OAuth links on homeowner and contractor pages (#4)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Fix inline OAuth links on homeowner and contractor pages (#4)",
+    "details": "Automatic entry from commit 353d6b0. Changed files: contractor.html, homeowner.html.",
+    "commit": "353d6b0b11769ccfa5908f1e5d737a4f7dc23bab",
+    "updatedAt": "2026-12-21T17:19:46.994Z"
+  },
+  {
     "id": "DEV-20261221-a102561",
     "date": "2026-12-21",
     "title": "TerajuWorks secure email and social sign-in",
