@@ -100,7 +100,8 @@
   accountHelp.className = 'flex flex-wrap justify-between gap-3 text-xs';
   accountHelp.innerHTML = '<button type="button" id="forgotPasswordButton" class="font-semibold text-slate-600 underline">Forgot password?</button><button type="button" id="resendVerificationButton" class="font-semibold text-slate-600 underline">Resend activation email</button>';
   const submitButton = document.getElementById('authButton');
-  form.insertBefore(passwordField, submitButton);\n  form.insertBefore(passwordConfirmField, submitButton);
+  form.insertBefore(passwordField, submitButton);
+  form.insertBefore(passwordConfirmField, submitButton);
   form.insertBefore(oauthActions, submitButton);
   form.insertBefore(accountHelp, submitButton);
   async function authRequest(path, body) {
@@ -474,7 +475,8 @@ ${workspaceUrl}`;
       const email = String(emailInput?.value || '').trim().toLowerCase();
       const password = String(passwordInput.value || '');
       if (!validEmail(email)) throw new Error('Please enter a valid email address.');
-      if (!password || (mode === 'signup' && password.length < 9)) throw new Error('Password must contain at least 9 characters.');\n      if (mode === 'signup' && password !== passwordConfirmInput.value) throw new Error('Passwords do not match.');
+      if (!password || (mode === 'signup' && password.length < 9)) throw new Error('Password must contain at least 9 characters.');
+      if (mode === 'signup' && password !== passwordConfirmInput.value) throw new Error('Passwords do not match.');
       if (mode === 'signup') {
         const name = nameInput.value.trim(), phone = phoneInput?.value.trim() || '', country = String(countryInput?.value || '').trim().toUpperCase();
         if (!name) throw new Error('Name is required.');
