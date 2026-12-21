@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261222-f6c1f56",
+    "date": "2026-12-22",
+    "title": "Point TerajuWorks auth clients to root-level auth hostname (#3)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Point TerajuWorks auth clients to root-level auth hostname (#3)",
+    "details": "Automatic entry from commit f6c1f56. Changed files: account-action.js, auth-github.js.",
+    "commit": "f6c1f56568853e53386c9b8098fd976f2b6edc50",
+    "updatedAt": "2026-12-21T17:09:18.604Z"
+  },
+  {
     "id": "DEV-20261221-a102561",
     "date": "2026-12-21",
     "title": "TerajuWorks secure email and social sign-in",
