@@ -11,7 +11,7 @@ on:
       - "reset-password.html"
       - ".github/workflows/terajuworks-auth-check.yml"
   push:
-    branches: [main]
+    branches: [main, "feat/terajuworks-secure-account-auth"]
     paths:
       - "auth-github.js"
       - "account-action.js"
