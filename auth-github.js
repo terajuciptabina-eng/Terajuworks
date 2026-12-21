@@ -500,7 +500,7 @@ ${workspaceUrl}`;
         generated.classList.remove('hidden');
         let whatsappUrl = '';
         try { whatsappUrl = openSignupWhatsApp(legacyRecord, name, legacyRecord?.profile?.phone || phone); } catch (whatsappError) { console.warn('WhatsApp link unavailable:', whatsappError); }
-        showSignupPopup(legacyRecord, legacyEmailSent, email, whatsappUrl, secure.verificationEmailSent === true);
+        showSignupPopup(legacyRecord, legacy.emailSent === true, email, whatsappUrl, secure.verificationEmailSent === true);
         if (role === 'contractor') setError('After activating your email, sign in to complete your Contractor Profile.');
       } else {
         const result = await authRequest('/auth/login', {role,email,password});
