@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261221-a102561",
+    "date": "2026-12-21",
+    "title": "TerajuWorks secure email and social sign-in",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "TerajuWorks secure email and social sign-in",
+    "details": "Automatic entry from commit a102561. Changed files: .github/workflows/terajuworks-auth-check.yml, account-action.js, activate-account.html, auth-github.js, contractor.html, homeowner.html, project-control-api.js, quotation-records.js, reset-password.html, verify-email.html.",
+    "commit": "a1025616cb4b4dd261a95c9e7daba01013ccba06",
+    "updatedAt": "2026-12-21T15:11:37.045Z"
+  },
+  {
     "id": "DEV-20261218-b7834ef",
     "date": "2026-12-18",
     "title": "Add /admin route for integrated TerajuWorks Admin",
