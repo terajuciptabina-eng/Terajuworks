@@ -1,5 +1,5 @@
 (() => {
- const API='https://auth.terajuworks.hellogomogie.com';
+ const API='https://auth.hellogomogie.com';
  const token=new URLSearchParams(location.search).get('token')||'';
  const status=document.getElementById('status');
  const form=document.getElementById('passwordForm');

@@ -1,8 +1,8 @@
 (() => {
   const role = document.body.dataset.role;
   if (!role) return;
-  const API_BASE = 'https://auth.terajuworks.hellogomogie.com';
-  const AUTH_API_BASE = 'https://auth.terajuworks.hellogomogie.com';
+  const API_BASE = 'https://auth.hellogomogie.com';
+  const AUTH_API_BASE = 'https://auth.hellogomogie.com';
   const isHomeowner = role === 'homeowner';
   const idKey = isHomeowner ? 'homeownerId' : 'contractorId';
   const storageKey = `teraju.${role}.github.v1`;
