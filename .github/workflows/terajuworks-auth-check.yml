@@ -24,4 +24,4 @@ jobs:
         with:
           node-version: 22
       - run: node --check auth-github.js
-      - run: node --check account-action.js
+      - run: node --check account-action.js\n      - run: node --check quotation-records.js\n      - run: node --check project-control-api.js
