@@ -748,6 +748,17 @@
     "updatedAt": "2026-12-21T17:19:46.994Z"
   },
   {
+    "id": "DEV-20261222-2d6088e",
+    "date": "2026-12-22",
+    "title": "fix: call permanent account deletion endpoint from admin UI",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: call permanent account deletion endpoint from admin UI",
+    "details": "Automatic entry from commit 2d6088e. Changed files: admin-database.html.",
+    "commit": "2d6088e89e848feb3b46e0e0401014a19e588cc1",
+    "updatedAt": "2026-12-22T09:14:14.999Z"
+  },
+  {
     "id": "DEV-20261222-2bc8941",
     "date": "2026-12-22",
     "title": "test: assert D1 rateSet payload while preserving non-MY isolation",
