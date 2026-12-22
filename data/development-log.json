@@ -440,6 +440,17 @@
     "updatedAt": "2026-12-21T17:19:46.994Z"
   },
   {
+    "id": "DEV-20261222-2bc8941",
+    "date": "2026-12-22",
+    "title": "test: assert D1 rateSet payload while preserving non-MY isolation",
+    "module": "General",
+    "status": "Completed",
+    "summary": "test: assert D1 rateSet payload while preserving non-MY isolation",
+    "details": "Automatic entry from commit 2bc8941. Changed files: tests/unverified-market-defaults.test.js.",
+    "commit": "2bc8941cdbbf2e123b87bf5cde02f61c73cc4fb4",
+    "updatedAt": "2026-12-22T06:01:56.078Z"
+  },
+  {
     "id": "DEV-20261222-2754dcd",
     "date": "2026-12-22",
     "title": "restore original TerajuWorks Admin Control Panel",
