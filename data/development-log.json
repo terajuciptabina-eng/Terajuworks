@@ -209,6 +209,17 @@
     "updatedAt": "2026-12-22T05:48:30.858Z"
   },
   {
+    "id": "DEV-20261222-9961d8c",
+    "date": "2026-12-22",
+    "title": "fix: remove GitHub account database fallback from admin quotation app",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "fix: remove GitHub account database fallback from admin quotation app",
+    "details": "Automatic entry from commit 9961d8c. Changed files: TerajuWorks/admin-quotation-app.html.",
+    "commit": "9961d8c1663d18eec31a5298440d691386577935",
+    "updatedAt": "2026-12-22T05:58:46.303Z"
+  },
+  {
     "id": "DEV-20261222-976eba9",
     "date": "2026-12-22",
     "title": "Route account country verification through authenticated Worker (#5)",
