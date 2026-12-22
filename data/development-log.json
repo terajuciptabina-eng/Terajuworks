@@ -77,6 +77,17 @@
     "updatedAt": "2026-12-22T02:28:11.703Z"
   },
   {
+    "id": "DEV-20261222-8698846",
+    "date": "2026-12-22",
+    "title": "Fix account profile API base after OAuth sign-in (#11)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Fix account profile API base after OAuth sign-in (#11)",
+    "details": "Automatic entry from commit 8698846. Changed files: auth-github.js.",
+    "commit": "86988469359bc7170b38025dce52a4c105ae4b96",
+    "updatedAt": "2026-12-22T04:02:51.654Z"
+  },
+  {
     "id": "DEV-20261222-6cb2997",
     "date": "2026-12-22",
     "title": "Publish unified original Admin with legacy migration panel",
