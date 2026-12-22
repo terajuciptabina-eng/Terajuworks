@@ -242,6 +242,17 @@
     "updatedAt": "2026-12-22T05:48:30.858Z"
   },
   {
+    "id": "DEV-20261222-9e8d39f",
+    "date": "2026-12-22",
+    "title": "chore: remove retired serverless API files",
+    "module": "General",
+    "status": "Completed",
+    "summary": "chore: remove retired serverless API files",
+    "details": "Automatic entry from commit 9e8d39f. Changed files: api/package.json.",
+    "commit": "9e8d39f7ee66aed3355eeec390905cfeb91edfc6",
+    "updatedAt": "2026-12-22T06:07:14.176Z"
+  },
+  {
     "id": "DEV-20261222-9961d8c",
     "date": "2026-12-22",
     "title": "fix: remove GitHub account database fallback from admin quotation app",
