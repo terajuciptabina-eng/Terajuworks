@@ -1,7 +1,7 @@
 (() => {
   const role = document.body.dataset.role;
   if (!role) return;
-  const API_BASE = 'https://terajuciptabina.vercel.app';
+  const API_BASE = 'https://auth.hellogomogie.com';
   const isHomeowner = role === 'homeowner';
   const idKey = isHomeowner ? 'homeownerId' : 'contractorId';
   const storageKey = `teraju.${role}.github.v1`;
@@ -26,7 +26,7 @@
   let currentRecord = null, profileLogoDataUrl = '';
   let mode = 'signup';
   const getLocal = () => { try { return JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { return null; } };
-  // GitHub is the source of truth. Browser storage is only a small convenience cache,
+  // Cloudflare D1 is the source of truth. Browser storage is only a small convenience cache,
   // never a prerequisite for signing in. Do not cache planner records or embedded logo data.
   const setLocal = record => {
     const id = String(record?.[idKey] || '').trim().toUpperCase();
@@ -211,7 +211,7 @@ ${workspaceUrl}`;
     homeProfileSave.textContent = 'Saving…';
     setHomeProfileStatus('');
     try {
-      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'homeowner', id:currentRecord[idKey], profile }) });
+      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'homeowner', id:currentRecord[idKey], profile }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Unable to save homeowner profile.');
       currentRecord = data.record || { ...currentRecord, profile:{ ...(currentRecord.profile||{}), ...profile } };
@@ -293,7 +293,7 @@ ${workspaceUrl}`;
     if (profile.logoDataUrl.length > 900000) return setProfileStatus('Logo image is too large. Please use a smaller image.');
     profileSave.disabled = true; profileSave.textContent = 'Saving…'; setProfileStatus('');
     try {
-      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'contractor', id:currentRecord[idKey], profile }) });
+      const response = await fetch(API_BASE + '/api/auth', { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role:'contractor', id:currentRecord[idKey], profile }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Unable to save contractor profile.');
       currentRecord = data.record || { ...currentRecord, profile:{ ...(currentRecord.profile||{}), ...profile } };
@@ -338,6 +338,7 @@ ${workspaceUrl}`;
     try {
       const response = await fetch(API_BASE + '/api/auth', {
         method:'PATCH',
+        credentials:'include',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           role:'contractor',
@@ -401,7 +402,7 @@ ${workspaceUrl}`;
   homeProfileSave?.addEventListener('click', saveHomeProfile, true);
 
   async function getAccount(id) {
-    const response = await fetch(`${API_BASE}/api/auth?role=${encodeURIComponent(role)}&id=${encodeURIComponent(id)}`).catch(() => null);
+    const response = await fetch(`${API_BASE}/api/auth?role=${encodeURIComponent(role)}&id=${encodeURIComponent(id)}`, { credentials:'include' }).catch(() => null);
     if (!response) throw new Error('Unable to reach the account service.'); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.message || 'Account not found.'); return data;
   }
   async function syncLocalAccount(record) {
@@ -415,7 +416,7 @@ ${workspaceUrl}`;
     }
   }
   async function postAccount(body) {
-    const response = await fetch(`${API_BASE}/api/auth`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(() => null);
+    const response = await fetch(`${API_BASE}/auth/legacy-signup`, {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(() => null);
     if (!response) throw new Error('Unable to reach the account service.'); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.message || 'Account request failed.'); return data;
   }
   form.addEventListener('submit', async event => {
@@ -442,8 +443,11 @@ ${workspaceUrl}`;
       } else {
         const id = idInput.value.trim().toUpperCase();
         if (!id) throw new Error(`Please enter your ${isHomeowner ? 'Homeowner' : 'Contractor'} ID.`);
-        const account = await getAccount(id);
-        trackEvent('login', { login_role: role, method: 'github_account_store' });
+        const login = await fetch(API_BASE + '/auth/legacy-login', { method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ role, id }) });
+        const loginData = await login.json().catch(() => ({}));
+        if (!login.ok || !loginData.record) throw new Error(loginData.error || 'Unable to sign in to this workspace.');
+        const account = loginData.record;
+        trackEvent('login', { login_role: role, method: 'cloudflare_d1_legacy_id' });
         showPortal(account);
       }
     } catch (err) {
@@ -452,7 +456,7 @@ ${workspaceUrl}`;
     finally { button.disabled = false; button.textContent = mode === 'signup' ? 'Create workspace' : 'Enter workspace'; }
   }, true);
   signInTab.addEventListener('click', () => setMode('signin'), true); signUpTab.addEventListener('click', () => setMode('signup'), true);
-  document.getElementById('logout')?.addEventListener('click', () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
+  document.getElementById('logout')?.addEventListener('click', async () => { const logoutButton=document.getElementById('logout'); if(logoutButton){ logoutButton.disabled=true; logoutButton.textContent='Logging out…'; } try{ await fetch(API_BASE+'/auth/logout',{method:'POST',credentials:'include'}); }catch{} localStorage.removeItem(storageKey); try{ sessionStorage.removeItem('teraju.workspace.context.v1'); }catch{} window.location.replace(location.pathname); }, true);
   const query = new URLSearchParams(location.search);
   const queryId = String(query.get(idKey) || query.get('id') || '').trim().toUpperCase();
   const local = getLocal();
