@@ -2,7 +2,7 @@
   'use strict';
   if (window.__tcQuotationRecordsLoaded) return;
   window.__tcQuotationRecordsLoaded = true;
-  const API_BASE = 'https://auth.terajuworks.hellogomogie.com';
+  const API_BASE = 'https://auth.hellogomogie.com';
   const params = new URLSearchParams(location.search);
   const plannerType = /renovationplanner(?:-v2)?\.html?$/i.test(location.pathname) ? 'renovation' : ((params.get('plannerType') || 'build').toLowerCase() === 'renovation' ? 'renovation' : 'build');
   const role = (params.get('audience') || document.body.dataset.role || 'homeowner').toLowerCase() === 'contractor' ? 'contractor' : 'homeowner';
