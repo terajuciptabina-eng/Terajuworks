@@ -187,6 +187,17 @@
     "updatedAt": "2026-12-21T19:56:01.671Z"
   },
   {
+    "id": "DEV-20261222-4273ae2",
+    "date": "2026-12-22",
+    "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "details": "Automatic entry from commit 4273ae2. Changed files: TerajuWorks/admin-class-registration.html.",
+    "commit": "4273ae249b1d1a8c84eb4c890cd2f0bca103680e",
+    "updatedAt": "2026-12-22T05:44:57.906Z"
+  },
+  {
     "id": "DEV-20261222-353d6b0",
     "date": "2026-12-22",
     "title": "Fix inline OAuth links on homeowner and contractor pages (#4)",
