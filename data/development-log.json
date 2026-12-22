@@ -264,6 +264,17 @@
     "updatedAt": "2026-12-22T05:43:35.066Z"
   },
   {
+    "id": "DEV-20261222-4509183",
+    "date": "2026-12-22",
+    "title": "fix: route remaining TerajuWorks data APIs through Cloudflare",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix: route remaining TerajuWorks data APIs through Cloudflare",
+    "details": "Automatic entry from commit 4509183. Changed files: TerajuWorks/contract.html.",
+    "commit": "45091832066dfc7e631c21b41b57c1cce7a7dffa",
+    "updatedAt": "2026-12-22T05:48:26.218Z"
+  },
+  {
     "id": "DEV-20261222-44495b1",
     "date": "2026-12-22",
     "title": "Add dedicated Legacy Account Migration admin page",
