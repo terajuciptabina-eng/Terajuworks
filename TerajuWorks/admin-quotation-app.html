@@ -54,7 +54,6 @@ th,td{text-align:left;padding:8px 9px;border-bottom:1px solid #eef0f2;font-size:
 </main>
 <script>
 const API='https://api.hellogomogie.com/api/admin';
-const GH='https://api.github.com/repos/terajuciptabina-eng/terajuciptabina/contents/data/users';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,26 +133,10 @@ async function load(){
     const key=sessionStorage.getItem('teraju.admin.key')||localStorage.getItem('teraju.admin.key');
     const id=params.get('id')||'';
     if(!id)throw new Error('Account ID is missing.');
-    let data;
-    if(key){
-      const res=await fetch(API+'?records=1',{headers:{'X-Admin-Key':key},cache:'no-store'});
-      data=await res.json();
-      if(!res.ok)throw new Error(data.message||'Unable to load admin data.');
-    }else{
-      const accounts=[];
-      for(const role of ['homeowners','contractors']){
-        const listRes=await fetch(GH+'/'+role);
-        if(!listRes.ok)throw new Error('Unable to read GitHub database.');
-        const list=await listRes.json();
-        for(const item of list.filter(x=>x.type==='file'&&x.name.endsWith('.json'))){
-          const recRes=await fetch(item.download_url);
-          if(!recRes.ok)continue;
-          const rec=await recRes.json();
-          accounts.push({id:rec.homeownerId||rec.contractorId||'',name:rec.profile?.name||'',plannerRecords:rec.plannerRecords||{}});
-        }
-      }
-      data={accounts};
-    }
+    if(!key)throw new Error('Admin session not found. Please sign in to Admin Control Panel first.');
+    const res=await fetch(API+'?records=1',{headers:{'X-Admin-Key':key},cache:'no-store'});
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.message||'Unable to load D1 admin data.');
     const record=findRecord(data);
     if(!record)throw new Error('Cost estimate record not found.');
     render(record);
