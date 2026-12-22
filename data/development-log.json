@@ -264,6 +264,17 @@
     "updatedAt": "2026-12-22T05:48:30.858Z"
   },
   {
+    "id": "DEV-20261222-9fba295",
+    "date": "2026-12-22",
+    "title": "chore: remove backend API tests from static frontend repository",
+    "module": "General",
+    "status": "Completed",
+    "summary": "chore: remove backend API tests from static frontend repository",
+    "details": "Automatic entry from commit 9fba295. Changed files: tests/cors-origin.test.js.",
+    "commit": "9fba295a176bfd6ad4687b95963e4ee29d37684a",
+    "updatedAt": "2026-12-22T06:11:12.695Z"
+  },
+  {
     "id": "DEV-20261222-9e8d39f",
     "date": "2026-12-22",
     "title": "chore: remove retired serverless API files",
