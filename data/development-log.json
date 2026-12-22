@@ -374,6 +374,17 @@
     "updatedAt": "2026-12-22T06:07:14.176Z"
   },
   {
+    "id": "DEV-20261222-9dcb3ee",
+    "date": "2026-12-22",
+    "title": "fix: route shared TerajuWorks services through Cloudflare API",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "fix: route shared TerajuWorks services through Cloudflare API",
+    "details": "Automatic entry from commit 9dcb3ee. Changed files: shared/preview-branding.js.",
+    "commit": "9dcb3ee8319edda768b28a02c405773fbd15efd0",
+    "updatedAt": "2026-12-22T08:30:42.061Z"
+  },
+  {
     "id": "DEV-20261222-9a6172c",
     "date": "2026-12-22",
     "title": "fix: route TerajuWorks API calls through Cloudflare",
