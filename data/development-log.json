@@ -143,6 +143,17 @@
     "updatedAt": "2026-12-22T05:45:06.442Z"
   },
   {
+    "id": "DEV-20261222-86c707a",
+    "date": "2026-12-22",
+    "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "details": "Automatic entry from commit 86c707a. Changed files: TerajuWorks/admin-insights.html.",
+    "commit": "86c707ad351c30dd2e73290f48bedfa6811301bf",
+    "updatedAt": "2026-12-22T05:45:25.791Z"
+  },
+  {
     "id": "DEV-20261222-8698846",
     "date": "2026-12-22",
     "title": "Fix account profile API base after OAuth sign-in (#11)",
