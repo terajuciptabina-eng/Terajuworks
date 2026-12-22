@@ -363,6 +363,17 @@
     "updatedAt": "2026-12-21T19:41:09.912Z"
   },
   {
+    "id": "DEV-20261222-1f7a80d",
+    "date": "2026-12-22",
+    "title": "fix: load Default Rate metadata from D1 instead of static GitHub file",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: load Default Rate metadata from D1 instead of static GitHub file",
+    "details": "Automatic entry from commit 1f7a80d. Changed files: TerajuWorks/admin-rate-management.html.",
+    "commit": "1f7a80d04da52ec7d2f0f53037513ad6725b807a",
+    "updatedAt": "2026-12-22T05:47:19.183Z"
+  },
+  {
     "id": "DEV-20261222-0f780f5",
     "date": "2026-12-22",
     "title": "fix: route contractor market submissions to Cloudflare API Worker",
