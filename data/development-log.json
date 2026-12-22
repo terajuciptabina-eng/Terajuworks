@@ -550,6 +550,17 @@
     "updatedAt": "2026-12-22T06:01:56.078Z"
   },
   {
+    "id": "DEV-20261222-29bff9a",
+    "date": "2026-12-22",
+    "title": "chore: remove retired backend API tests and workflows from static frontend",
+    "module": "Project Control",
+    "status": "Completed",
+    "summary": "chore: remove retired backend API tests and workflows from static frontend",
+    "details": "Automatic entry from commit 29bff9a. Changed files: tests/project-control-country-isolation.test.js.",
+    "commit": "29bff9aa0146523b629d29b273334a5a73ec6cc6",
+    "updatedAt": "2026-12-22T06:11:06.670Z"
+  },
+  {
     "id": "DEV-20261222-2807c3d",
     "date": "2026-12-22",
     "title": "chore: remove retired backend API tests and workflows from static frontend",
