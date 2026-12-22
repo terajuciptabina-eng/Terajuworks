@@ -88,6 +88,17 @@
     "updatedAt": "2026-12-22T05:45:18.128Z"
   },
   {
+    "id": "DEV-20261222-e6f52c7",
+    "date": "2026-12-22",
+    "title": "fix: route TerajuWorks API calls through Cloudflare",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix: route TerajuWorks API calls through Cloudflare",
+    "details": "Automatic entry from commit e6f52c7. Changed files: auth-github.js.",
+    "commit": "e6f52c782bf197c8d393039f21586c81df9ffcd3",
+    "updatedAt": "2026-12-22T08:29:35.790Z"
+  },
+  {
     "id": "DEV-20261222-e607f5f",
     "date": "2026-12-22",
     "title": "chore: remove backend-only auth workflow from static frontend",
