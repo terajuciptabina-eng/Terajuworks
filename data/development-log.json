@@ -385,6 +385,17 @@
     "updatedAt": "2026-12-22T08:30:42.061Z"
   },
   {
+    "id": "DEV-20261222-9c8cff2",
+    "date": "2026-12-22",
+    "title": "fix: verify permanent account deletion in admin UI",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: verify permanent account deletion in admin UI",
+    "details": "Automatic entry from commit 9c8cff2. Changed files: admin-database.html.",
+    "commit": "9c8cff24d0512b9c846cca1b47c63f80dd3c4407",
+    "updatedAt": "2026-12-22T09:10:04.417Z"
+  },
+  {
     "id": "DEV-20261222-9a6172c",
     "date": "2026-12-22",
     "title": "fix: route TerajuWorks API calls through Cloudflare",
