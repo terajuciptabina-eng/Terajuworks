@@ -330,6 +330,17 @@
     "updatedAt": "2026-12-22T06:07:14.176Z"
   },
   {
+    "id": "DEV-20261222-9a6172c",
+    "date": "2026-12-22",
+    "title": "fix: route TerajuWorks API calls through Cloudflare",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: route TerajuWorks API calls through Cloudflare",
+    "details": "Automatic entry from commit 9a6172c. Changed files: admin-insights.html.",
+    "commit": "9a6172c6b66a8ad51aa781c6d27ba5e0fdb06f1b",
+    "updatedAt": "2026-12-22T08:28:57.102Z"
+  },
+  {
     "id": "DEV-20261222-9961d8c",
     "date": "2026-12-22",
     "title": "fix: remove GitHub account database fallback from admin quotation app",
