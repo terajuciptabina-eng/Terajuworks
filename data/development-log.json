@@ -77,6 +77,17 @@
     "updatedAt": "2026-12-22T05:45:18.128Z"
   },
   {
+    "id": "DEV-20261222-e607f5f",
+    "date": "2026-12-22",
+    "title": "chore: remove backend-only auth workflow from static frontend",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "chore: remove backend-only auth workflow from static frontend",
+    "details": "Automatic entry from commit e607f5f. Changed files: .github/workflows/terajuworks-auth-check.yml.",
+    "commit": "e607f5fcc51ba570d30a520490652113a361d076",
+    "updatedAt": "2026-12-22T06:11:53.980Z"
+  },
+  {
     "id": "DEV-20261222-e3e5ac5",
     "date": "2026-12-22",
     "title": "fix: remove remaining Vercel contractor market request",
