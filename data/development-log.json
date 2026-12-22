@@ -121,6 +121,17 @@
     "updatedAt": "2026-12-22T05:44:06.631Z"
   },
   {
+    "id": "DEV-20261222-8bf1243",
+    "date": "2026-12-22",
+    "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "details": "Automatic entry from commit 8bf1243. Changed files: TerajuWorks/admin-contractor-market-app.html.",
+    "commit": "8bf124301c093dc4aa8bc5ba9d4144258e5f8470",
+    "updatedAt": "2026-12-22T05:45:06.442Z"
+  },
+  {
     "id": "DEV-20261222-8698846",
     "date": "2026-12-22",
     "title": "Fix account profile API base after OAuth sign-in (#11)",
