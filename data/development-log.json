@@ -198,6 +198,17 @@
     "updatedAt": "2026-12-22T02:55:24.392Z"
   },
   {
+    "id": "DEV-20261222-25434b9",
+    "date": "2026-12-22",
+    "title": "fix: route BuildPlanner payments to Cloudflare API Worker",
+    "module": "BuildPlanner",
+    "status": "Completed",
+    "summary": "fix: route BuildPlanner payments to Cloudflare API Worker",
+    "details": "Automatic entry from commit 25434b9. Changed files: TerajuWorks/buildplanner-payment.js.",
+    "commit": "25434b9dd9164cb56b93c0ae1586608de0c8140f",
+    "updatedAt": "2026-12-22T05:43:41.667Z"
+  },
+  {
     "id": "DEV-20261222-2495f7d",
     "date": "2026-12-22",
     "title": "Route Legacy Account Migration card to dedicated page",
