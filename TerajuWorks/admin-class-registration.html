@@ -94,7 +94,7 @@ async function createBalanceLink(id){
   try{const response=await fetch(PAY,{method:'POST',headers:headers(),body:JSON.stringify({operation:'create',paymentType:'balance',registrationId:id})}),data=await response.json();if(!response.ok)throw new Error(data.message||'Unable to create balance payment link.');if(data.paymentUrl)window.open(data.paymentUrl,'_blank','noopener,noreferrer')}catch(error){alert(error.message)}
 }
 async function deleteRegistration(id){
-  if(!confirm('Delete registration '+id+'? This removes the record from GitHub database.'))return;
+  if(!confirm('Delete registration '+id+'? This permanently removes the registration record from D1.'))return;
   try{const response=await fetch(API,{method:'DELETE',headers:headers(),body:JSON.stringify({id})}),data=await response.json();if(!response.ok)throw new Error(data.message||'Unable to delete registration.');await load()}catch(error){alert(error.message)}
 }
 $('table').addEventListener('click',event=>{const button=event.target.closest('button[data-action]');if(!button)return;const id=button.dataset.id,action=button.dataset.action;if(action==='edit')openEdit(id);else if(action==='cash')openCash(id);else if(action==='balance')createBalanceLink(id);else if(action==='delete')deleteRegistration(id)});
