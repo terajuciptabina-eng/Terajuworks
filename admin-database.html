@@ -147,16 +147,25 @@ async function load(){
     result.querySelectorAll('.actions button').forEach(b=>b.onclick=()=>del(b));
     result.querySelectorAll('[data-view-id]').forEach(a=>a.onclick=e=>{e.preventDefault();openProfile(a.dataset.viewId,a.dataset.viewRole)});
     status.textContent='Database loaded.';
-  }catch(e){status.textContent=e.message||'Unable to load database.';}finally{stopLoading();}
+    return all;
+  }catch(e){status.textContent=e.message||'Unable to load database.';return null;}finally{stopLoading();}
 }
 async function del(b){
   const s=adminSession();
   if(!confirm('Permanently delete '+b.dataset.role+' '+b.dataset.id+'?'))return;
   const r=await fetch(API,{method:'DELETE',headers:{'X-Admin-Username':s.username,'X-Admin-Password':s.password,'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id,role:b.dataset.role})});
   let d={};try{d=await r.json()}catch{}
-  if(!r.ok){status.textContent=d.message||'Delete failed.';return;}
-  status.textContent='Deleted '+b.dataset.id;
-  load();
+  if(!r.ok||d.ok!==true||d.permanent!==true||d.verified!==true||d.d1Deleted!==true){
+    status.textContent=d.error||d.message||'Deletion was not verified. The account has not been reported as deleted.';
+    return;
+  }
+  const refreshed=await load();
+  const stillListed=Array.isArray(refreshed)&&refreshed.some(x=>String(x.id||'').toUpperCase()===String(b.dataset.id||'').toUpperCase()&&String(x.role||'').toLowerCase()===String(b.dataset.role||'').toLowerCase());
+  if(!Array.isArray(refreshed)||stillListed){
+    status.textContent='Deletion request returned, but the account is still present in the refreshed D1 list. Not marked as deleted.';
+    return;
+  }
+  status.textContent='Permanently deleted and verified: '+b.dataset.id;
 }
 
 const profileModal=document.getElementById('profileModal'),profileForm=document.getElementById('profileForm'),profileGrid=document.getElementById('profileGrid'),profileTitle=document.getElementById('profileTitle'),profileMeta=document.getElementById('profileMeta'),profileStatus=document.getElementById('profileStatus');let activeProfile={id:'',role:''};
