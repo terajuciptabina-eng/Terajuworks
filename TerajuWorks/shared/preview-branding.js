@@ -6,14 +6,14 @@ const role=(params.get('audience')||params.get('role')||storedContext?.role||doc
 if(role!=='contractor')return;
 const contractorId=String(params.get('contractorId')||params.get('id')||storedContext?.id||(()=>{try{return JSON.parse(localStorage.getItem('teraju.contractor.github.v1')||'null')?.contractorId||''}catch{return ''}})()||'').trim().toUpperCase();
 if(!contractorId)return;
-const API='https://terajuciptabina.vercel.app',cacheKey='teraju.preview.branding.v1.'+contractorId;
+const API='https://auth.hellogomogie.com',cacheKey='teraju.preview.branding.v1.'+contractorId;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let branding=null;
 const cache=()=>{try{return JSON.parse(localStorage.getItem(cacheKey)||'null')}catch{return null}};
 const saveCache=v=>{try{localStorage.setItem(cacheKey,JSON.stringify(v))}catch{}};
 const normalize=p=>{p=p&&typeof p==='object'?p:{};return{mode:p.previewBrandingMode==='custom'?'custom':'teraju',configured:p.previewBrandingConfigured===true,name:String(p.name||'').trim(),registrationNo:String(p.registrationNo||'').trim(),address:String(p.address||'').trim(),phone:String(p.phone||'').trim(),email:String(p.email||'').trim(),website:String(p.website||'').trim(),logoDataUrl:String(p.logoDataUrl||'').trim(),profileConfigured:p.contractorProfileConfigured===true}};
 async function load(){const r=await fetch(API+'/api/auth?role=contractor&id='+encodeURIComponent(contractorId));const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Unable to load Contractor Profile.');branding=normalize(d.profile);saveCache(branding);return d}
-async function persist(profile){const r=await fetch(API+'/api/auth',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'contractor',id:contractorId,profile})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Unable to save Contractor Profile.');branding=normalize(d.record?.profile);saveCache(branding);try{localStorage.setItem('teraju.contractor.github.v1',JSON.stringify(d.record))}catch{}return branding}
+async function persist(profile){const r=await fetch(API+'/api/auth',{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'contractor',id:contractorId,profile})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Unable to save Contractor Profile.');branding=normalize(d.record?.profile);saveCache(branding);try{localStorage.setItem('teraju.contractor.github.v1',JSON.stringify(d.record))}catch{}return branding}
 function modal(){
 return new Promise(resolve=>{
 document.getElementById('tcPreviewBrandingModal')?.remove();
