@@ -33,6 +33,17 @@
     "updatedAt": "2026-12-21T19:18:27.593Z"
   },
   {
+    "id": "DEV-20261222-b28415e",
+    "date": "2026-12-22",
+    "title": "Remove duplicate Google and Facebook sign-in buttons (#8)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Remove duplicate Google and Facebook sign-in buttons (#8)",
+    "details": "Automatic entry from commit b28415e. Changed files: contractor.html, homeowner.html.",
+    "commit": "b28415e316539cb5d543e106533a6d3527594511",
+    "updatedAt": "2026-12-22T03:12:24.239Z"
+  },
+  {
     "id": "DEV-20261222-976eba9",
     "date": "2026-12-22",
     "title": "Route account country verification through authenticated Worker (#5)",
