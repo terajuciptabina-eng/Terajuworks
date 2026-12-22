@@ -561,6 +561,17 @@
     "updatedAt": "2026-12-22T05:43:35.066Z"
   },
   {
+    "id": "DEV-20261222-47830cf",
+    "date": "2026-12-22",
+    "title": "fix: route TerajuWorks API calls through Cloudflare",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: route TerajuWorks API calls through Cloudflare",
+    "details": "Automatic entry from commit 47830cf. Changed files: admin-class-slots.html.",
+    "commit": "47830cf0db7d6c9f73cb28a698421900fa85c9d2",
+    "updatedAt": "2026-12-22T08:28:47.039Z"
+  },
+  {
     "id": "DEV-20261222-4509183",
     "date": "2026-12-22",
     "title": "fix: route remaining TerajuWorks data APIs through Cloudflare",
