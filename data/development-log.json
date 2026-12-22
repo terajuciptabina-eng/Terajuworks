@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261222-f967642",
+    "date": "2026-12-22",
+    "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "details": "Automatic entry from commit f967642. Changed files: TerajuWorks/admin-class-registration.html.",
+    "commit": "f967642ad79810398f26aa988dc531e01eb2064f",
+    "updatedAt": "2026-12-22T05:44:53.689Z"
+  },
+  {
     "id": "DEV-20261222-f6c1f56",
     "date": "2026-12-22",
     "title": "Point TerajuWorks auth clients to root-level auth hostname (#3)",
