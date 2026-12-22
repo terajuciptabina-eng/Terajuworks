@@ -132,6 +132,17 @@
     "updatedAt": "2026-12-21T19:41:09.912Z"
   },
   {
+    "id": "DEV-20261222-0a8ffc9",
+    "date": "2026-12-22",
+    "title": "Fix quotation and project-control API hostname (#6)",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "Fix quotation and project-control API hostname (#6)",
+    "details": "Automatic entry from commit 0a8ffc9. Changed files: project-control-api.js, quotation-records.js.",
+    "commit": "0a8ffc9d41df1a36e48cb9c8a67e418bb936b763",
+    "updatedAt": "2026-12-22T02:50:54.826Z"
+  },
+  {
     "id": "DEV-20261222-092ee51",
     "date": "2026-12-22",
     "title": "fix: route work program reads through auth gateway",
