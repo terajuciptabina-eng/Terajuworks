@@ -66,6 +66,17 @@
     "updatedAt": "2026-12-22T06:06:41.633Z"
   },
   {
+    "id": "DEV-20261222-f256685",
+    "date": "2026-12-22",
+    "title": "fix: route TerajuWorks API calls through Cloudflare",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: route TerajuWorks API calls through Cloudflare",
+    "details": "Automatic entry from commit f256685. Changed files: admin-calculation-rules.html.",
+    "commit": "f256685d5d6d70eada0efa18ab668925346378a1",
+    "updatedAt": "2026-12-22T08:28:27.777Z"
+  },
+  {
     "id": "DEV-20261222-f093b4d",
     "date": "2026-12-22",
     "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
