@@ -264,6 +264,17 @@
     "updatedAt": "2026-12-22T05:45:53.695Z"
   },
   {
+    "id": "DEV-20261222-5d20012",
+    "date": "2026-12-22",
+    "title": "fix: route quotation and project views through Cloudflare Auth Worker",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix: route quotation and project views through Cloudflare Auth Worker",
+    "details": "Automatic entry from commit 5d20012. Changed files: TerajuWorks/project-insight.html.",
+    "commit": "5d2001250b28b0a18933b507a1c4fdf977822dac",
+    "updatedAt": "2026-12-22T05:49:31.665Z"
+  },
+  {
     "id": "DEV-20261222-5cd2a8e",
     "date": "2026-12-22",
     "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
