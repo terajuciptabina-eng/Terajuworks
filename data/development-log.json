@@ -253,6 +253,17 @@
     "updatedAt": "2026-12-22T05:49:26.162Z"
   },
   {
+    "id": "DEV-20261222-744e28e",
+    "date": "2026-12-22",
+    "title": "fix: move remaining shared APIs to Cloudflare",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "fix: move remaining shared APIs to Cloudflare",
+    "details": "Automatic entry from commit 744e28e. Changed files: TerajuWorks/shared/preview-branding.js.",
+    "commit": "744e28eb8289e383b09b0c8675e3850c19f9aa7a",
+    "updatedAt": "2026-12-22T05:50:52.433Z"
+  },
+  {
     "id": "DEV-20261222-6cb2997",
     "date": "2026-12-22",
     "title": "Publish unified original Admin with legacy migration panel",
