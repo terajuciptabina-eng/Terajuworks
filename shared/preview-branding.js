@@ -6,7 +6,7 @@ const role=(params.get('audience')||params.get('role')||storedContext?.role||doc
 if(role!=='contractor')return;
 const contractorId=String(params.get('contractorId')||params.get('id')||storedContext?.id||(()=>{try{return JSON.parse(localStorage.getItem('teraju.contractor.github.v1')||'null')?.contractorId||''}catch{return ''}})()||'').trim().toUpperCase();
 if(!contractorId)return;
-const API='https://terajuciptabina.vercel.app',cacheKey='teraju.preview.branding.v1.'+contractorId;
+const API='https://api.hellogomogie.com',cacheKey='teraju.preview.branding.v1.'+contractorId;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let branding=null;
 const cache=()=>{try{return JSON.parse(localStorage.getItem(cacheKey)||'null')}catch{return null}};
