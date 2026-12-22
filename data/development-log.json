@@ -176,6 +176,17 @@
     "updatedAt": "2026-12-21T19:18:27.593Z"
   },
   {
+    "id": "DEV-20261222-b5190a8",
+    "date": "2026-12-22",
+    "title": "chore: remove retired Vercel API deployment files",
+    "module": "General",
+    "status": "Completed",
+    "summary": "chore: remove retired Vercel API deployment files",
+    "details": "Automatic entry from commit b5190a8. Changed files: api/auth.js.",
+    "commit": "b5190a8de748dbd690b5e5d4b0ea8d12c4e72dfe",
+    "updatedAt": "2026-12-22T06:06:50.202Z"
+  },
+  {
     "id": "DEV-20261222-b28415e",
     "date": "2026-12-22",
     "title": "Remove duplicate Google and Facebook sign-in buttons (#8)",
