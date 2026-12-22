@@ -1,8 +1,10 @@
 (() => {
   const role = document.body.dataset.role;
   if (!role) return;
-  const API_BASE = 'https://api.hellogomogie.com';
   const AUTH_API_BASE = 'https://auth.hellogomogie.com';
+  // Account API requests must pass through the authenticated gateway. The data API
+  // rejects direct browser requests because it requires the gateway's proxy secret.
+  const API_BASE = AUTH_API_BASE;
   const isHomeowner = role === 'homeowner';
   const idKey = isHomeowner ? 'homeownerId' : 'contractorId';
   const storageKey = `teraju.${role}.github.v1`;
@@ -525,9 +527,10 @@ ${workspaceUrl}`;
     if (!result.account) throw new Error('No active session');
     const sessionRole = String(result.account.role || '').toLowerCase();
     if (sessionRole && sessionRole !== role) {
-      const destination = sessionRole === 'homeowner' ? 'homeowner.html' : sessionRole === 'contractor' ? 'contractor.html' : '';
-      if (!destination) throw new Error('Your account workspace could not be identified. Please sign in again.');
-      window.location.replace(new URL(destination, window.location.href).toString());
+      // A previously authenticated role must not override the workspace the user
+      // explicitly selected. Keep this workspace's sign-in screen visible; signing
+      // in here will replace the shared session cookie with the selected role.
+      setMode('signin');
       return;
     }
     const sessionId = String(result.account.legacy_account_id || result.account.id || '').toUpperCase();
