@@ -33,6 +33,17 @@
     "updatedAt": "2026-12-21T17:09:18.604Z"
   },
   {
+    "id": "DEV-20261222-f570c22",
+    "date": "2026-12-22",
+    "title": "chore: remove retired Vercel API deployment files",
+    "module": "General",
+    "status": "Completed",
+    "summary": "chore: remove retired Vercel API deployment files",
+    "details": "Automatic entry from commit f570c22. Changed files: vercel.json.",
+    "commit": "f570c229acee2080d1b2727267441a3a86150129",
+    "updatedAt": "2026-12-22T06:06:41.633Z"
+  },
+  {
     "id": "DEV-20261222-f093b4d",
     "date": "2026-12-22",
     "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
