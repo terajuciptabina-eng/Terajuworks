@@ -121,6 +121,17 @@
     "updatedAt": "2026-12-22T04:02:51.654Z"
   },
   {
+    "id": "DEV-20261222-79a30fb",
+    "date": "2026-12-22",
+    "title": "fix: route TerajuWorks admin API to Cloudflare Worker",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: route TerajuWorks admin API to Cloudflare Worker",
+    "details": "Automatic entry from commit 79a30fb. Changed files: TerajuWorks/admin-rate-management.html.",
+    "commit": "79a30fbcfd808828c51e7f76bc969800a0d7a8b3",
+    "updatedAt": "2026-12-22T05:44:11.867Z"
+  },
+  {
     "id": "DEV-20261222-6cb2997",
     "date": "2026-12-22",
     "title": "Publish unified original Admin with legacy migration panel",
