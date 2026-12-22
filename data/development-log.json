@@ -209,6 +209,17 @@
     "updatedAt": "2026-12-21T19:51:22.708Z"
   },
   {
+    "id": "DEV-20261222-63a6549",
+    "date": "2026-12-22",
+    "title": "fix: route contractor rate comparison market API to Cloudflare",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "fix: route contractor rate comparison market API to Cloudflare",
+    "details": "Automatic entry from commit 63a6549. Changed files: TerajuWorks/admin-rate-comparison.html.",
+    "commit": "63a6549b64de98ace8ef4943f067cf4fc1095218",
+    "updatedAt": "2026-12-22T05:45:53.695Z"
+  },
+  {
     "id": "DEV-20261222-5cd2a8e",
     "date": "2026-12-22",
     "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
