@@ -231,6 +231,17 @@
     "updatedAt": "2026-12-21T19:41:09.912Z"
   },
   {
+    "id": "DEV-20261222-0f780f5",
+    "date": "2026-12-22",
+    "title": "fix: route contractor market submissions to Cloudflare API Worker",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix: route contractor market submissions to Cloudflare API Worker",
+    "details": "Automatic entry from commit 0f780f5. Changed files: TerajuWorks/contractor-master-bridge.js.",
+    "commit": "0f780f56441334f68d5a079522c757cb6acae0f6",
+    "updatedAt": "2026-12-22T05:43:44.564Z"
+  },
+  {
     "id": "DEV-20261222-0a8ffc9",
     "date": "2026-12-22",
     "title": "Fix quotation and project-control API hostname (#6)",
