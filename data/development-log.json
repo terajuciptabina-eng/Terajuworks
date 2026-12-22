@@ -22,6 +22,17 @@
     "updatedAt": "2026-12-21T17:09:18.604Z"
   },
   {
+    "id": "DEV-20261222-f093b4d",
+    "date": "2026-12-22",
+    "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "fix: move TerajuWorks admin endpoints to Cloudflare API",
+    "details": "Automatic entry from commit f093b4d. Changed files: TerajuWorks/admin-quotation-app.html.",
+    "commit": "f093b4d3dfde3e83a379da87591dac27c1a80f4d",
+    "updatedAt": "2026-12-22T05:45:18.128Z"
+  },
+  {
     "id": "DEV-20261222-dec91dc",
     "date": "2026-12-22",
     "title": "Prevent homeowner accounts appearing in Contractor workspace (#10)",
