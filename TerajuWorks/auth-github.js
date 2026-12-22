@@ -373,6 +373,7 @@ ${workspaceUrl}`;
     try {
       const response = await fetch(API_BASE + '/api/auth', {
         method:'PATCH',
+        credentials:'include',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           role:'contractor',
@@ -430,7 +431,7 @@ ${workspaceUrl}`;
         if (!DIAL_CODES[country]) throw new Error('Please select your country of registration.');
         if (!validPhone(phone, country)) throw new Error('Please enter a valid local phone number for the selected country.');
         const data = await postAccount({role,name,email,phone,country});
-        trackEvent('sign_up', { signup_role: role, generated_id: data.id, method: 'github_account_store' });
+        trackEvent('sign_up', { signup_role: role, generated_id: data.id, method: 'cloudflare_d1_legacy_id' });
         generated.innerHTML = `<strong>Your ${isHomeowner ? 'Homeowner' : 'Contractor'} ID:</strong><br><span class=\"mt-1 inline-block text-lg font-bold tracking-wide text-slate-950\">${escapeHtml(data.id)}</span><br><span class=\"text-xs text-slate-500\">Keep this ID. You will use it to sign in later.</span>`;
         generated.classList.remove('hidden');
         showPortal(data.record);
