@@ -594,6 +594,17 @@
     "updatedAt": "2026-12-22T05:47:19.183Z"
   },
   {
+    "id": "DEV-20261222-1a84904",
+    "date": "2026-12-22",
+    "title": "docs: update TerajuWorks production architecture to Cloudflare",
+    "module": "Documentation",
+    "status": "Completed",
+    "summary": "docs: update TerajuWorks production architecture to Cloudflare",
+    "details": "Automatic entry from commit 1a84904. Changed files: README.md.",
+    "commit": "1a849048f924182795d371e40155e3353e3568f1",
+    "updatedAt": "2026-12-22T06:07:43.959Z"
+  },
+  {
     "id": "DEV-20261222-0f780f5",
     "date": "2026-12-22",
     "title": "fix: route contractor market submissions to Cloudflare API Worker",
