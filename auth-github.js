@@ -485,21 +485,25 @@ ${workspaceUrl}`;
         if (!name) throw new Error('Name is required.');
         if (!DIAL_CODES[country]) throw new Error('Please select your country of registration.');
         if (!validPhone(phone, country)) throw new Error('Please enter a valid local phone number for the selected country.');
-        const secure = await authRequest('/auth/signup', {role,name,email,password});
-        const legacyId = String(secure.account?.id || '').trim().toUpperCase();
-        if (!legacyId) throw new Error('Your account ID was not returned. Please try again.');
-        const legacyRecord = {
-          role,
-          country,
-          [idKey]: legacyId,
-          profile: { name, email, phone }
-        };
+        const pendingKey = 'teraju.pending.' + role + '.' + email;
+        let legacyId = sessionStorage.getItem(pendingKey) || '';
+        let legacyRecord;
+        if (legacyId) legacyRecord = await getAccount(legacyId);
+        else {
+          const legacy = await postAccount({role,name,email,phone,country});
+          legacyId = legacy.id || legacy.record?.[idKey];
+          if (!legacyId) throw new Error('Legacy account reference was not returned.');
+          sessionStorage.setItem(pendingKey, legacyId);
+          legacyRecord = legacy.record;
+        }
+        const secure = await authRequest('/auth/signup', {role,name,email,password,legacyAccountId:legacyId});
+        sessionStorage.removeItem(pendingKey);
         trackEvent('sign_up', { signup_role: role, generated_id: legacyId, method: 'email_password' });
-        generated.innerHTML = '<strong>Your ' + (isHomeowner ? 'Homeowner' : 'Contractor') + ' ID:</strong><br><span class="mt-1 inline-block text-lg font-bold tracking-wide text-slate-950">' + escapeHtml(legacyId) + '</span><br><span class="text-xs text-slate-500">Your account is created. Check your email to activate it before signing in.</span>';
+        generated.innerHTML = '<strong>Your existing ' + (isHomeowner ? 'Homeowner' : 'Contractor') + ' ID:</strong><br><span class="mt-1 inline-block text-lg font-bold tracking-wide text-slate-950">' + escapeHtml(legacyId) + '</span><br><span class="text-xs text-slate-500">Your account is created. Check your email to activate it before signing in.</span>';
         generated.classList.remove('hidden');
         let whatsappUrl = '';
         try { whatsappUrl = openSignupWhatsApp(legacyRecord, name, legacyRecord?.profile?.phone || phone); } catch (whatsappError) { console.warn('WhatsApp link unavailable:', whatsappError); }
-        showSignupPopup(legacyRecord, false, email, whatsappUrl, secure.verificationEmailSent === true);
+        showSignupPopup(legacyRecord, legacy.emailSent === true, email, whatsappUrl, secure.verificationEmailSent === true);
         if (role === 'contractor') setError('After activating your email, sign in to complete your Contractor Profile.');
       } else {
         const result = await authRequest('/auth/login', {role,email,password});
