@@ -523,9 +523,21 @@ ${workspaceUrl}`;
   setMode(hadCachedAccount ? 'signin' : 'signup');
   authRequest('/auth/me').then(async result => {
     if (!result.account) throw new Error('No active session');
+    const sessionRole = String(result.account.role || '').toLowerCase();
+    if (sessionRole && sessionRole !== role) {
+      const destination = sessionRole === 'homeowner' ? 'homeowner.html' : sessionRole === 'contractor' ? 'contractor.html' : '';
+      if (!destination) throw new Error('Your account workspace could not be identified. Please sign in again.');
+      window.location.replace(new URL(destination, window.location.href).toString());
+      return;
+    }
+    const sessionId = String(result.account.legacy_account_id || result.account.id || '').toUpperCase();
+    const expectedPrefix = role === 'homeowner' ? 'HME-' : 'CTR-';
+    if (sessionId && !sessionId.startsWith(expectedPrefix)) {
+      throw new Error('Account ID and workspace do not match. Sign out and sign in through the correct workspace.');
+    }
     let account;
     try { account = await getAccount(result.account.legacy_account_id || result.account.id); }
-    catch { account = { [idKey]: result.account.legacy_account_id || result.account.id, role, profile:{name:result.account.full_name,email:result.account.email}, state:'active' }; }
+    catch { throw new Error('Unable to load your registered workspace profile. Please retry; your account data has not been changed.'); }
     showPortal(account);
     if (role === 'contractor' && !account.profile?.contractorProfileConfigured) openProfile(account, { onboarding:true });
     else if (role === 'homeowner' && (!account.profile?.phone || !account.country)) openHomeProfile(account);
