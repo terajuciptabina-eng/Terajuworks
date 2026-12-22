@@ -156,7 +156,8 @@ async function del(b){
   const r=await fetch(API+'?permanent-account-delete=1',{method:'DELETE',headers:{'X-Admin-Username':s.username,'X-Admin-Password':s.password,'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id,role:b.dataset.role})});
   let d={};try{d=await r.json()}catch{}
   if(!r.ok||d.ok!==true||d.permanent!==true||d.verified!==true||d.d1Deleted!==true){
-    status.textContent=d.error||d.message||'Deletion was not verified. The account has not been reported as deleted.';
+    const diagnostic=[d.error||d.message||'Deletion was not verified. The account has not been reported as deleted.',d.upstreamStatus?'Upstream HTTP '+d.upstreamStatus:'',d.upstreamContentType?'Content-Type: '+d.upstreamContentType:'',d.upstreamDetail||''].filter(Boolean).join(' | ');
+    status.textContent=diagnostic;
     return;
   }
   const refreshed=await load();
