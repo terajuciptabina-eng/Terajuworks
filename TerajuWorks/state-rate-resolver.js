@@ -6,9 +6,8 @@
 (function(){
   'use strict';
 
-  const ROOT='../data/rates/';
-  const INDEX_URL=ROOT+'states/index.json';
-  const DEFAULT_URL=ROOT+'default.json';
+  const INDEX_URL='../data/rates/states/index.json';
+  const RATES_API='https://api.hellogomogie.com/api/rates';
   let indexPromise=null;
   let defaultPromise=null;
   let applyToken=0;
@@ -23,7 +22,7 @@
   }
 
   async function loadDefault(){
-    if(!defaultPromise) defaultPromise=fetch(DEFAULT_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Unable to load master rate metadata.');return r.json()});
+    if(!defaultPromise) defaultPromise=fetch(RATES_API,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Unable to load master rate metadata.');return r.json()}).then(data=>data.rateSet||data);
     return defaultPromise;
   }
 
@@ -31,15 +30,15 @@
     const index=await loadIndex();
     const entry=index?.states?.[stateId];
     if(!entry?.source)throw new Error('No rate source configured for state: '+stateId);
-    const url=ROOT+'states/'+entry.source;
-    const response=await fetch(url,{cache:'no-store'});
+    const response=await fetch(RATES_API+'?state='+encodeURIComponent(stateId),{cache:'no-store'});
     if(!response.ok)throw new Error('Unable to load rate set for '+(entry.name||stateId)+'.');
-    const data=await response.json();
+    const payload=await response.json();
+    const data=payload.rateSet||payload;
     const rates=cloneRates(data);
     if(!Object.keys(rates).length)throw new Error('Rate set is empty for '+(entry.name||stateId)+'.');
     const defaultData=await loadDefault();
     const rateItems=Object.keys(cloneRateItems(data)).length?cloneRateItems(data):cloneRateItems(defaultData);
-    return {state:stateId,rateSetId:data?.rateSetId||entry.rateSetId||stateId,name:data?.state||entry.name||stateId,rates,rateItems,source:entry.source};
+    return {state:stateId,rateSetId:data?.rateSetId||entry.rateSetId||stateId,name:data?.state||entry.name||stateId,rates,rateItems,source:'cloudflare-d1'};
   }
 
   async function apply(){
