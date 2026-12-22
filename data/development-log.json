@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-22T05:55:48.387Z"
   },
   {
+    "id": "DEV-20261222-fd46f1a",
+    "date": "2026-12-22",
+    "title": "chore: remove backend API tests from static frontend repository",
+    "module": "General",
+    "status": "Completed",
+    "summary": "chore: remove backend API tests from static frontend repository",
+    "details": "Automatic entry from commit fd46f1a. Changed files: tests/auth-country-validation.test.js.",
+    "commit": "fd46f1a7aae671656600b2b5f18134dee1b5bb36",
+    "updatedAt": "2026-12-22T06:10:55.626Z"
+  },
+  {
     "id": "DEV-20261222-f967642",
     "date": "2026-12-22",
     "title": "fix: move TerajuWorks admin endpoints to Cloudflare API",
