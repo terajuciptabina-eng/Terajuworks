@@ -220,6 +220,17 @@
     "updatedAt": "2026-12-22T03:19:12.509Z"
   },
   {
+    "id": "DEV-20261222-a8cb7ca",
+    "date": "2026-12-22",
+    "title": "chore: remove backend API tests from static frontend repository",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "chore: remove backend API tests from static frontend repository",
+    "details": "Automatic entry from commit a8cb7ca. Changed files: tests/admin-insights-api.test.js.",
+    "commit": "a8cb7cac32777f17e9b84f5b6b25318713a890f1",
+    "updatedAt": "2026-12-22T06:10:49.122Z"
+  },
+  {
     "id": "DEV-20261222-a82e1c9",
     "date": "2026-12-22",
     "title": "feat: route TerajuWorks legacy ID signup login and profiles through Cloudflare Auth Worker",
