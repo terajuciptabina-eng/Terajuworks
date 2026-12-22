@@ -94,7 +94,7 @@
   const oauthActions = document.createElement('div');
   oauthActions.id = 'oauthActions';
   oauthActions.className = 'grid grid-cols-2 gap-2';
-  oauthActions.innerHTML = '<button type="button" id="googleAuthButton" class="rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800">Continue with Google</button><button type="button" id="facebookAuthButton" class="rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800">Continue with Facebook</button>';
+  oauthActions.innerHTML = '<button type="button" id="googleAuthButton" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800"><svg aria-hidden="true" viewBox="0 0 48 48" class="h-5 w-5"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.25 5.48-4.73 7.18l7.65 5.94c4.46-4.12 7.16-10.2 7.16-17.59z"/><path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.65-5.94c-2.13 1.43-4.85 2.28-8.25 2.28-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button><button type="button" id="facebookAuthButton" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="#1877F2"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.195 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.93-1.956 1.885v2.266h3.328l-.532 3.49h-2.796V24C19.612 23.195 24 18.1 24 12.073z"/></svg><span>Continue with Facebook</span></button>';
   const accountHelp = document.createElement('div');
   accountHelp.id = 'accountHelpActions';
   accountHelp.className = 'flex flex-wrap justify-between gap-3 text-xs';
@@ -134,7 +134,7 @@
     mode = next; clearError(); generated.classList.add('hidden'); const signup = next === 'signup';
     title.textContent = signup ? `Create ${isHomeowner ? 'homeowner' : 'contractor'} account` : `${isHomeowner ? 'Homeowner' : 'Contractor'} sign in`;
     description.textContent = signup ? `Create your ${isHomeowner ? 'home project' : 'contractor'} workspace.` : 'Sign in securely using your registered email and password.';
-    idField.classList.add('hidden'); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.remove('hidden'); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); passwordField.classList.remove('hidden'); passwordConfirmField.classList.toggle('hidden', !signup); passwordConfirmInput.required = signup; passwordConfirmInput.autocomplete = 'new-password'; passwordInput.autocomplete = signup ? 'new-password' : 'current-password'; document.getElementById('passwordHint').textContent = signup ? 'Minimum 9 characters.' : 'Enter your account password.'; oauthActions.classList.toggle('hidden', signup); accountHelp.classList.toggle('hidden', signup); if(countryInput) countryInput.required = signup;
+    idField.classList.add('hidden'); nameField.classList.toggle('hidden', !signup); emailInput?.parentElement.classList.remove('hidden'); phoneInput?.parentElement.classList.toggle('hidden', !signup); countryField?.classList.toggle('hidden', !signup); passwordField.classList.remove('hidden'); passwordConfirmField.classList.toggle('hidden', !signup); passwordConfirmInput.required = signup; passwordConfirmInput.autocomplete = 'new-password'; passwordInput.autocomplete = signup ? 'new-password' : 'current-password'; document.getElementById('passwordHint').textContent = signup ? 'Minimum 9 characters.' : 'Enter your account password.'; oauthActions.classList.remove('hidden'); accountHelp.classList.toggle('hidden', signup); if(countryInput) countryInput.required = signup;
     idInput.required = false; nameInput.required = signup; if (emailInput) emailInput.required = true; if (phoneInput) phoneInput.required = signup; passwordInput.required = true; passwordInput.minLength = signup ? 9 : 1; button.textContent = signup ? 'Create workspace' : 'Enter workspace';
     signInTab.className = signup ? 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500' : 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950';
     signUpTab.className = signup ? 'tab-active rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-950' : 'rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500';
@@ -511,6 +511,7 @@ ${workspaceUrl}`;
         trackEvent('login', { login_role: role, method: 'email_password' });
         showPortal(account);
         if (role === 'contractor' && !account.profile?.contractorProfileConfigured) openProfile(account, { onboarding:true });
+        else if (role === 'homeowner' && (!account.profile?.phone || !account.country)) openHomeProfile(account);
       }
     } catch (err) {
       setError(err.message || 'Unable to complete the request.');
@@ -526,6 +527,8 @@ ${workspaceUrl}`;
     try { account = await getAccount(result.account.legacy_account_id || result.account.id); }
     catch { account = { [idKey]: result.account.legacy_account_id || result.account.id, role, profile:{name:result.account.full_name,email:result.account.email}, state:'active' }; }
     showPortal(account);
+    if (role === 'contractor' && !account.profile?.contractorProfileConfigured) openProfile(account, { onboarding:true });
+    else if (role === 'homeowner' && (!account.profile?.phone || !account.country)) openHomeProfile(account);
   }).catch(() => {
     localStorage.removeItem(storageKey);
     setMode(hadCachedAccount ? 'signin' : 'signup');
