@@ -550,6 +550,17 @@
     "updatedAt": "2026-12-22T06:01:56.078Z"
   },
   {
+    "id": "DEV-20261222-2807c3d",
+    "date": "2026-12-22",
+    "title": "chore: remove retired backend API tests and workflows from static frontend",
+    "module": "General",
+    "status": "Completed",
+    "summary": "chore: remove retired backend API tests and workflows from static frontend",
+    "details": "Automatic entry from commit 2807c3d. Changed files: tests/legacy-country-fail-closed.test.js.",
+    "commit": "2807c3d999a5b79730248dbab7b17c1e0e745361",
+    "updatedAt": "2026-12-22T06:11:02.961Z"
+  },
+  {
     "id": "DEV-20261222-2754dcd",
     "date": "2026-12-22",
     "title": "restore original TerajuWorks Admin Control Panel",
