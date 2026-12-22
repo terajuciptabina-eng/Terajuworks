@@ -176,6 +176,17 @@
     "updatedAt": "2026-12-22T08:28:54.108Z"
   },
   {
+    "id": "DEV-20261222-d440c22",
+    "date": "2026-12-22",
+    "title": "fix: route TerajuWorks API calls through Cloudflare",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "fix: route TerajuWorks API calls through Cloudflare",
+    "details": "Automatic entry from commit d440c22. Changed files: admin-development-log.html.",
+    "commit": "d440c22e55747e0fac973def1e692b264275f0c9",
+    "updatedAt": "2026-12-22T08:29:18.423Z"
+  },
+  {
     "id": "DEV-20261222-d2fd3dc",
     "date": "2026-12-22",
     "title": "fix: load planner calculation rules and rates from Cloudflare D1",
