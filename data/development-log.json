@@ -737,6 +737,17 @@
     "updatedAt": "2026-12-22T06:01:56.078Z"
   },
   {
+    "id": "DEV-20261222-2b1269f",
+    "date": "2026-12-22",
+    "title": "Fix account API gateway and preserve selected workspace (#12)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Fix account API gateway and preserve selected workspace (#12)",
+    "details": "Automatic entry from commit 2b1269f. Changed files: auth-github.js.",
+    "commit": "2b1269fce6d9fa9999a7a3bb8bb3a8497c5b51d8",
+    "updatedAt": "2026-12-22T08:53:04.909Z"
+  },
+  {
     "id": "DEV-20261222-29bff9a",
     "date": "2026-12-22",
     "title": "chore: remove retired backend API tests and workflows from static frontend",
