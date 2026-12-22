@@ -330,6 +330,17 @@
     "updatedAt": "2026-12-22T05:44:11.867Z"
   },
   {
+    "id": "DEV-20261222-79279bf",
+    "date": "2026-12-22",
+    "title": "chore: remove retired serverless API files",
+    "module": "General",
+    "status": "Completed",
+    "summary": "chore: remove retired serverless API files",
+    "details": "Automatic entry from commit 79279bf. Changed files: api/payment.js.",
+    "commit": "79279bf2fd95e60dc8b590f5cc8c4b4f2dba7f9f",
+    "updatedAt": "2026-12-22T06:07:18.963Z"
+  },
+  {
     "id": "DEV-20261222-77d9aa5",
     "date": "2026-12-22",
     "title": "fix: route quotation and project views through Cloudflare Auth Worker",
