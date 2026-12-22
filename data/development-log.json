@@ -539,6 +539,17 @@
     "updatedAt": "2026-12-22T05:50:52.433Z"
   },
   {
+    "id": "DEV-20261222-71d6a09",
+    "date": "2026-12-22",
+    "title": "fix: route shared TerajuWorks services through Cloudflare API",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix: route shared TerajuWorks services through Cloudflare API",
+    "details": "Automatic entry from commit 71d6a09. Changed files: shared/calculation-rules-ui.js.",
+    "commit": "71d6a09eed84dd6505c145ed0633acbf4288526b",
+    "updatedAt": "2026-12-22T08:30:52.154Z"
+  },
+  {
     "id": "DEV-20261222-6cb2997",
     "date": "2026-12-22",
     "title": "Publish unified original Admin with legacy migration panel",
