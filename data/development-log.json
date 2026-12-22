@@ -143,6 +143,17 @@
     "updatedAt": "2026-12-22T05:42:40.984Z"
   },
   {
+    "id": "DEV-20261222-a78d8df",
+    "date": "2026-12-22",
+    "title": "fix: route remaining TerajuWorks data APIs through Cloudflare",
+    "module": "General",
+    "status": "Completed",
+    "summary": "fix: route remaining TerajuWorks data APIs through Cloudflare",
+    "details": "Automatic entry from commit a78d8df. Changed files: TerajuWorks/floor-plan-import.html.",
+    "commit": "a78d8dfcb9e602f4e83a86e2b727ef426b5d077a",
+    "updatedAt": "2026-12-22T05:48:30.858Z"
+  },
+  {
     "id": "DEV-20261222-976eba9",
     "date": "2026-12-22",
     "title": "Route account country verification through authenticated Worker (#5)",
