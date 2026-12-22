@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-22T05:55:48.387Z"
   },
   {
+    "id": "DEV-20261222-fe227d7",
+    "date": "2026-12-22",
+    "title": "chore: remove retired backend API test from static frontend",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "chore: remove retired backend API test from static frontend",
+    "details": "Automatic entry from commit fe227d7. Changed files: tests/quotation-country-isolation.test.js.",
+    "commit": "fe227d740b420657171e14cd1d0fa5b8cd19b56b",
+    "updatedAt": "2026-12-22T06:11:47.687Z"
+  },
+  {
     "id": "DEV-20261222-fd46f1a",
     "date": "2026-12-22",
     "title": "chore: remove backend API tests from static frontend repository",
