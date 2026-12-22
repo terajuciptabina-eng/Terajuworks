@@ -218,7 +218,7 @@ async function reviewRate(item,action){
   if(!confirm((verb==='approve'?'Approve':'Reject')+' this captured rate?\\n\\n'+String(item.description||'')+'\\n'+String(item.state||'')+' · '+money(item.rate)))return;
   try{
     const key=sessionStorage.getItem('teraju.admin.key')||'';
-    const r=await fetch('https://terajuciptabina.vercel.app/api/contractor-market',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify({action,contractorId:item.contractorId,customItemId:item.customItemId,state:item.state,plannerType:item.plannerType})});
+    const r=await fetch('https://api.hellogomogie.com/api/contractor-market',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify({action,contractorId:item.contractorId,customItemId:item.customItemId,state:item.state,plannerType:item.plannerType})});
     const data=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(data.message||'Unable to save review decision.');
     await loadReviewQueue();
