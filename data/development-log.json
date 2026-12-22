@@ -132,6 +132,17 @@
     "updatedAt": "2026-12-22T03:12:24.239Z"
   },
   {
+    "id": "DEV-20261222-b115c37",
+    "date": "2026-12-22",
+    "title": "fix: route quotation persistence through Cloudflare Auth Worker",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "fix: route quotation persistence through Cloudflare Auth Worker",
+    "details": "Automatic entry from commit b115c37. Changed files: TerajuWorks/quotation-records.js.",
+    "commit": "b115c3717e1029a0ce05080e6c8153f1101d66e3",
+    "updatedAt": "2026-12-22T05:50:12.954Z"
+  },
+  {
     "id": "DEV-20261222-b0228c1",
     "date": "2026-12-22",
     "title": "Restore Google/Facebook signup with branded icons and profile completion (#9)",
