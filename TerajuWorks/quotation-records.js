@@ -2,7 +2,7 @@
   'use strict';
   if (window.__tcQuotationRecordsLoaded) return;
   window.__tcQuotationRecordsLoaded = true;
-  const API_BASE = 'https://terajuciptabina.vercel.app';
+  const API_BASE = 'https://auth.hellogomogie.com';
   const params = new URLSearchParams(location.search);
   const plannerType = /renovationplanner(?:-v2)?\.html?$/i.test(location.pathname) ? 'renovation' : ((params.get('plannerType') || 'build').toLowerCase() === 'renovation' ? 'renovation' : 'build');
   const role = (params.get('audience') || document.body.dataset.role || 'homeowner').toLowerCase() === 'contractor' ? 'contractor' : 'homeowner';
@@ -26,7 +26,7 @@
   async function request(method, body) {
     let url = apiUrl();
     if (method === 'GET') url += `?role=${encodeURIComponent(role)}&id=${encodeURIComponent(activeId)}&plannerType=${encodeURIComponent(plannerType)}`;
-    const response = await fetch(url, { method, headers: body ? {'Content-Type':'application/json'} : undefined, body: body ? JSON.stringify(body) : undefined }).catch(() => null);
+    const response = await fetch(url, { method, credentials:'include', headers: body ? {'Content-Type':'application/json'} : undefined, body: body ? JSON.stringify(body) : undefined }).catch(() => null);
     if (!response) throw new Error('Unable to reach the quotation service.');
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || 'Cost Estimate request failed.');
