@@ -275,6 +275,17 @@
     "updatedAt": "2026-12-22T02:28:11.703Z"
   },
   {
+    "id": "DEV-20261222-9079026",
+    "date": "2026-12-22",
+    "title": "chore: remove backend API tests from static frontend repository",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "chore: remove backend API tests from static frontend repository",
+    "details": "Automatic entry from commit 9079026. Changed files: tests/admin-country-assignment.test.js.",
+    "commit": "907902612e94cfd02486469ca8fae5f231697aa3",
+    "updatedAt": "2026-12-22T06:10:46.445Z"
+  },
+  {
     "id": "DEV-20261222-8eb3ec3",
     "date": "2026-12-22",
     "title": "fix: route TerajuWorks admin API to Cloudflare Worker",
