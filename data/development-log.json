@@ -110,6 +110,17 @@
     "updatedAt": "2026-12-21T20:06:55.976Z"
   },
   {
+    "id": "DEV-20261222-26ff12b",
+    "date": "2026-12-22",
+    "title": "Force refresh corrected quotation API client (#7)",
+    "module": "RenovationPlanner",
+    "status": "Completed",
+    "summary": "Force refresh corrected quotation API client (#7)",
+    "details": "Automatic entry from commit 26ff12b. Changed files: buildplanner-v2.html, renovationplanner-v2.html.",
+    "commit": "26ff12b0792f5e66fd08b3b5a4411b40a7622bc2",
+    "updatedAt": "2026-12-22T02:55:24.392Z"
+  },
+  {
     "id": "DEV-20261222-2495f7d",
     "date": "2026-12-22",
     "title": "Route Legacy Account Migration card to dedicated page",
