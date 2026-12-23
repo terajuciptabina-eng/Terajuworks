@@ -115,7 +115,7 @@ export async function handleAdmin(request,env,cors){
   }
   if(String(query.get("legacy-migration")||"")==="1"){
     const action=String(query.get("action")||"status");
-    const allowed=(action==="status"&&request.method==="GET")||(["settings","notify"].includes(action)&&request.method==="POST");
+    const allowed=(["status","cleanup"].includes(action)&&request.method==="GET")||(["settings","notify","cleanup"].includes(action)&&request.method==="POST");
     if(!allowed)return response({message:"Unsupported legacy migration action."},405,cors);
     const body=request.method==="POST"?await request.json().catch(()=>({})):undefined;
     const upstream=await bridgeAuth(request,env,"/admin/legacy/"+action,request.method,body);
