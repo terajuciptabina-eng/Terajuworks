@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-23T08:04:21.855Z"
   },
   {
+    "id": "DEV-20261223-db059b9",
+    "date": "2026-12-23",
+    "title": "Fix Detail Cost Estimate subscription flow",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Fix Detail Cost Estimate subscription flow",
+    "details": "Automatic entry from commit db059b9. Changed files: .github/workflows/terajuworks-api-tests.yml, buildplanner-v2.html, detailed-quotation-subscription.js, renovationplanner-v2.html, tests/detail-quotation-subscription-flow.test.js.",
+    "commit": "db059b9f8cc6258484dcc0292ddfb7531b77202e",
+    "updatedAt": "2026-12-23T13:44:31.742Z"
+  },
+  {
     "id": "DEV-20261223-c6cb9bc",
     "date": "2026-12-23",
     "title": "Align market regression tests with active root frontend modules (#21)",
