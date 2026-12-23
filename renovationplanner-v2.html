@@ -585,7 +585,7 @@ main>section:not(:first-child){scroll-margin-top:92px} main>section>div:first-ch
       <div data-detailed-price class="text-2xl font-bold whitespace-nowrap">RM 9.90 / 30 days</div>
     </div>
     <div data-detailed-promo-note class="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">One subscription unlocks Detail Cost Estimate in BuildPlanner and RenovationPlanner.</div>
-    <p class="mt-5 text-sm text-gray-600">Your cost estimate will still show the <strong>actual project rates and amounts</strong>. Only the Detail Cost Estimate service fee is FREE during this promotion.</p>
+    <p class="mt-5 text-sm text-gray-600">Manual renewal. No automatic debit. Access remains active for 30 days after successful payment.</p>
     <div class="mt-6 flex gap-3">
       <button type="button" onclick="closePaymentModal()" class="flex-1 border px-4 py-3 rounded-xl font-semibold">Cancel</button>
       <button type="button" onclick="confirmDetailedQuotationPromo()" class="flex-1 bg-black text-white px-4 py-3 rounded-xl font-semibold">Continue to ToyyibPay</button>
@@ -2750,11 +2750,11 @@ function quotationDescriptionList(items) {
 
 
 function setDetailedQuotationLocked(locked){const doc=document.getElementById('quotationDocument'),content=document.getElementById('quotationContent'),overlay=document.getElementById('quotationLockOverlay');if(!doc||!content||!overlay)return;doc.classList.toggle('detailed-locked',!!locked);content.classList.toggle('quotation-locked',!!locked);overlay.classList.toggle('hidden',!locked);overlay.setAttribute('aria-hidden',locked?'false':'true');}
-function openDetailedQuotationPromo(){const modal=document.getElementById('paymentModal');if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}}const price=modal.querySelector('[data-detailed-price]'),note=modal.querySelector('[data-detailed-promo-note]'),button=document.getElementById('paymentProceedButton'),title=modal.querySelector('[data-detailed-modal-title]');if(DETAILED_QUOTATION_PROMO){if(price)price.innerHTML='RM 9.90 / 30 days';if(note)note.innerHTML='One subscription unlocks Detail Cost Estimate in BuildPlanner and RenovationPlanner.';if(button){button.textContent='Continue to ToyyibPay';button.onclick=confirmDetailedQuotationPromo;}if(title)title.textContent='Detail Cost Estimate Subscription';}else{if(price)price.innerHTML='<span class="text-gray-900">RM 49</span>';if(note)note.innerHTML='<strong>Price:</strong> Detail Cost Estimate service fee is RM 49.';if(button){button.textContent='Pay RM 49 & Unlock';button.onclick=startDetailedQuotationPayment;}if(title)title.textContent='Detail Cost Estimate';}modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+function openDetailedQuotationPromo(){const modal=document.getElementById('paymentModal');if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}}
 function closePaymentModal(){const modal=document.getElementById('paymentModal');if(!modal)return;modal.classList.remove('open');modal.classList.remove('show');modal.setAttribute('aria-hidden','true');}
 function unlockDetailedQuotation(){setDetailedQuotationLocked(false);closePaymentModal();}
 function confirmDetailedQuotationPromo(){startDetailedQuotationPayment()}
-function startDetailedQuotationPayment(){alert('Please use the account subscription option to unlock Detail Cost Estimate.');}if(typeof window.TERAJU_START_DETAILED_PAYMENT==='function'){window.TERAJU_START_DETAILED_PAYMENT({amount:DETAILED_QUOTATION_PRICE,onVerified:completeDetailedQuotationPayment});return;}alert('Payment gateway is not active yet.');}
+function startDetailedQuotationPayment(){alert('Please use the account subscription option to unlock Detail Cost Estimate.')}
 function completeDetailedQuotationPayment(verified){if(verified)unlockDetailedQuotation();}
 
 function showQuotationPreviewLoading(){const preview=document.getElementById('quotationPreview');if(!preview)return;preview.innerHTML='<div class="quotation-preview-loading" role="status" aria-live="polite"><div class="quotation-preview-spinner" aria-hidden="true"></div><strong>Generating Preview…</strong><span>Please wait while the Cost Estimate is being prepared.</span></div>';preview.classList.remove('quotation-preview-locked')}
