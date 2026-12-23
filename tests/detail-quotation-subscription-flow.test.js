@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const [build, renovation, client, api] = await Promise.all([
+  readFile(new URL("../buildplanner-v2.html", import.meta.url), "utf8"),
+  readFile(new URL("../renovationplanner-v2.html", import.meta.url), "utf8"),
+  readFile(new URL("../detailed-quotation-subscription.js", import.meta.url), "utf8"),
+  readFile(new URL("../workers/api/src/subscription.js", import.meta.url), "utf8")
+]);
+
+test("BuildPlanner and RenovationPlanner load the same account subscription gate", () => {
+  for (const html of [build, renovation]) {
+    assert.match(html, /src="detailed-quotation-subscription\.js\?v=/);
+    assert.match(html, /openDetailedQuotationPromo\(\)/);
+    assert.match(html, /setDetailedQuotationLocked\(type\s*===\s*'detail'\)/);
+  }
+});
+
+test("expired free promotion UI is not shipped in either planner", () => {
+  for (const html of [build, renovation]) {
+    assert.doesNotMatch(html, /DETAILED_QUOTATION_PROMO\s*=\s*true/);
+    assert.doesNotMatch(html, /FREE until 31 October 2026/i);
+  }
+  assert.doesNotMatch(renovation, /src="detailed-quotation-promo-ui\.js"/);
+});
+
+test("client checks authenticated account entitlement and routes payment through subscription API", () => {
+  assert.match(client, /https:\/\/auth\.hellogomogie\.com\/api\/subscription/);
+  assert.match(client, /credentials:\s*"include"/);
+  assert.match(client, /action:\s*"create"/);
+  assert.match(client, /action:\s*"verify"/);
+  assert.match(client, /RM9\.90/);
+  assert.match(client, /Continue to ToyyibPay/);
+  assert.doesNotMatch(client, /terajuDetailedQuotationPaid|localStorage\.setItem/);
+});
+
+test("server subscription entitlement is account-backed and lasts 30 days", () => {
+  assert.match(api, /const PRICE_SEN = 990/);
+  assert.match(api, /tw_detail_subscriptions/);
+  assert.match(api, /tw_detail_subscription_payments/);
+  assert.match(api, /datetime\('now','\+30 days'\)/);
+});
