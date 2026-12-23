@@ -143,6 +143,17 @@
     "updatedAt": "2026-12-23T14:58:25.240Z"
   },
   {
+    "id": "DEV-20261223-681d9b1",
+    "date": "2026-12-23",
+    "title": "Add production deployment workflow for TerajuWorks Auth Worker",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Add production deployment workflow for TerajuWorks Auth Worker",
+    "details": "Automatic entry from commit 681d9b1. Changed files: .github/workflows/deploy-terajuworks-auth.yml.",
+    "commit": "681d9b127ce2aa48464a670e67ce2f7dee228b5c",
+    "updatedAt": "2026-12-23T15:57:51.993Z"
+  },
+  {
     "id": "DEV-20261223-531a0b7",
     "date": "2026-12-23",
     "title": "Add TerajuWorks social preview and installable app metadata",
