@@ -6,6 +6,7 @@ on:
     paths:
       - "workers/api/**"
       - ".github/workflows/deploy-terajuworks-api.yml"
+      - "workers/api/src/admin.js"
   workflow_dispatch:
 
 permissions:
