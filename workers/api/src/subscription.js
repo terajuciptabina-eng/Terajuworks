@@ -20,6 +20,12 @@ async function selectedPaymentMode(env) {
     return row?.mode === "live" ? "live" : "sandbox";
   } catch { return "sandbox"; }
 }
+export function buildDetailPaymentReturnUrl(plannerType, role, accountId) {
+  const page = plannerType === "renovation" ? "renovationplanner-v2.html" : "buildplanner-v2.html";
+  const params = new URLSearchParams({ subscription_payment: "1", role, audience: role, id: accountId });
+  return "https://terajuworks.hellogomogie.com/" + page + "?" + params.toString();
+}
+
 async function createBill(env, account, orderId, plannerType, role) {
   const g = gateway(env, await selectedPaymentMode(env));
   if (!g.secret || !g.category) throw new Error(g.mode === "sandbox" ? "ToyyibPay Sandbox credentials are not configured." : "ToyyibPay Live credentials are not configured.");
@@ -28,7 +34,6 @@ async function createBill(env, account, orderId, plannerType, role) {
   const payerPhone = safe(account.phone, 30);
   if (!payerEmail) throw new Error("Your account email is missing. Update your TERAJUWORKS profile before payment.");
   if (!payerPhone) throw new Error("Your phone number is missing from your TERAJUWORKS profile. Add it to your profile, then try again.");
-  const returnPage = plannerType === "renovation" ? "renovationplanner-v2.html" : "buildplanner-v2.html";
   const form = new URLSearchParams({
     userSecretKey: g.secret,
     categoryCode: g.category,
@@ -37,7 +42,7 @@ async function createBill(env, account, orderId, plannerType, role) {
     billPriceSetting: "1",
     billPayorInfo: "1",
     billAmount: String(PRICE_SEN),
-    billReturnUrl: "https://terajuworks.hellogomogie.com/" + returnPage + "?subscription_payment=1&role=" + encodeURIComponent(role) + "&audience=" + encodeURIComponent(role) + "&id=" + encodeURIComponent(account.id),
+    billReturnUrl: buildDetailPaymentReturnUrl(plannerType, role, account.id),
     billCallbackUrl: "https://api.hellogomogie.com/api/subscription-callback",
     billExternalReferenceNo: orderId,
     billTo: payerName,
