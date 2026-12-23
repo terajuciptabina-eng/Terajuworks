@@ -165,6 +165,17 @@
     "updatedAt": "2026-12-23T13:53:09.379Z"
   },
   {
+    "id": "DEV-20261223-405ed1c",
+    "date": "2026-12-23",
+    "title": "Expose actionable legacy activation email delivery failures",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Expose actionable legacy activation email delivery failures",
+    "details": "Automatic entry from commit 405ed1c. Changed files: workers/auth/src/index.js.",
+    "commit": "405ed1c10140b72117ba43f2f6a2ec8da8fc45d1",
+    "updatedAt": "2026-12-23T15:56:03.013Z"
+  },
+  {
     "id": "DEV-20261223-3e6d9e5",
     "date": "2026-12-23",
     "title": "Add unified TerajuWorks Account Centre",
