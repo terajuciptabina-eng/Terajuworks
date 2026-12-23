@@ -275,6 +275,17 @@
     "updatedAt": "2026-12-23T07:58:40.537Z"
   },
   {
+    "id": "DEV-20261223-0f62cb4",
+    "date": "2026-12-23",
+    "title": "Trigger Auth Worker deployment when its deployment workflow is added",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Trigger Auth Worker deployment when its deployment workflow is added",
+    "details": "Automatic entry from commit 0f62cb4. Changed files: .github/workflows/deploy-terajuworks-auth.yml.",
+    "commit": "0f62cb4096127241750d1039b74420eabba41cda",
+    "updatedAt": "2026-12-23T15:57:56.841Z"
+  },
+  {
     "id": "DEV-20261223-0bdf64a",
     "date": "2026-12-23",
     "title": "Remove unrelated Archicad Class wording from Payment Methods",
