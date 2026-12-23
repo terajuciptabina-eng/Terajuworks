@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "workers/auth/**"
+      - "tests/**"
 jobs:
   syntax:
     runs-on: ubuntu-latest
