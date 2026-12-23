@@ -22,6 +22,17 @@
     "updatedAt": "2026-12-23T07:40:49.846Z"
   },
   {
+    "id": "DEV-20261223-1407f68",
+    "date": "2026-12-23",
+    "title": "Require manual dispatch for production operations (#18)",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Require manual dispatch for production operations (#18)",
+    "details": "Automatic entry from commit 1407f68. Changed files: .github/workflows/terajuworks-cloudflare-preflight.yml, .github/workflows/terajuworks-d1-backup.yml, .github/workflows/terajuworks-data-import.yml, .github/workflows/terajuworks-legacy-migration.yml, .github/workflows/terajuworks-r2-provision.yml.",
+    "commit": "1407f68d098804be485820fd7314b5bab22c01ad",
+    "updatedAt": "2026-12-23T07:54:53.466Z"
+  },
+  {
     "id": "DEV-20261223-0bdf64a",
     "date": "2026-12-23",
     "title": "Remove unrelated Archicad Class wording from Payment Methods",
