@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-23T16:24:48.731Z"
   },
   {
+    "id": "DEV-20261224-4aa4773",
+    "date": "2026-12-24",
+    "title": "Fix bounce hash matching and bind cleanup deletion to preview",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Fix bounce hash matching and bind cleanup deletion to preview",
+    "details": "Automatic entry from commit 4aa4773. Changed files: workers/auth/src/index.js.",
+    "commit": "4aa47736ad0bf737d3059a76909bcde731d1794e",
+    "updatedAt": "2026-12-23T16:27:50.135Z"
+  },
+  {
     "id": "DEV-20261224-403325e",
     "date": "2026-12-24",
     "title": "Expose raw legacy notification diagnostics in admin",
