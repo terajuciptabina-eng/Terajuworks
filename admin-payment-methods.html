@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Methods – TerajuWorks</title>
+<link rel="stylesheet" href="shared/teraju-workspace-theme.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#172033;font-family:Inter,system-ui,sans-serif}.wrap{width:min(1100px,100%);margin:auto;padding:28px 18px 48px}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:20px}.title{font-size:28px;font-weight:850;letter-spacing:-.03em}.sub{color:#64748b;font-size:13px;line-height:1.5;margin-top:6px}.back{display:inline-flex;text-decoration:none;color:#172033;background:#fff;border:1px solid #dbe1e8;border-radius:10px;padding:10px 13px;font-weight:800;font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.env-card,.details{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 10px 28px rgba(15,23,42,.05)}.env-card{padding:20px;text-align:left;cursor:pointer;color:inherit;width:100%;font:inherit;transition:border-color .15s,box-shadow .15s}.env-card.selected{border:2px solid #0f766e;box-shadow:0 12px 30px rgba(15,118,110,.1);padding:19px}.env-card h2{font-size:18px;margin:0 0 7px}.env-card p{font-size:12px;color:#64748b;margin:0;line-height:1.5}.tag{display:inline-flex;margin-top:14px;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:850;background:#f1f5f9;color:#475569}.tag.active{background:#dcfce7;color:#166534}.details{margin-top:16px;padding:20px}.details h2{margin:0 0 6px;font-size:19px}.meta{font-size:12px;color:#64748b;line-height:1.6}.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.rowbox{padding:13px;border:1px solid #e5e7eb;border-radius:12px;background:#fafafa}.rowbox b{display:block;font-size:11px;margin-bottom:5px}.rowbox span{font-size:12px;color:#64748b}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.primary{border:0;border-radius:10px;background:#172033;color:#fff;padding:11px 15px;font-weight:850;cursor:pointer}.primary:disabled{opacity:.5;cursor:not-allowed}.status{min-height:22px;margin-top:12px;font-size:12px;color:#475569}.hidden{display:none!important}@media(max-width:650px){.wrap{padding:20px 12px 36px}.head{display:block}.back{margin-top:12px}.grid,.rows{grid-template-columns:1fr}.title{font-size:23px}.details{padding:16px}}
+</style>
+</head>
+<body class="tw-theme admin-workspace">
+<main class="wrap">
+<header class="head"><div><div class="title">Payment Methods – TerajuWorks</div><div class="sub">Pilih persekitaran pembayaran ToyyibPay untuk langganan Detail Cost Estimate. Tetapan ini tidak mengubah pembayaran Archicad Class.</div></div><a class="back" href="admin.html">← Admin Control</a></header>
+<section class="grid" aria-label="Payment environments">
+<button class="env-card" id="sandboxCard" type="button"><h2>Sandbox</h2><p>Persekitaran ujian ToyyibPay. Gunakan untuk menguji bil dan transaksi sebelum pembayaran sebenar.</p><span class="tag" id="sandboxTag">Loading status…</span></button>
+<button class="env-card" id="liveCard" type="button"><h2>Live</h2><p>Persekitaran pembayaran sebenar. Transaksi pelanggan akan diproses melalui akaun ToyyibPay produksi.</p><span class="tag" id="liveTag">Loading status…</span></button>
+</section>
+<section class="details" id="details" aria-live="polite"><h2 id="detailTitle">Payment environment details</h2><div class="meta" id="detailCopy">Select Sandbox or Live to inspect its configuration and status.</div><div class="rows"><div class="rowbox"><b>Gateway endpoint</b><span id="endpoint">—</span></div><div class="rowbox"><b>Credentials</b><span id="credentials">—</span></div></div><div class="actions"><button class="primary" id="activate" type="button" disabled>Set active environment</button></div><div class="status" id="status"></div></section>
+</main>
+<script>
+const API="https://api.hellogomogie.com/api/admin",KEY="teraju.admin.key",USER="teraju.admin.username";
+const $=id=>document.getElementById(id);let settings=null,selected="sandbox";
+function session(){const username=sessionStorage.getItem(USER)||"",password=sessionStorage.getItem(KEY)||"";if(!username||!password){location.href="admin.html";throw new Error("Admin session not found.");}return {"X-Admin-Username":username,"X-Admin-Password":password};}
+function render(){
+ const active=settings?.mode||"sandbox",isLive=selected==="live",configured=isLive?settings?.liveConfigured:settings?.sandboxConfigured;
+ $("sandboxCard").classList.toggle("selected",selected==="sandbox");$("liveCard").classList.toggle("selected",isLive);
+ $("sandboxTag").textContent=active==="sandbox"?"ACTIVE ENVIRONMENT":(settings?.sandboxConfigured?"READY":"CREDENTIALS MISSING");$("sandboxTag").className="tag"+(active==="sandbox"?" active":"");
+ $("liveTag").textContent=active==="live"?"ACTIVE ENVIRONMENT":(settings?.liveConfigured?"READY":"CREDENTIALS MISSING");$("liveTag").className="tag"+(active==="live"?" active":"");
+ $("detailTitle").textContent=isLive?"Live environment":"Sandbox environment";
+ $("detailCopy").textContent=isLive?"Production gateway. Activating this environment requires explicit confirmation.":"Test gateway. This is the default environment and does not charge real customers.";
+ $("endpoint").textContent=isLive?(settings?.liveEndpoint||"https://toyyibpay.com"):(settings?.sandboxEndpoint||"https://dev.toyyibpay.com");
+ $("credentials").textContent=configured?"Configured — secret values are hidden.":"Not configured — add the matching Worker secrets before activation.";
+ $("activate").textContent=active===selected?"Currently active":("Set "+(isLive?"Live":"Sandbox")+" as active");
+ $("activate").disabled=!settings||active===selected||!configured;
+}
+async function load(){
+ $("status").textContent="Loading payment settings…";
+ try{const r=await fetch(API+"?payment-methods=1",{headers:session(),cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"Unable to load payment settings.");settings=d;render();$("status").textContent="Settings loaded from Cloudflare D1.";}
+ catch(e){$("status").textContent=e.message||"Unable to load payment settings.";$("activate").disabled=true;}
+}
+async function activate(){
+ if(!settings)return;const mode=selected;let confirmLive=false;
+ if(mode==="live"){confirmLive=window.confirm("CONFIRM LIVE PAYMENT ENVIRONMENT\n\nDetail Cost Estimate will create real ToyyibPay bills and customers may be charged real money. Archicad Class payment settings remain separate.\n\nDo you explicitly want to activate LIVE?");if(!confirmLive)return;}
+ if(!window.confirm("Set "+mode.toUpperCase()+" as the active environment for Detail Cost Estimate?"))return;
+ $("activate").disabled=true;$("status").textContent="Saving environment…";
+ try{const r=await fetch(API+"?payment-methods=1",{method:"PUT",headers:{...session(),"Content-Type":"application/json"},body:JSON.stringify({mode,confirmLive})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"Unable to update payment environment.");await load();$("status").textContent="Saved and verified: "+d.mode.toUpperCase()+" is now active for Detail Cost Estimate.";}
+ catch(e){$("status").textContent=e.message||"Unable to update payment environment.";render();}
+}
+$("sandboxCard").onclick=()=>{selected="sandbox";render();$("status").textContent="Sandbox details selected.";};
+$("liveCard").onclick=()=>{selected="live";render();$("status").textContent="Live details selected. Activation requires explicit confirmation.";};
+$("activate").onclick=activate;
+load();
+</script>
+<script src="shared/teraju-button-feedback.js?v=20260929-button-feedback-v1"></script>
+</body></html>
