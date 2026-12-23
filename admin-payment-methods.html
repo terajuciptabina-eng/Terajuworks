@@ -10,7 +10,7 @@
 </head>
 <body class="tw-theme admin-workspace">
 <main class="wrap">
-<header class="head"><div><div class="title">Payment Methods – TerajuWorks</div><div class="sub">Pilih persekitaran pembayaran ToyyibPay untuk langganan Detail Cost Estimate. Tetapan ini tidak mengubah pembayaran Archicad Class.</div></div><a class="back" href="admin.html">← Admin Control</a></header>
+<header class="head"><div><div class="title">Payment Methods – TerajuWorks</div><div class="sub">Pilih persekitaran pembayaran ToyyibPay untuk transaksi Detail Cost Estimate.</div></div><a class="back" href="admin.html">← Admin Control</a></header>
 <section class="grid" aria-label="Payment environments">
 <button class="env-card" id="sandboxCard" type="button"><h2>Sandbox</h2><p>Persekitaran ujian ToyyibPay. Gunakan untuk menguji bil dan transaksi sebelum pembayaran sebenar.</p><span class="tag" id="sandboxTag">Loading status…</span></button>
 <button class="env-card" id="liveCard" type="button"><h2>Live</h2><p>Persekitaran pembayaran sebenar. Transaksi pelanggan akan diproses melalui akaun ToyyibPay produksi.</p><span class="tag" id="liveTag">Loading status…</span></button>
@@ -40,7 +40,7 @@ async function load(){
 }
 async function activate(){
  if(!settings)return;const mode=selected;let confirmLive=false;
- if(mode==="live"){confirmLive=window.confirm("CONFIRM LIVE PAYMENT ENVIRONMENT\n\nDetail Cost Estimate will create real ToyyibPay bills and customers may be charged real money. Archicad Class payment settings remain separate.\n\nDo you explicitly want to activate LIVE?");if(!confirmLive)return;}
+ if(mode==="live"){confirmLive=window.confirm("CONFIRM LIVE PAYMENT ENVIRONMENT\n\nDetail Cost Estimate will create real ToyyibPay bills and customers may be charged real money.\n\nDo you explicitly want to activate LIVE?");if(!confirmLive)return;}
  if(!window.confirm("Set "+mode.toUpperCase()+" as the active environment for Detail Cost Estimate?"))return;
  $("activate").disabled=true;$("status").textContent="Saving environment…";
  try{const r=await fetch(API+"?payment-methods=1",{method:"PUT",headers:{...session(),"Content-Type":"application/json"},body:JSON.stringify({mode,confirmLive})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"Unable to update payment environment.");await load();$("status").textContent="Saved and verified: "+d.mode.toUpperCase()+" is now active for Detail Cost Estimate.";}
