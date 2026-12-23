@@ -33,6 +33,17 @@
     "updatedAt": "2026-12-23T16:22:37.818Z"
   },
   {
+    "id": "DEV-20261224-1b52130",
+    "date": "2026-12-24",
+    "title": "Proxy legacy email cleanup admin actions to Auth Worker",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Proxy legacy email cleanup admin actions to Auth Worker",
+    "details": "Automatic entry from commit 1b52130. Changed files: workers/api/src/admin.js.",
+    "commit": "1b521302b2314137979da4c4f18f15fd4daaae83",
+    "updatedAt": "2026-12-23T16:28:06.970Z"
+  },
+  {
     "id": "DEV-20261223-f727804",
     "date": "2026-12-23",
     "title": "Retire completed legacy application-data import tooling (#23)",
