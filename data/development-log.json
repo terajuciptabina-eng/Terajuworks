@@ -110,6 +110,17 @@
     "updatedAt": "2026-12-23T13:53:09.379Z"
   },
   {
+    "id": "DEV-20261223-3e6d9e5",
+    "date": "2026-12-23",
+    "title": "Add unified TerajuWorks Account Centre",
+    "module": "RenovationPlanner",
+    "status": "Completed",
+    "summary": "Add unified TerajuWorks Account Centre",
+    "details": "Automatic entry from commit 3e6d9e5. Changed files: account.html, buildplanner-v2.html, contractor.html, homeowner.html, progress.html, project-insight.html, quotations.html, renovationplanner-v2.html, s-curve.html, shared/account-centre-nav.js, work-program.html.",
+    "commit": "3e6d9e55f657951238e138ae696fded1afb58c97",
+    "updatedAt": "2026-12-23T15:14:59.418Z"
+  },
+  {
     "id": "DEV-20261223-398ebd9",
     "date": "2026-12-23",
     "title": "Correct backend ownership references in product README (#22)",
