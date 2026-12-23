@@ -154,6 +154,17 @@
     "updatedAt": "2026-12-23T08:03:18.902Z"
   },
   {
+    "id": "DEV-20261223-363d897",
+    "date": "2026-12-23",
+    "title": "Use real architectural photo for social preview",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Use real architectural photo for social preview",
+    "details": "Automatic entry from commit 363d897. Changed files: index.html.",
+    "commit": "363d897a63718efb7e891fe7da519febca0cdc6d",
+    "updatedAt": "2026-12-23T15:31:18.452Z"
+  },
+  {
     "id": "DEV-20261223-2816e1d",
     "date": "2026-12-23",
     "title": "Fix ToyyibPay successful payment verification (#28)",
