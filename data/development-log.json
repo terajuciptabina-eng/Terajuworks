@@ -44,6 +44,17 @@
     "updatedAt": "2026-12-23T16:28:06.970Z"
   },
   {
+    "id": "DEV-20261224-1274916",
+    "date": "2026-12-24",
+    "title": "Await async legacy email classification before cleanup preview",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Await async legacy email classification before cleanup preview",
+    "details": "Automatic entry from commit 1274916. Changed files: workers/auth/src/index.js.",
+    "commit": "1274916cd74dbf5109b54fa5b3148d91881c1d7c",
+    "updatedAt": "2026-12-23T16:28:26.447Z"
+  },
+  {
     "id": "DEV-20261223-f727804",
     "date": "2026-12-23",
     "title": "Retire completed legacy application-data import tooling (#23)",
