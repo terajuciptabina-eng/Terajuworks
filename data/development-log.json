@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-23T16:29:11.873Z"
   },
   {
+    "id": "DEV-20261224-e4e0559",
+    "date": "2026-12-24",
+    "title": "Protect notified and review accounts in legacy cleanup",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Protect notified and review accounts in legacy cleanup",
+    "details": "Automatic entry from commit e4e0559. Changed files: workers/auth/src/index.js.",
+    "commit": "e4e05597505471324e0e1d52bfc65d21ef903c2a",
+    "updatedAt": "2026-12-23T16:33:30.853Z"
+  },
+  {
     "id": "DEV-20261224-ddbdd2b",
     "date": "2026-12-24",
     "title": "Trigger combined production worker deployment for legacy cleanup",
