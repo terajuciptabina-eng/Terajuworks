@@ -118,6 +118,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          AUTH_PROXY_SECRET="$(printf '%s' "$AUTH_PROXY_SECRET" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(s.trim()))')"
+          test -n "$AUTH_PROXY_SECRET" || { echo "::error::AUTH_PROXY_SECRET is empty after whitespace normalization."; exit 1; }
           npx --yes wrangler@latest deploy --config workers/api/wrangler.toml 2>&1 | tee /tmp/terajuworks-api-deploy.log
           printf '%s' "$AUTH_PROXY_SECRET" | npx --yes wrangler@latest secret put AUTH_PROXY_SECRET --config workers/api/wrangler.toml
           for secret_name in ADMIN_KEY ADMIN_USERNAME ADMIN_PASSWORD TOYYIBPAY_SECRET_KEY TOYYIBPAY_CATEGORY_CODE TOYYIBPAY_SANDBOX_SECRET_KEY TOYYIBPAY_SANDBOX_CATEGORY_CODE TOYYIBPAY_DETAIL_LIVE_SECRET_KEY TOYYIBPAY_DETAIL_LIVE_CATEGORY_CODE GROQ_API_KEY OPENROUTER_API_KEY OPENAI_API_KEY; do

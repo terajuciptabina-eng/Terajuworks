@@ -46,6 +46,20 @@ test("account API rejects requests without the auth proxy secret", async () => {
   assert.equal(response.status, 401);
 });
 
+test("account API normalizes surrounding whitespace on the auth proxy secret", async () => {
+  const response = await worker.fetch(new Request("https://api.example.workers.dev/api/auth?role=contractor&id=CTR-00000000-TEST", {
+    headers: {
+      "X-Teraju-Auth-Proxy-Secret": "proxy-secret",
+      "X-Teraju-Account-Role": "contractor",
+      "X-Teraju-Account-Id": "CTR-00000000-TEST"
+    }
+  }), {
+    AUTH_PROXY_SECRET: "  proxy-secret\r\n",
+    DB: { prepare: () => ({ bind: () => ({ first: async () => null }) }) }
+  });
+  assert.equal(response.status, 404);
+});
+
 test("account API reads the authenticated account record from D1 chunks", async () => {
   const id = "CTR-20260101-ABCD";
   const record = { role: "contractor", contractorId: id, country: "MY", profile: { name: "Sample Contractor", email: "sample@example.com" } };
