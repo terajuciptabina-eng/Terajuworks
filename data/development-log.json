@@ -110,6 +110,17 @@
     "updatedAt": "2026-12-23T08:03:18.902Z"
   },
   {
+    "id": "DEV-20261223-2816e1d",
+    "date": "2026-12-23",
+    "title": "Fix ToyyibPay successful payment verification (#28)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Fix ToyyibPay successful payment verification (#28)",
+    "details": "Automatic entry from commit 2816e1d. Changed files: tests/terajuworks-api-worker.test.js, workers/api/src/subscription.js.",
+    "commit": "2816e1d7ccfb59f73f3fb858efa0d8cd61471595",
+    "updatedAt": "2026-12-23T14:20:30.071Z"
+  },
+  {
     "id": "DEV-20261223-1407f68",
     "date": "2026-12-23",
     "title": "Require manual dispatch for production operations (#18)",
