@@ -498,8 +498,10 @@ test("Admin Payment Methods requires explicit confirmation and configured creden
 test("Detail Cost Estimate bill creation uses the Admin-selected ToyyibPay environment", async () => {
   const originalFetch = globalThis.fetch;
   let requestedUrl = "";
-  globalThis.fetch = async url => {
+  let requestedForm = null;
+  globalThis.fetch = async (url, options = {}) => {
     requestedUrl = String(url);
+    requestedForm = new URLSearchParams(options.body || "");
     return new Response(JSON.stringify([{ BillCode: "LIVE-BILL-TEST" }]), { status: 200, headers: { "Content-Type": "application/json" } });
   };
   try {
@@ -512,7 +514,7 @@ test("Detail Cost Estimate bill creation uses the Admin-selected ToyyibPay envir
       DB: { prepare: sql => {
         const first = async () => {
           if (sql.includes("tw_detail_subscriptions")) return null;
-          if (sql.includes("FROM tw_accounts")) return { id: "HME-TEST-001", full_name: "Test User", email: "test@example.com", phone: "" };
+          if (sql.includes("FROM tw_accounts")) return { id: "HME-TEST-001", full_name: "Test User", email: "test@example.com", phone: "0123456789" };
           if (sql.includes("tw_payment_gateway_settings")) return { mode: "live" };
           return null;
         };
@@ -533,6 +535,10 @@ test("Detail Cost Estimate bill creation uses the Admin-selected ToyyibPay envir
     assert.equal(response.status, 200);
     assert.equal(body.mode, "live");
     assert.match(requestedUrl, /^https:\/\/toyyibpay\.com\//);
+    assert.equal(requestedForm.get("billPayorInfo"), "1");
+    assert.equal(requestedForm.get("billTo"), "Test User");
+    assert.equal(requestedForm.get("billEmail"), "test@example.com");
+    assert.equal(requestedForm.get("billPhone"), "0123456789");
   } finally {
     globalThis.fetch = originalFetch;
   }
