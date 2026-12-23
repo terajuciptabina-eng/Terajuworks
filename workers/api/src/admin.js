@@ -115,6 +115,7 @@ export async function handleAdmin(request,env,cors){
   }
   if(String(query.get("legacy-migration")||"")==="1"){
     const action=String(query.get("action")||"status");
+    // Legacy cleanup is proxied to the Auth Worker; the Auth Worker owns D1 classification and deletion.
     const allowed=(["status","cleanup"].includes(action)&&request.method==="GET")||(["settings","notify","cleanup"].includes(action)&&request.method==="POST");
     if(!allowed)return response({message:"Unsupported legacy migration action."},405,cors);
     const body=request.method==="POST"?await request.json().catch(()=>({})):undefined;
