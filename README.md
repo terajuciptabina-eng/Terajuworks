@@ -7,7 +7,7 @@ The complete source repository for **TerajuWorks**, the construction planning an
 - **Production branch:** `main`
 - **Hosting:** GitHub Pages
 - **Custom domain:** `CNAME` → `terajuworks.hellogomogie.com`
-- **Backend source:** https://github.com/terajuciptabina-eng/terajuciptabina
+- **Backend source:** https://github.com/terajuciptabina-eng/Terajuworks
 - **API:** https://api.hellogomogie.com
 - **Authentication:** https://auth.hellogomogie.com
 
@@ -199,13 +199,13 @@ Archicad Class payment remains a separate payment flow with its existing credent
 3. Fix the underlying source rather than layering patches or creating competing copies.
 4. Preserve the existing Homeowner/Contractor separation, planner calculation rules, estimate history, PDF output, payment return flow and project-control data relationships.
 5. Run the available frontend syntax checks and relevant backend regression tests when changing API contracts.
-6. For backend changes, use the tests and deployment workflows in the backend repository. Do not assume a frontend-only commit deploys a Worker.
+6. For backend changes, use the tests and deployment workflows in this repository. Do not assume a frontend-only commit deploys a Worker.
 7. Merge only after relevant checks pass.
 8. Verify the production page and the affected authenticated workflow after GitHub Pages / Worker deployment completes.
 
 This repository currently has a minimal `package.json` with `type: module`; it does not define a frontend build or test script. The frontend is served as static files. Do not invent a build command or introduce a build system without an explicit architectural reason.
 
-Useful backend regression command (run from the backend repository after checking out that repository):
+Useful backend regression command (run from this repository root):
 
 ```bash
 node --test tests/terajuworks-api-worker.test.js
