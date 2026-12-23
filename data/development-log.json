@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-23T07:19:34.161Z"
   },
   {
+    "id": "DEV-20261223-0bdf64a",
+    "date": "2026-12-23",
+    "title": "Remove unrelated Archicad Class wording from Payment Methods",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Remove unrelated Archicad Class wording from Payment Methods",
+    "details": "Automatic entry from commit 0bdf64a. Changed files: admin-payment-methods.html.",
+    "commit": "0bdf64afc3dce1bc94e25a5847144d87f78ecff4",
+    "updatedAt": "2026-12-23T07:27:50.965Z"
+  },
+  {
     "id": "DEV-20261222-fe76461",
     "date": "2026-12-22",
     "title": "fix: avoid loading Malaysian default rates for non-MY markets",
