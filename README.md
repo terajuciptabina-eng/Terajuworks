@@ -1,4 +1,4 @@
-# TerajuWorks — Frontend
+# TerajuWorks — Complete Product Source
 
 The complete source repository for **TerajuWorks**, the construction planning and project-management technology product developed by Teraju Ciptabina Resources.
 
@@ -7,7 +7,7 @@ The complete source repository for **TerajuWorks**, the construction planning an
 - **Production branch:** `main`
 - **Hosting:** GitHub Pages
 - **Custom domain:** `CNAME` → `terajuworks.hellogomogie.com`
-- **Backend source:** https://github.com/terajuciptabina-eng/Terajuworks
+- **Source repository:** https://github.com/terajuciptabina-eng/Terajuworks
 - **API:** https://api.hellogomogie.com
 - **Authentication:** https://auth.hellogomogie.com
 
