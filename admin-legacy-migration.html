@@ -10,9 +10,10 @@ notifyButton.onclick=async()=>{
  try{
   const result=await legacyAdminRequest('notify','POST',{confirm:true,limit:25});
   const sent=Number(result.sent)||0,failed=Number(result.failed)||0,remaining=Number(result.remaining)||0;
-  notifyMessage.textContent=remaining===0
+  const failureDetails=Array.isArray(result.failures)?result.failures.map(item=>'Account '+String(item.accountId||'unknown')+': '+String(item.reason||'Unknown delivery error')).join(' | '):'';
+  notifyMessage.textContent=(remaining===0
    ?'Batch complete. '+sent+' email(s) accepted by the email provider; '+failed+' failed. No eligible accounts remain pending.'
-   :'Batch complete. '+sent+' email(s) accepted by the email provider; '+failed+' failed; '+remaining+' still pending. Send the next batch when ready.';
+   :'Batch complete. '+sent+' email(s) accepted by the email provider; '+failed+' failed; '+remaining+' still pending. Send the next batch when ready.')+(failureDetails?' Details: '+failureDetails:'');
   await loadLegacyMigration();
  }catch(error){notifyMessage.textContent='Notification failed: '+error.message;}
  finally{notifyButton.disabled=false;}
