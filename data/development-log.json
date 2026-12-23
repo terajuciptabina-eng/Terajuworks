@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261223-f727804",
+    "date": "2026-12-23",
+    "title": "Retire completed legacy application-data import tooling (#23)",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Retire completed legacy application-data import tooling (#23)",
+    "details": "Automatic entry from commit f727804. Changed files: .github/workflows/terajuworks-data-import.yml, scripts/terajuworks-import-application-data.mjs.",
+    "commit": "f72780454c2d0d3fb14b9b1526dd1a50d33d064f",
+    "updatedAt": "2026-12-23T08:04:21.855Z"
+  },
+  {
     "id": "DEV-20261223-c6cb9bc",
     "date": "2026-12-23",
     "title": "Align market regression tests with active root frontend modules (#21)",
