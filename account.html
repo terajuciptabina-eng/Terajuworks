@@ -66,13 +66,15 @@
   let record=null, role='', id='', sessionAccount=null;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const notice=(message,type='')=>{const el=$('pageNotice');el.textContent=message;el.className='notice mb-5'+(type?' '+type:'');};
-  const date=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric'}).format(d);};
+  const date=v=>{if(!v)return '—';const raw=String(v);const normalized=raw.includes('T')?raw:raw.replace(' ','T')+'Z';const d=new Date(normalized);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric'}).format(d);};
   const countries={MY:'Malaysia',SG:'Singapore',ID:'Indonesia',TH:'Thailand',PH:'Philippines',VN:'Vietnam',BN:'Brunei'};
   function renderProfile(){
     const p=record.profile||{};
     $('displayName').textContent=p.name||record.fullName||record.name||'TERAJUWORKS User';
     $('avatar').textContent=($('displayName').textContent.trim()[0]||'T').toUpperCase();
     $('accountId').textContent=id;
+    const context='?role='+encodeURIComponent(role)+'&audience='+encodeURIComponent(role)+'&id='+encodeURIComponent(id);
+    document.querySelectorAll('a[href="buildplanner-v2.html"],a[href="renovationplanner-v2.html"],a[href="quotations.html"]').forEach(link=>{link.href=link.getAttribute('href')+context;});
     $('accountType').textContent=role==='contractor'?'Contractor':'Homeowner';
     $('profileRole').textContent=role.toUpperCase();
     $('accessRole').textContent=role.toUpperCase()+' WORKSPACE';
