@@ -63,7 +63,7 @@
   const AUTH='https://auth.hellogomogie.com';
   const $=id=>document.getElementById(id);
   const params=new URLSearchParams(location.search);
-  let record=null, role='', id='';
+  let record=null, role='', id='', sessionAccount=null;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const notice=(message,type='')=>{const el=$('pageNotice');el.textContent=message;el.className='notice mb-5'+(type?' '+type:'');};
   const date=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric'}).format(d);};
@@ -78,8 +78,8 @@
     $('accessRole').textContent=role.toUpperCase()+' WORKSPACE';
     $('country').textContent=countries[String(record.country||'').toUpperCase()]||record.country||'—';
     $('createdAt').textContent=date(record.createdAt);
-    $('loginEmail').textContent=record.auth?.email||record.email||'—';
-    $('emailVerified').textContent=record.auth?.emailVerifiedAt||record.emailVerifiedAt?'Verified':'Not verified';
+    $('loginEmail').textContent=sessionAccount?.email||record.email||'—';
+    $('emailVerified').textContent=sessionAccount?.email_verified_at?'Verified':'Not verified';
     $('accountState').textContent=String(record.state||'active').toUpperCase();
     $('workspaceState').textContent=String(record.state||'active');
     $('profileName').value=p.name||record.name||'';
@@ -122,6 +122,7 @@
       const sessionResponse=await fetch(AUTH+'/auth/me',{credentials:'include',cache:'no-store'});
       const session=await sessionResponse.json().catch(()=>({}));
       if(!sessionResponse.ok||!session.account)throw Error('Please sign in to your TERAJUWORKS account first.');
+      sessionAccount=session.account;
       role=String(session.account.role||'').toLowerCase();
       if(!['homeowner','contractor'].includes(role))throw Error('Account type could not be verified.');
       id=String(session.account.legacy_account_id||session.account.id||'').toUpperCase();
