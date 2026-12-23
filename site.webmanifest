@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "TERAJUWORKS",
+  "short_name": "TerajuWorks",
+  "description": "Plan, cost and build with TerajuWorks construction and renovation planning tools.",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f3f6fa",
+  "theme_color": "#0b172b",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "/images/terajuworks-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/images/terajuworks-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
