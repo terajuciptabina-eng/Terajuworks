@@ -1,3 +1,4 @@
+// Legacy cleanup: only malformed/placeholder or webhook-confirmed permanent-bounce recipients are eligible; active accounts are protected.
 const ALLOWED_ORIGINS=new Set(["https://terajuciptabina-eng.github.io","https://terajuworks.hellogomogie.com","https://works.hellogomogie.com"]);
 const enc=new TextEncoder();
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
