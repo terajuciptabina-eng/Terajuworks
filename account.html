@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>My Account | TERAJUWORKS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172033;font-family:Inter,Arial,sans-serif}button,input,textarea{font:inherit}.shell{max-width:1080px;margin:auto;padding:28px 20px 64px}.top{background:#0b1220;color:white}.topin{max-width:1080px;margin:auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:.04em;color:#fff;text-decoration:none;font-size:20px}.muted{color:#64748b}.card{background:#fff;border:1px solid #e4e8ef;border-radius:22px;box-shadow:0 12px 32px rgba(15,23,42,.05)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-size:12px;font-weight:700;color:#64748b;margin-bottom:7px}.field input,.field textarea{width:100%;min-height:44px;border:1px solid #dbe1e9;border-radius:12px;padding:11px 13px;background:#fff;color:#172033}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid #99a8c5;border-color:#7184a8}.pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.05em;background:#e8f8ee;color:#167344}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:#14233b;color:white}.secondary{background:#eef2f7;color:#243247}.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.meta>div{padding:14px;border-radius:14px;background:#f7f9fc;border:1px solid #e9edf3;min-width:0}.meta small{display:block;color:#64748b;font-size:11px;margin-bottom:5px}.meta strong{display:block;overflow-wrap:anywhere;font-size:13px}.notice{padding:12px 14px;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:13px}.error{background:#fff1f2;color:#be123c}.success{background:#ecfdf3;color:#167344}@media(max-width:700px){.shell{padding:18px 14px 42px}.grid2{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.topin{padding:14px}.brand{font-size:17px}.card{border-radius:17px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">TERAJUWORKS</a><a href="javascript:history.back()" style="color:#dbe4f0;text-decoration:none;font-size:13px;font-weight:700">← Back</a></div></header>
+<main class="shell">
+  <div class="mb-6"><p class="text-xs font-extrabold tracking-[.18em] text-slate-500">ACCOUNT CENTRE</p><h1 class="mt-2 text-3xl font-extrabold tracking-tight">My Account</h1><p class="mt-2 text-sm text-slate-500">Your identity, workspace access, profile and subscription in one place.</p></div>
+  <div id="pageNotice" class="notice mb-5" role="status">Loading your secure account details…</div>
+  <section class="card p-5 sm:p-7 mb-5">
+    <div class="flex items-center gap-4">
+      <div class="h-14 w-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl font-bold" id="avatar">T</div>
+      <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h2 id="displayName" class="text-xl font-extrabold">Account</h2><span id="accountState" class="pill">VERIFYING</span></div><p id="accountId" class="mt-1 text-xs font-bold tracking-wide text-slate-500">—</p></div>
+    </div>
+    <div class="meta mt-6">
+      <div><small>Account type</small><strong id="accountType">—</strong></div>
+      <div><small>Country</small><strong id="country">—</strong></div>
+      <div><small>Registered</small><strong id="createdAt">—</strong></div>
+      <div><small>Login email</small><strong id="loginEmail">—</strong></div>
+      <div><small>Email verification</small><strong id="emailVerified">—</strong></div>
+      <div><small>Workspace status</small><strong id="workspaceState">—</strong></div>
+    </div>
+  </section>
+  <section class="card p-5 sm:p-7 mb-5">
+    <div class="flex items-start justify-between gap-3 mb-5"><div><h2 class="text-lg font-extrabold">Workspace Profile</h2><p class="text-sm text-slate-500 mt-1">Update the profile information used in your workspace documents.</p></div><span id="profileRole" class="pill">—</span></div>
+    <form id="profileForm" class="grid2">
+      <div class="field"><label id="nameLabel" for="profileName">Name</label><input id="profileName" required maxlength="160"></div>
+      <div class="field" id="registrationField"><label for="profileRegistration">Business registration number</label><input id="profileRegistration" maxlength="100"></div>
+      <div class="field"><label for="profileEmail">Contact email</label><input id="profileEmail" type="email" maxlength="180"></div>
+      <div class="field"><label for="profilePhone">Phone</label><input id="profilePhone" type="tel" maxlength="40"></div>
+      <div class="field" id="addressField"><label id="addressLabel" for="profileAddress">Business address</label><textarea id="profileAddress" maxlength="1200"></textarea></div>
+      <div class="field" id="websiteField"><label for="profileWebsite">Website</label><input id="profileWebsite" type="url" maxlength="240" placeholder="https://"></div>
+      <div class="field hidden" id="propertyTypeField"><label for="profilePropertyType">Property type</label><input id="profilePropertyType" maxlength="120"></div>
+      <div class="field hidden" id="projectNotesField"><label for="profileProjectNotes">Project notes</label><textarea id="profileProjectNotes" maxlength="1200"></textarea></div>
+      <div class="field hidden" id="propertyAddressField"><label for="profilePropertyAddress">Property address</label><textarea id="profilePropertyAddress" maxlength="1200"></textarea></div>
+      <div class="flex flex-wrap gap-2 items-center col-span-full"><button class="btn primary" id="saveProfile" type="submit">Save profile</button><span class="text-xs text-slate-500">Changes are saved to your registered workspace account.</span></div>
+    </form>
+  </section>
+  <section class="card p-5 sm:p-7 mb-5">
+    <div class="flex items-start justify-between gap-3"><div><h2 class="text-lg font-extrabold">Workspace Access</h2><p class="mt-1 text-sm text-slate-500">Access follows your registered account type.</p></div><span class="pill" id="accessRole">—</span></div>
+    <div class="grid2 mt-5">
+      <a href="buildplanner-v2.html" class="rounded-xl border border-slate-200 p-4 no-underline text-slate-900"><strong>BuildPlanner</strong><p class="mt-1 text-xs text-slate-500">New home construction planning</p></a>
+      <a href="renovationplanner-v2.html" class="rounded-xl border border-slate-200 p-4 no-underline text-slate-900"><strong>RenovationPlanner</strong><p class="mt-1 text-xs text-slate-500">Renovation planning and costing</p></a>
+      <a href="quotations.html" class="rounded-xl border border-slate-200 p-4 no-underline text-slate-900"><strong>My Cost Estimates</strong><p class="mt-1 text-xs text-slate-500">Saved estimates and quotations</p></a>
+    </div>
+  </section>
+  <section class="card p-5 sm:p-7">
+    <div class="flex items-start justify-between gap-3"><div><h2 class="text-lg font-extrabold">Detail Cost Estimate Subscription</h2><p class="mt-1 text-sm text-slate-500">One subscription is shared by BuildPlanner and RenovationPlanner.</p></div><span id="subscriptionBadge" class="pill">CHECKING</span></div>
+    <div class="mt-5 rounded-2xl bg-slate-50 p-5"><p id="subscriptionHeadline" class="text-2xl font-extrabold">Loading…</p><p id="subscriptionDetail" class="mt-2 text-sm text-slate-500">Checking your subscription record.</p></div>
+    <p class="mt-4 text-xs text-slate-500">Payment and entitlement records are read-only on this page. Renewal is managed through the planner payment flow.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const AUTH='https://auth.hellogomogie.com';
+  const $=id=>document.getElementById(id);
+  const params=new URLSearchParams(location.search);
+  let record=null, role='', id='';
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const notice=(message,type='')=>{const el=$('pageNotice');el.textContent=message;el.className='notice mb-5'+(type?' '+type:'');};
+  const date=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric'}).format(d);};
+  const countries={MY:'Malaysia',SG:'Singapore',ID:'Indonesia',TH:'Thailand',PH:'Philippines',VN:'Vietnam',BN:'Brunei'};
+  function renderProfile(){
+    const p=record.profile||{};
+    $('displayName').textContent=p.name||record.fullName||record.name||'TERAJUWORKS User';
+    $('avatar').textContent=($('displayName').textContent.trim()[0]||'T').toUpperCase();
+    $('accountId').textContent=id;
+    $('accountType').textContent=role==='contractor'?'Contractor':'Homeowner';
+    $('profileRole').textContent=role.toUpperCase();
+    $('accessRole').textContent=role.toUpperCase()+' WORKSPACE';
+    $('country').textContent=countries[String(record.country||'').toUpperCase()]||record.country||'—';
+    $('createdAt').textContent=date(record.createdAt);
+    $('loginEmail').textContent=record.auth?.email||record.email||'—';
+    $('emailVerified').textContent=record.auth?.emailVerifiedAt||record.emailVerifiedAt?'Verified':'Not verified';
+    $('accountState').textContent=String(record.state||'active').toUpperCase();
+    $('workspaceState').textContent=String(record.state||'active');
+    $('profileName').value=p.name||record.name||'';
+    $('profileEmail').value=p.email||record.email||'';
+    $('profilePhone').value=p.phone||'';
+    if(role==='contractor'){
+      $('nameLabel').textContent='Company / Contractor Name';
+      $('registrationField').classList.remove('hidden');
+      $('profileRegistration').value=p.registrationNo||'';
+      $('addressLabel').textContent='Business address';
+      $('profileAddress').value=p.address||'';
+      $('profileWebsite').value=p.website||'';
+    }else{
+      $('nameLabel').textContent='Full name';
+      $('registrationField').classList.add('hidden');
+      $('addressField').classList.add('hidden');
+      $('websiteField').classList.add('hidden');
+      $('propertyTypeField').classList.remove('hidden');
+      $('projectNotesField').classList.remove('hidden');
+      $('propertyAddressField').classList.remove('hidden');
+      $('profilePropertyType').value=p.propertyType||'';
+      $('profileProjectNotes').value=p.projectNotes||'';
+      $('profilePropertyAddress').value=p.propertyAddress||'';
+    }
+  }
+  async function loadSubscription(){
+    try{
+      const r=await fetch(AUTH+'/api/subscription',{credentials:'include',cache:'no-store'});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw Error(d.message||'Subscription status unavailable.');
+      const active=d.active===true;
+      $('subscriptionBadge').textContent=active?'ACTIVE':d.status==='expired'?'EXPIRED':'NOT SUBSCRIBED';
+      $('subscriptionBadge').className='pill'+(active?'':'');
+      $('subscriptionHeadline').textContent=active?(Math.ceil((Number(d.remainingSeconds)||0)/86400)+' days remaining'):d.status==='expired'?'Subscription expired':'No active subscription';
+      $('subscriptionDetail').textContent=active?'Access expires on '+date(d.expiresAt)+'.':d.status==='expired'?'Previous access ended on '+date(d.expiresAt)+'.':'Subscribe from Detail Cost Estimate in either planner to unlock the feature.';
+    }catch(e){$('subscriptionBadge').textContent='UNAVAILABLE';$('subscriptionHeadline').textContent='Could not load subscription';$('subscriptionDetail').textContent=e.message||'Try again later.';}
+  }
+  async function init(){
+    try{
+      const sessionResponse=await fetch(AUTH+'/auth/me',{credentials:'include',cache:'no-store'});
+      const session=await sessionResponse.json().catch(()=>({}));
+      if(!sessionResponse.ok||!session.account)throw Error('Please sign in to your TERAJUWORKS account first.');
+      role=String(session.account.role||'').toLowerCase();
+      if(!['homeowner','contractor'].includes(role))throw Error('Account type could not be verified.');
+      id=String(session.account.legacy_account_id||session.account.id||'').toUpperCase();
+      const expected=role==='homeowner'?'HME-':'CTR-';
+      if(!id.startsWith(expected))throw Error('Account ID does not match the authenticated account type.');
+      const response=await fetch(AUTH+'/api/auth?role='+encodeURIComponent(role)+'&id='+encodeURIComponent(id),{credentials:'include',cache:'no-store'});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.record)throw Error(data.message||'Unable to load registered workspace profile.');
+      record=data.record;
+      renderProfile();
+      notice('Account details loaded from your registered workspace.','success');
+      await loadSubscription();
+    }catch(e){notice(e.message||'Unable to load account.','error');$('saveProfile').disabled=true;}
+  }
+  $('profileForm').addEventListener('submit',async event=>{
+    event.preventDefault();if(!record||!role||!id)return;
+    const profile=role==='contractor'?{
+      name:$('profileName').value.trim(),registrationNo:$('profileRegistration').value.trim(),email:$('profileEmail').value.trim(),phone:$('profilePhone').value.trim(),address:$('profileAddress').value.trim(),website:$('profileWebsite').value.trim()
+    }:{
+      name:$('profileName').value.trim(),email:$('profileEmail').value.trim(),phone:$('profilePhone').value.trim(),propertyAddress:$('profilePropertyAddress').value.trim(),propertyType:$('profilePropertyType').value.trim(),projectNotes:$('profileProjectNotes').value.trim()
+    };
+    if(!profile.name){notice('Name is required.','error');return;}
+    const button=$('saveProfile');button.disabled=true;button.textContent='Saving…';
+    try{
+      const response=await fetch(AUTH+'/api/auth',{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,id,profile})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw Error(data.message||'Unable to save profile.');
+      record=data.record||{...record,profile:{...(record.profile||{}),...profile}};
+      renderProfile();notice('Profile saved successfully.','success');
+    }catch(e){notice(e.message||'Unable to save profile.','error');}
+    finally{button.disabled=false;button.textContent='Save profile';}
+  });
+  init();
+})();
+</script>
+</body></html>
