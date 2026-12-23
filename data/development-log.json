@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-23T16:29:11.873Z"
   },
   {
+    "id": "DEV-20261224-ddbdd2b",
+    "date": "2026-12-24",
+    "title": "Trigger combined production worker deployment for legacy cleanup",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Trigger combined production worker deployment for legacy cleanup",
+    "details": "Automatic entry from commit ddbdd2b. Changed files: workers/api/src/admin.js.",
+    "commit": "ddbdd2b9639533e8c748f195c6c318abbadfc7fc",
+    "updatedAt": "2026-12-23T16:29:52.627Z"
+  },
+  {
     "id": "DEV-20261224-6c5dcbb",
     "date": "2026-12-24",
     "title": "Include masked recipient in legacy notification failure diagnostics",
