@@ -11,6 +11,17 @@
     "updatedAt": "2026-12-23T08:04:21.855Z"
   },
   {
+    "id": "DEV-20261223-e485272",
+    "date": "2026-12-23",
+    "title": "Use uploaded branded JPEG for social previews",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Use uploaded branded JPEG for social previews",
+    "details": "Automatic entry from commit e485272. Changed files: index.html.",
+    "commit": "e485272ac951355c69c313206de3372d2cbd0379",
+    "updatedAt": "2026-12-23T15:41:22.345Z"
+  },
+  {
     "id": "DEV-20261223-db059b9",
     "date": "2026-12-23",
     "title": "Fix Detail Cost Estimate subscription flow",
