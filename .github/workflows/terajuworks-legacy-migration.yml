@@ -1,27 +1,7 @@
 name: TerajuWorks Legacy Account Migration
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/terajuworks-legacy-migration.yml'
   workflow_dispatch:
-    inputs:
-      operation:
-        description: "Choose one staged operation"
-        required: true
-        type: choice
-        options:
-          - audit
-          - preview
-          - import
-          - send-one
-          - send-batch
-      batch_limit:
-        description: "Number of activation emails for send-batch only (1-25)"
-        required: false
-        default: "10"
-        type: string
 
 permissions:
   contents: read
