@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "workers/auth/**"
+      - "tests/**"
       - ".github/workflows/terajuworks-auth-check.yml"
   push:
     branches: [main]
@@ -17,4 +18,4 @@ jobs:
         with:
           node-version: 22
       - run: node --check workers/auth/src/index.js
-      - run: node --test tests/terajuworks-oauth-state.test.js
+      - run: node --test tests/*.test.js
