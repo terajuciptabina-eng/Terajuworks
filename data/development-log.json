@@ -99,6 +99,17 @@
     "updatedAt": "2026-12-23T14:58:25.240Z"
   },
   {
+    "id": "DEV-20261223-531a0b7",
+    "date": "2026-12-23",
+    "title": "Add TerajuWorks social preview and installable app metadata",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "Add TerajuWorks social preview and installable app metadata",
+    "details": "Automatic entry from commit 531a0b7. Changed files: images/terajuworks-app-icon.svg, images/terajuworks-social-preview.svg, index.html, site.webmanifest.",
+    "commit": "531a0b76d8674f2278e035720a71ca027afa7bd4",
+    "updatedAt": "2026-12-23T15:24:43.677Z"
+  },
+  {
     "id": "DEV-20261223-469716e",
     "date": "2026-12-23",
     "title": "Clarify README covers complete TerajuWorks source (#24)",
