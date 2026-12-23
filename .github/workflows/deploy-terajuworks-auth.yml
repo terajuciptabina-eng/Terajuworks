@@ -30,18 +30,6 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: workers/auth
           command: deploy
-      - name: Configure Resend webhook signing secret when supplied
-        if: ${{ secrets.RESEND_WEBHOOK_SECRET != '' }}
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: workers/auth
-          secrets: |
-            RESEND_WEBHOOK_SECRET
-        env:
-          RESEND_WEBHOOK_SECRET: ${{ secrets.RESEND_WEBHOOK_SECRET }}
-
   deploy-api:
     runs-on: ubuntu-latest
     steps:
