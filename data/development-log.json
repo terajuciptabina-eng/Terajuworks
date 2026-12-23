@@ -209,6 +209,17 @@
     "updatedAt": "2026-12-23T14:20:30.071Z"
   },
   {
+    "id": "DEV-20261223-25780bc",
+    "date": "2026-12-23",
+    "title": "Prevent automatic retries while sending legacy email batches",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Prevent automatic retries while sending legacy email batches",
+    "details": "Automatic entry from commit 25780bc. Changed files: admin-legacy-migration.html.",
+    "commit": "25780bc33f6d6e45fd8621bd909cf7f37344a9fc",
+    "updatedAt": "2026-12-23T15:48:04.339Z"
+  },
+  {
     "id": "DEV-20261223-1407f68",
     "date": "2026-12-23",
     "title": "Require manual dispatch for production operations (#18)",
