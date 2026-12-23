@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261223-b30bff5",
+    "date": "2026-12-23",
+    "title": "Add Admin Payment Methods page",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Add Admin Payment Methods page",
+    "details": "Automatic entry from commit b30bff5. Changed files: admin-payment-methods.html, admin.html.",
+    "commit": "b30bff5c8f3852a1c47a140bea6a284547435ed6",
+    "updatedAt": "2026-12-23T07:19:34.161Z"
+  },
+  {
     "id": "DEV-20261222-fe76461",
     "date": "2026-12-22",
     "title": "fix: avoid loading Malaysian default rates for non-MY markets",
