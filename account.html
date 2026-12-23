@@ -130,8 +130,8 @@
       if(!id.startsWith(expected))throw Error('Account ID does not match the authenticated account type.');
       const response=await fetch(AUTH+'/api/auth?role='+encodeURIComponent(role)+'&id='+encodeURIComponent(id),{credentials:'include',cache:'no-store'});
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.record)throw Error(data.message||'Unable to load registered workspace profile.');
-      record=data.record;
+      if(!response.ok||!data||typeof data!=='object'||!data.profile)throw Error(data.message||'Unable to load registered workspace profile.');
+      record=data;
       renderProfile();
       notice('Account details loaded from your registered workspace.','success');
       await loadSubscription();
