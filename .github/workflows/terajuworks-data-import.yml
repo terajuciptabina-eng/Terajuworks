@@ -1,25 +1,7 @@
 name: TerajuWorks Application Data Migration
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/terajuworks-import-application-data.mjs"
-      - ".github/workflows/terajuworks-data-import.yml"
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "Dry-run or apply the non-account application-data import"
-        required: true
-        type: choice
-        options:
-          - dry-run
-          - apply
-        default: dry-run
-      confirm:
-        description: "Type IMPORT only when intentionally applying the D1 data import"
-        required: false
-        type: string
 
 permissions:
   contents: read
