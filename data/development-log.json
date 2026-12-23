@@ -33,6 +33,17 @@
     "updatedAt": "2026-12-23T07:19:34.161Z"
   },
   {
+    "id": "DEV-20261223-8e28499",
+    "date": "2026-12-23",
+    "title": "Fix API auth proxy secret normalization",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Fix API auth proxy secret normalization",
+    "details": "Automatic entry from commit 8e28499. Changed files: .github/workflows/terajuworks-api-deploy.yml, tests/terajuworks-api-worker.test.js, workers/api/src/index.js.",
+    "commit": "8e28499a8bcf772cda418258dac32c71fffd4265",
+    "updatedAt": "2026-12-23T13:17:48.841Z"
+  },
+  {
     "id": "DEV-20261223-776b2a3",
     "date": "2026-12-23",
     "title": "Complete TerajuWorks frontend README",
