@@ -66,6 +66,17 @@
     "updatedAt": "2026-12-23T07:19:34.161Z"
   },
   {
+    "id": "DEV-20261223-ab18f24",
+    "date": "2026-12-23",
+    "title": "Show actionable delivery failure details in migration admin",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Show actionable delivery failure details in migration admin",
+    "details": "Automatic entry from commit ab18f24. Changed files: admin-legacy-migration.html.",
+    "commit": "ab18f24319fb0509b5279100b8ee2de9f38cbeab",
+    "updatedAt": "2026-12-23T15:56:53.752Z"
+  },
+  {
     "id": "DEV-20261223-9af4dae",
     "date": "2026-12-23",
     "title": "Add controlled batch sending for pending legacy migration emails",
