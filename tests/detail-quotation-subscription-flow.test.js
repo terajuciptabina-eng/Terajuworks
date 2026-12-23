@@ -11,11 +11,12 @@ const [build, renovation, client, api] = await Promise.all([
 
 test("BuildPlanner and RenovationPlanner load the same account subscription gate", () => {
   for (const html of [build, renovation]) {
-    assert.match(html, /src="detailed-quotation-subscription\.js\?v=/);
-    assert.match(html, /openDetailedQuotationPromo\(\)/);
-    assert.match(html, /setDetailedQuotationLocked\((?:type\s*===\s*'detail'|true)\)/);
-    assert.match(html, /setDetailedQuotationLocked\(false\)/);
+    assert.ok(html.includes('src="detailed-quotation-subscription.js?v='));
+    assert.ok(html.includes("openDetailedQuotationPromo()"));
+    assert.ok(html.includes("setDetailedQuotationLocked(false)"));
   }
+  assert.ok(build.includes("setDetailedQuotationLocked(type==='detail')"));
+  assert.ok(renovation.includes("setDetailedQuotationLocked(true)"));
 });
 
 test("expired free promotion UI is not shipped in either planner", () => {
