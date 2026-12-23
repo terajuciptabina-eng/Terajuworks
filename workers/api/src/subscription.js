@@ -20,7 +20,13 @@ async function selectedPaymentMode(env) {
     return row?.mode === "live" ? "live" : "sandbox";
   } catch { return "sandbox"; }
 }
-async function createBill(env, account, orderId, plannerType) {
+export function buildDetailPaymentReturnUrl(plannerType, role, accountId) {
+  const page = plannerType === "renovation" ? "renovationplanner-v2.html" : "buildplanner-v2.html";
+  const params = new URLSearchParams({ subscription_payment: "1", role, audience: role, id: accountId });
+  return "https://terajuworks.hellogomogie.com/" + page + "?" + params.toString();
+}
+
+async function createBill(env, account, orderId, plannerType, role) {
   const g = gateway(env, await selectedPaymentMode(env));
   if (!g.secret || !g.category) throw new Error(g.mode === "sandbox" ? "ToyyibPay Sandbox credentials are not configured." : "ToyyibPay Live credentials are not configured.");
   const payerName = safe(account.full_name, 160) || "TERAJUWORKS User";
@@ -28,7 +34,6 @@ async function createBill(env, account, orderId, plannerType) {
   const payerPhone = safe(account.phone, 30);
   if (!payerEmail) throw new Error("Your account email is missing. Update your TERAJUWORKS profile before payment.");
   if (!payerPhone) throw new Error("Your phone number is missing from your TERAJUWORKS profile. Add it to your profile, then try again.");
-  const returnPage = plannerType === "renovation" ? "renovationplanner-v2.html" : "buildplanner-v2.html";
   const form = new URLSearchParams({
     userSecretKey: g.secret,
     categoryCode: g.category,
@@ -37,7 +42,7 @@ async function createBill(env, account, orderId, plannerType) {
     billPriceSetting: "1",
     billPayorInfo: "1",
     billAmount: String(PRICE_SEN),
-    billReturnUrl: "https://terajuworks.hellogomogie.com/" + returnPage + "?subscription_payment=1",
+    billReturnUrl: buildDetailPaymentReturnUrl(plannerType, role, account.id),
     billCallbackUrl: "https://api.hellogomogie.com/api/subscription-callback",
     billExternalReferenceNo: orderId,
     billTo: payerName,
@@ -174,7 +179,7 @@ export async function handleSubscription(request, env, cors = {}) {
     const orderId = "TWDE-" + crypto.randomUUID().replace(/-/g, "").toUpperCase();
     try {
       const plannerType = body.plannerType === "renovation" ? "renovation" : "build";
-      const bill = await createBill(env, account, orderId, plannerType);
+      const bill = await createBill(env, account, orderId, plannerType, role);
       await env.DB.prepare("INSERT INTO tw_detail_subscription_payments(order_id, account_id, bill_code, amount_sen, gateway_mode, status) VALUES(?,?,?,?,?,'pending')")
         .bind(orderId, accountId, bill.billCode, PRICE_SEN, bill.mode).run();
       return json({ success: true, orderId, billCode: bill.billCode, paymentUrl: bill.paymentUrl, amount: 9.90, currency: "MYR", mode: bill.mode }, 200, cors);

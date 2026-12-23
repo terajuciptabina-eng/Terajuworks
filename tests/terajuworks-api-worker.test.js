@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../workers/api/src/index.js";
-import { transactionMatchesDetailPayment } from "../workers/api/src/subscription.js";
+import { transactionMatchesDetailPayment, buildDetailPaymentReturnUrl } from "../workers/api/src/subscription.js";
 
 test("health verifies D1, R2 and auth service bindings", async () => {
   const env = {
@@ -562,4 +562,19 @@ test("Detail Cost Estimate bill creation uses the Admin-selected ToyyibPay envir
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+
+test("Detail Cost Estimate payment return preserves authenticated workspace role and account ID", () => {
+  const buildUrl = new URL(buildDetailPaymentReturnUrl("build", "homeowner", "HME-20261221-TEST"));
+  assert.equal(buildUrl.pathname, "/buildplanner-v2.html");
+  assert.equal(buildUrl.searchParams.get("subscription_payment"), "1");
+  assert.equal(buildUrl.searchParams.get("role"), "homeowner");
+  assert.equal(buildUrl.searchParams.get("audience"), "homeowner");
+  assert.equal(buildUrl.searchParams.get("id"), "HME-20261221-TEST");
+
+  const renovationUrl = new URL(buildDetailPaymentReturnUrl("renovation", "contractor", "CTR-20261221-TEST"));
+  assert.equal(renovationUrl.pathname, "/renovationplanner-v2.html");
+  assert.equal(renovationUrl.searchParams.get("role"), "contractor");
+  assert.equal(renovationUrl.searchParams.get("id"), "CTR-20261221-TEST");
 });
