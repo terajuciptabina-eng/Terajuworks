@@ -13,8 +13,8 @@ test("BuildPlanner and RenovationPlanner load the same account subscription gate
   for (const html of [build, renovation]) {
     assert.match(html, /src="detailed-quotation-subscription\.js\?v=/);
     assert.match(html, /openDetailedQuotationPromo\(\)/);
-    assert.match(html, /setDetailedQuotationLocked\\(true\\)/);
-    assert.match(html, /setDetailedQuotationLocked\\(false\\)/);
+    assert.match(html, /setDetailedQuotationLocked\(true\)/);
+    assert.match(html, /setDetailedQuotationLocked\(false\)/);
   }
 });
 
