@@ -23,6 +23,11 @@ async function selectedPaymentMode(env) {
 async function createBill(env, account, orderId, plannerType) {
   const g = gateway(env, await selectedPaymentMode(env));
   if (!g.secret || !g.category) throw new Error(g.mode === "sandbox" ? "ToyyibPay Sandbox credentials are not configured." : "ToyyibPay Live credentials are not configured.");
+  const payerName = safe(account.full_name, 160) || "TERAJUWORKS User";
+  const payerEmail = safe(account.email, 180);
+  const payerPhone = safe(account.phone, 30);
+  if (!payerEmail) throw new Error("Your account email is missing. Update your TERAJUWORKS profile before payment.");
+  if (!payerPhone) throw new Error("Your phone number is missing from your TERAJUWORKS profile. Add it to your profile, then try again.");
   const returnPage = plannerType === "renovation" ? "renovationplanner-v2.html" : "buildplanner-v2.html";
   const form = new URLSearchParams({
     userSecretKey: g.secret,
@@ -30,14 +35,14 @@ async function createBill(env, account, orderId, plannerType) {
     billName: "Detail Cost Estimate",
     billDescription: "TERAJUWORKS Detail Cost Estimate subscription 30 days",
     billPriceSetting: "1",
-    billPayorInfo: "0",
+    billPayorInfo: "1",
     billAmount: String(PRICE_SEN),
     billReturnUrl: "https://terajuworks.hellogomogie.com/" + returnPage + "?subscription_payment=1",
     billCallbackUrl: "https://api.hellogomogie.com/api/subscription-callback",
     billExternalReferenceNo: orderId,
-    billTo: safe(account.full_name, 160) || "TERAJUWORKS User",
-    billEmail: safe(account.email, 180),
-    billPhone: safe(account.phone, 30),
+    billTo: payerName,
+    billEmail: payerEmail,
+    billPhone: payerPhone,
     billContentEmail: "0",
     billChargeToCustomer: "0",
     billExpiryDays: "1"
@@ -47,7 +52,10 @@ async function createBill(env, account, orderId, plannerType) {
   });
   const result = await response.json().catch(() => null);
   const billCode = Array.isArray(result) ? safe(result[0]?.BillCode, 100) : "";
-  if (!response.ok || !billCode) throw new Error("ToyyibPay could not create the Sandbox payment bill.");
+  if (!response.ok || !billCode) {
+    const gatewayMessage = result && !Array.isArray(result) ? safe(result.msg || result.message, 240) : "";
+    throw new Error(gatewayMessage || `ToyyibPay could not create the ${g.mode === "sandbox" ? "Sandbox" : "Live"} payment bill.`);
+  }
   return { ...g, billCode, paymentUrl: g.base + "/" + encodeURIComponent(billCode) };
 }
 async function getAccount(env, id) {
