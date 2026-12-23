@@ -88,6 +88,17 @@
     "updatedAt": "2026-12-23T08:06:32.483Z"
   },
   {
+    "id": "DEV-20261223-41aae18",
+    "date": "2026-12-23",
+    "title": "Fix ToyyibPay payer detail prefill and polish checkout UI (#27)",
+    "module": "RenovationPlanner",
+    "status": "Completed",
+    "summary": "Fix ToyyibPay payer detail prefill and polish checkout UI (#27)",
+    "details": "Automatic entry from commit 41aae18. Changed files: buildplanner-v2.html, renovationplanner-v2.html, tests/detail-quotation-subscription-flow.test.js, tests/terajuworks-api-worker.test.js, workers/api/src/subscription.js.",
+    "commit": "41aae18a97565e8aaf47e14c2e224998e5051416",
+    "updatedAt": "2026-12-23T13:53:09.379Z"
+  },
+  {
     "id": "DEV-20261223-398ebd9",
     "date": "2026-12-23",
     "title": "Correct backend ownership references in product README (#22)",
