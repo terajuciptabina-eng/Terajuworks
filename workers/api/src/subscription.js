@@ -97,8 +97,29 @@ async function verifyPayment(env, accountId, billCode, orderId) {
   if (!response.ok || !Array.isArray(transactions)) return { paid: false, message: "ToyyibPay transaction verification is temporarily unavailable." };
   const success = transactions.find(tx => {
     const state = safe(tx.billpaymentStatus ?? tx.status ?? tx.status_id, 30).toLowerCase();
-    const amount = Number(tx.billpaymentAmount ?? tx.amount ?? 0);
-    return (state === "1" || state === "success" || state === "successful") && (amount === PRICE_SEN || amount === 9.9);
+    if (!(state === "1" || state === "success" || state === "successful")) return false;
+
+    // ToyyibPay may return the bill amount in RM (9.90) or sen (990).
+    // When FPX fee is charged on top, billpaymentAmount can include that fee.
+    const rawAmount = Number(tx.billpaymentAmount ?? tx.amount ?? NaN);
+    if (!Number.isFinite(rawAmount)) return false;
+    const grossAmountSen = Number.isInteger(rawAmount) && rawAmount >= 100
+      ? rawAmount
+      : Math.round(rawAmount * 100);
+    let amountMatches = grossAmountSen === PRICE_SEN;
+    const fee = Number(tx.transactionCharge ?? NaN);
+    const chargeOn = safe(tx.chargeOn, 24).toLowerCase();
+    if (!amountMatches && Number.isFinite(fee) && fee >= 0 && chargeOn === "amount") {
+      amountMatches = grossAmountSen - Math.round(fee * 100) === PRICE_SEN;
+    }
+    if (!amountMatches) return false;
+
+    // If ToyyibPay supplies the external reference, it must belong to this order.
+    const externalReference = safe(
+      tx.billExternalReferenceNo ?? tx.order_id ?? tx.orderId ?? tx.externalReferenceNo,
+      100
+    );
+    return !externalReference || externalReference === orderId;
   });
   if (!success) return { paid: false, message: "Payment has not been confirmed by ToyyibPay." };
   const now = new Date().toISOString();
