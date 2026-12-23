@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261224-6c5dcbb",
+    "date": "2026-12-24",
+    "title": "Include masked recipient in legacy notification failure diagnostics",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Include masked recipient in legacy notification failure diagnostics",
+    "details": "Automatic entry from commit 6c5dcbb. Changed files: workers/auth/src/index.js.",
+    "commit": "6c5dcbb1fbcfe2f64fe37aeb9d27102431a9e88b",
+    "updatedAt": "2026-12-23T16:24:48.731Z"
+  },
+  {
     "id": "DEV-20261224-403325e",
     "date": "2026-12-24",
     "title": "Expose raw legacy notification diagnostics in admin",
