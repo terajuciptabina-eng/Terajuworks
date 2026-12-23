@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261223-c6cb9bc",
+    "date": "2026-12-23",
+    "title": "Align market regression tests with active root frontend modules (#21)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Align market regression tests with active root frontend modules (#21)",
+    "details": "Automatic entry from commit c6cb9bc. Changed files: tests/unverified-market-defaults.test.js.",
+    "commit": "c6cb9bce732c8f43bf7126407a62369dbe4c4ec1",
+    "updatedAt": "2026-12-23T08:00:09.377Z"
+  },
+  {
     "id": "DEV-20261223-b30bff5",
     "date": "2026-12-23",
     "title": "Add Admin Payment Methods page",
