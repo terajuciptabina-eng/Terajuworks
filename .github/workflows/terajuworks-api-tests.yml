@@ -22,6 +22,10 @@ on:
       - "TerajuWorks/buildplanner-v2.html"
       - "TerajuWorks/renovationplanner-v2.html"
       - "TerajuWorks/detailed-quotation-subscription.js"
+      - "detailed-quotation-subscription.js"
+      - "buildplanner-v2.html"
+      - "renovationplanner-v2.html"
+      - "tests/detail-quotation-subscription-flow.test.js"
       - "tests/terajuworks-api-worker.test.js"
       - ".github/workflows/terajuworks-api-tests.yml"
 
