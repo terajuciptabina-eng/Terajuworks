@@ -33,6 +33,17 @@
     "updatedAt": "2026-12-23T07:27:50.965Z"
   },
   {
+    "id": "DEV-20261223-00933a0",
+    "date": "2026-12-23",
+    "title": "Move TerajuWorks backend source and operations into product repo (#17)",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Move TerajuWorks backend source and operations into product repo (#17)",
+    "details": "Automatic entry from commit 00933a0. Changed files: .github/workflows/terajuworks-api-deploy.yml, .github/workflows/terajuworks-api-tests.yml, .github/workflows/terajuworks-auth-check.yml, .github/workflows/terajuworks-auth-d1.yml, .github/workflows/terajuworks-auth-deploy.yml, .github/workflows/terajuworks-cloudflare-preflight.yml, .github/workflows/terajuworks-d1-backup.yml, .github/workflows/terajuworks-data-import.yml, .github/workflows/terajuworks-legacy-migration.yml, .github/workflows/terajuworks-r2-provision.yml, README.md, TerajuWorks/detailed-quotation-subscription.js, scripts/terajuworks-import-application-data.mjs, tests/terajuworks-api-worker.test.js, tests/terajuworks-oauth-state.test.js, workers/api/README.md, workers/api/src/admin.js, workers/api/src/calculation-rules.js, workers/api/src/class-management.js, workers/api/src/contractor-market.js, workers/api/src/contractor-rate-market.js, workers/api/src/floor-plan-ai.js, workers/api/src/index.js, workers/api/src/payment.js, workers/api/src/project-control.js, workers/api/src/quotations.js, workers/api/src/rates.js, workers/api/src/records.js, workers/api/src/subscription.js, workers/api/wrangler.toml, workers/auth/README.md, workers/auth/sql/0001_auth.sql, workers/auth/sql/0002_legacy_account_preservation.sql, workers/auth/sql/0003_legacy_activation_tracking.sql, workers/auth/sql/0004_legacy_record_chunks.sql, workers/auth/sql/0005_legacy_migration_settings.sql, workers/auth/sql/0006_application_data_staging.sql, workers/auth/sql/0007_app_record_legacy_owner.sql, workers/auth/sql/0007_detail_subscription.sql, workers/auth/sql/0008_payment_gateway_settings.sql, workers/auth/src/index.js, workers/auth/wrangler.toml.",
+    "commit": "00933a04f8a441015e266cee397a56581ca3a7d3",
+    "updatedAt": "2026-12-23T07:53:30.468Z"
+  },
+  {
     "id": "DEV-20261222-fe76461",
     "date": "2026-12-22",
     "title": "fix: avoid loading Malaysian default rates for non-MY markets",
