@@ -22,6 +22,17 @@
     "updatedAt": "2026-12-23T07:40:49.846Z"
   },
   {
+    "id": "DEV-20261223-740056a",
+    "date": "2026-12-23",
+    "title": "Move TerajuWorks tests and legacy backend archive (#19)",
+    "module": "Cost Estimate",
+    "status": "Completed",
+    "summary": "Move TerajuWorks tests and legacy backend archive (#19)",
+    "details": "Automatic entry from commit 740056a. Changed files: archive/retired-api/README.md, archive/retired-api/admin.js, archive/retired-api/auth.js, archive/retired-api/calculation-rules.js, archive/retired-api/class-management.js, archive/retired-api/contractor-market.js, archive/retired-api/contractor-rate-market.js, archive/retired-api/cors.js, archive/retired-api/floor-plan-ai.js, archive/retired-api/package.json, archive/retired-api/payment.js, archive/retired-api/project-control.js, archive/retired-api/quotations.js, archive/retired-api/rates.js, docs/cloudflare-endpoint-data-inventory.md, docs/cloudflare-migration.md, tests/admin-country-assignment.test.js, tests/admin-insights-api.test.js, tests/auth-country-validation.test.js, tests/contractor-market-country-isolation.test.js, tests/cors-origin.test.js, tests/legacy-country-fail-closed.test.js, tests/project-control-country-isolation.test.js, tests/quotation-country-isolation.test.js, tests/unverified-market-defaults.test.js.",
+    "commit": "740056a4d5565d438e46e954bad6098fe8f19887",
+    "updatedAt": "2026-12-23T07:57:59.611Z"
+  },
+  {
     "id": "DEV-20261223-1407f68",
     "date": "2026-12-23",
     "title": "Require manual dispatch for production operations (#18)",
