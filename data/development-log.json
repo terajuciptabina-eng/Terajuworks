@@ -1,5 +1,16 @@
 [
   {
+    "id": "DEV-20261224-ed7b118",
+    "date": "2026-12-24",
+    "title": "Document and trigger production deployment of legacy cleanup proxy",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Document and trigger production deployment of legacy cleanup proxy",
+    "details": "Automatic entry from commit ed7b118. Changed files: workers/api/src/admin.js.",
+    "commit": "ed7b11856b49069cdb86a513679698d83fdf71c5",
+    "updatedAt": "2026-12-23T16:29:11.873Z"
+  },
+  {
     "id": "DEV-20261224-6c5dcbb",
     "date": "2026-12-24",
     "title": "Include masked recipient in legacy notification failure diagnostics",
