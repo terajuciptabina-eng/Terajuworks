@@ -80,6 +80,32 @@ async function statusFor(env, accountId) {
     canRenew: !active || remainingSeconds <= 5 * 86400
   };
 }
+export function transactionMatchesDetailPayment(tx, orderId, expectedAmountSen = PRICE_SEN) {
+  const state = safe(tx.billpaymentStatus ?? tx.status ?? tx.status_id, 30).toLowerCase();
+  if (!(state === "1" || state === "success" || state === "successful")) return false;
+
+  // ToyyibPay may return the amount in RM or sen. FPX fees charged on top
+  // are included in billpaymentAmount and must be excluded before matching.
+  const rawAmount = Number(tx.billpaymentAmount ?? tx.amount ?? NaN);
+  if (!Number.isFinite(rawAmount)) return false;
+  const grossAmountSen = Number.isInteger(rawAmount) && rawAmount >= 100
+    ? rawAmount
+    : Math.round(rawAmount * 100);
+  let amountMatches = grossAmountSen === expectedAmountSen;
+  const fee = Number(tx.transactionCharge ?? NaN);
+  const chargeOn = safe(tx.chargeOn, 24).toLowerCase();
+  if (!amountMatches && Number.isFinite(fee) && fee >= 0 && chargeOn === "amount") {
+    amountMatches = grossAmountSen - Math.round(fee * 100) === expectedAmountSen;
+  }
+  if (!amountMatches) return false;
+
+  const externalReference = safe(
+    tx.billExternalReferenceNo ?? tx.order_id ?? tx.orderId ?? tx.externalReferenceNo,
+    100
+  );
+  return !externalReference || externalReference === orderId;
+}
+
 async function verifyPayment(env, accountId, billCode, orderId) {
   const payment = await env.DB.prepare(
     "SELECT * FROM tw_detail_subscription_payments WHERE order_id = ? AND bill_code = ? AND account_id = ?"
@@ -95,32 +121,7 @@ async function verifyPayment(env, accountId, billCode, orderId) {
   });
   const transactions = await response.json().catch(() => null);
   if (!response.ok || !Array.isArray(transactions)) return { paid: false, message: "ToyyibPay transaction verification is temporarily unavailable." };
-  const success = transactions.find(tx => {
-    const state = safe(tx.billpaymentStatus ?? tx.status ?? tx.status_id, 30).toLowerCase();
-    if (!(state === "1" || state === "success" || state === "successful")) return false;
-
-    // ToyyibPay may return the bill amount in RM (9.90) or sen (990).
-    // When FPX fee is charged on top, billpaymentAmount can include that fee.
-    const rawAmount = Number(tx.billpaymentAmount ?? tx.amount ?? NaN);
-    if (!Number.isFinite(rawAmount)) return false;
-    const grossAmountSen = Number.isInteger(rawAmount) && rawAmount >= 100
-      ? rawAmount
-      : Math.round(rawAmount * 100);
-    let amountMatches = grossAmountSen === PRICE_SEN;
-    const fee = Number(tx.transactionCharge ?? NaN);
-    const chargeOn = safe(tx.chargeOn, 24).toLowerCase();
-    if (!amountMatches && Number.isFinite(fee) && fee >= 0 && chargeOn === "amount") {
-      amountMatches = grossAmountSen - Math.round(fee * 100) === PRICE_SEN;
-    }
-    if (!amountMatches) return false;
-
-    // If ToyyibPay supplies the external reference, it must belong to this order.
-    const externalReference = safe(
-      tx.billExternalReferenceNo ?? tx.order_id ?? tx.orderId ?? tx.externalReferenceNo,
-      100
-    );
-    return !externalReference || externalReference === orderId;
-  });
+  const success = transactions.find(tx => transactionMatchesDetailPayment(tx, orderId));
   if (!success) return { paid: false, message: "Payment has not been confirmed by ToyyibPay." };
   const now = new Date().toISOString();
   const txRef = safe(success.billpaymentInvoiceNo ?? success.refno ?? success.transaction_id, 120);
