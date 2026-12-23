@@ -43,3 +43,22 @@ test("server subscription entitlement is account-backed and lasts 30 days", () =
   assert.match(api, /tw_detail_subscription_payments/);
   assert.match(api, /datetime\('now','\+30 days'\)/);
 });
+
+
+test("ToyyibPay bill requires payer information and sends the signed-in account details", () => {
+  assert.match(api, /billPayorInfo:\s*"1"/);
+  assert.match(api, /billTo:\s*payerName/);
+  assert.match(api, /billEmail:\s*payerEmail/);
+  assert.match(api, /billPhone:\s*payerPhone/);
+  assert.match(api, /safe\(account\.phone, 30\)/);
+  assert.match(api, /phone number is missing from your TERAJUWORKS profile/i);
+  assert.doesNotMatch(api, /billPayorInfo:\s*"0"/);
+});
+
+test("planner subscription checkout uses a premium responsive payment modal", () => {
+  for (const html of [build, renovation]) {
+    assert.match(html, /tc-detail-payment-premium/);
+    assert.match(html, /linear-gradient\(135deg,#111827/);
+    assert.match(html, /@media\(max-width:520px\)/);
+  }
+});
