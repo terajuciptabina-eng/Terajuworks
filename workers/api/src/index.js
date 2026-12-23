@@ -123,7 +123,12 @@ async function saveAccountRecord(env, account, record) {
 }
 
 async function handleAccountApi(request, env, cors) {
-  if (!env.AUTH_PROXY_SECRET || request.headers.get("X-Teraju-Auth-Proxy-Secret") !== env.AUTH_PROXY_SECRET) {
+  // GitHub Actions secrets may be pasted with surrounding whitespace/newlines.
+  // Normalize both sides before comparing so the gateway secret is consistent
+  // between Wrangler secret upload and the HTTP header.
+  const expectedProxySecret = String(env.AUTH_PROXY_SECRET || "").trim();
+  const suppliedProxySecret = String(request.headers.get("X-Teraju-Auth-Proxy-Secret") || "").trim();
+  if (!expectedProxySecret || suppliedProxySecret !== expectedProxySecret) {
     return responseJson({ message: "Authenticated gateway required." }, 401, cors);
   }
 
