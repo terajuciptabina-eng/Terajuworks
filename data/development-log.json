@@ -33,6 +33,17 @@
     "updatedAt": "2026-12-23T16:24:48.731Z"
   },
   {
+    "id": "DEV-20261224-65184e1",
+    "date": "2026-12-24",
+    "title": "Trigger combined production deployment for legacy email cleanup",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Trigger combined production deployment for legacy email cleanup",
+    "details": "Automatic entry from commit 65184e1. Changed files: workers/auth/src/index.js.",
+    "commit": "65184e101c007e4add6989077392ac2bc39b4e29",
+    "updatedAt": "2026-12-23T16:30:06.584Z"
+  },
+  {
     "id": "DEV-20261224-4aa4773",
     "date": "2026-12-24",
     "title": "Fix bounce hash matching and bind cleanup deletion to preview",
