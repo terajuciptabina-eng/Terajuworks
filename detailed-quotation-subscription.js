@@ -52,10 +52,10 @@
     if (price) price.textContent = PRICE + " / 30 days";
     if (note) note.textContent = "One account subscription unlocks Detail Cost Estimate in BuildPlanner and RenovationPlanner. Simple Cost Estimate remains free.";
     const desc = el.querySelector(".p-6 > p.mt-5");
-    if (desc) desc.textContent = "Manual renewal. No automatic debit. Access remains active for ${SUBSCRIPTION_DAYS} days after successful payment.";
+    if (desc) desc.textContent = `Manual renewal. No automatic debit. Access remains active for ${SUBSCRIPTION_DAYS} days after successful payment.`;
     const button = $("paymentProceedButton");
     if (button) {
-      button.textContent = "Continue to ToyyibPay Sandbox";
+      button.textContent = "Continue to ToyyibPay";
       button.onclick = window.startDetailedQuotationPayment;
       button.disabled = false;
     }
@@ -220,7 +220,7 @@
       location.assign(result.paymentUrl);
     } catch (error) {
       showError(error.message);
-      if (button) { button.disabled = false; button.textContent = "Continue to ToyyibPay Sandbox"; }
+      if (button) { button.disabled = false; button.textContent = "Continue to ToyyibPay"; }
     } finally {
       busy = false;
     }
@@ -263,7 +263,7 @@
     statusRefreshTimer = window.setInterval(() => refreshSubscriptionStatus().catch(() => {}), 60000);
     const button = $("paymentProceedButton");
     if (button) {
-      button.textContent = "Continue to ToyyibPay Sandbox";
+      button.textContent = "Continue to ToyyibPay";
       button.onclick = window.startDetailedQuotationPayment;
     }
   });
