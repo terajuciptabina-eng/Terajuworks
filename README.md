@@ -1,6 +1,6 @@
 # TerajuWorks — Frontend
 
-The standalone static frontend repository for **TerajuWorks**, the construction planning and project-management technology product developed by Teraju Ciptabina Resources.
+The complete source repository for **TerajuWorks**, the construction planning and project-management technology product developed by Teraju Ciptabina Resources.
 
 - **Production:** https://terajuworks.hellogomogie.com/
 - **Repository:** https://github.com/terajuciptabina-eng/Terajuworks
@@ -11,7 +11,7 @@ The standalone static frontend repository for **TerajuWorks**, the construction 
 - **API:** https://api.hellogomogie.com
 - **Authentication:** https://auth.hellogomogie.com
 
-This repository contains the browser-facing application: HTML pages, CSS, JavaScript, images and shared frontend components. It is deliberately a static frontend. Authentication, authorization, database operations, payment callbacks and private file operations are handled by the Cloudflare backend; do not add Vercel/serverless API routes to this repository.
+This repository contains the complete TerajuWorks product source: static frontend, Cloudflare API Worker, Auth Worker, D1 migrations, regression tests and GitHub Actions workflows. The frontend remains static on GitHub Pages; backend services run on Cloudflare Workers. Do not add Vercel/serverless API routes.
 
 ## 1. Product overview
 
@@ -162,7 +162,7 @@ Browser
 
 GitHub is the source-code and deployment control plane, not the live application database. Production records are stored in D1; private files are stored in R2.
 
-The backend source and deployment workflows are maintained in `terajuciptabina-eng/terajuciptabina`, principally under `workers/api/`, `workers/auth/` and `.github/workflows/`. Read the relevant Worker README before changing backend contracts.
+Backend source and deployment workflows are maintained in this repository under `workers/api/`, `workers/auth/` and `.github/workflows/`. Read the relevant Worker README before changing backend contracts.
 
 ## 5. Authentication, security and data rules
 
@@ -217,7 +217,7 @@ node --test tests/terajuworks-api-worker.test.js
 - Do not move the corporate website or change its domain from this repository.
 - Do not reintroduce Vercel or Vercel serverless functions.
 - Do not move the `latest-working` baseline unless explicitly requested.
-- Do not merge frontend work into the backend repository just because both are part of the same product.
+- Keep all TerajuWorks frontend and backend source in this repository; do not move TerajuWorks code back into the corporate website repository.
 - Do not change production payment mode to Live without explicit approval.
 - Do not alter Archicad Class payment configuration while changing Detail Cost Estimate.
 
@@ -226,7 +226,7 @@ node --test tests/terajuworks-api-worker.test.js
 | Purpose | Repository / URL |
 |---|---|
 | TerajuWorks frontend (this repository) | https://github.com/terajuciptabina-eng/Terajuworks |
-| TerajuWorks backend and Worker source | https://github.com/terajuciptabina-eng/terajuciptabina |
+| TerajuWorks backend and Worker source | https://github.com/terajuciptabina-eng/Terajuworks |
 | TerajuWorks production frontend | https://terajuworks.hellogomogie.com/ |
 | Auth gateway | https://auth.hellogomogie.com |
 | API | https://api.hellogomogie.com |
@@ -235,6 +235,6 @@ node --test tests/terajuworks-api-worker.test.js
 ## 10. Documentation boundaries
 
 - This README documents the TerajuWorks frontend, its pages, shared modules, production architecture and frontend/backend boundaries.
-- The backend repository README documents the company website repository and its co-located Worker source.
+- `workers/api/README.md` and `workers/auth/README.md` document the production Workers, bindings, secrets and deployment.
 - `workers/api/README.md` documents API routes, bindings, secrets and API deployment.
 - `workers/auth/README.md` documents authentication, session handling, proxy behaviour and Auth Worker deployment.
