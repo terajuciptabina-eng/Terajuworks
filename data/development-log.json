@@ -22,6 +22,17 @@
     "updatedAt": "2026-12-23T16:29:52.627Z"
   },
   {
+    "id": "DEV-20261224-a2c6b69",
+    "date": "2026-12-24",
+    "title": "Fix deployment workflow validation by removing unsupported secrets condition",
+    "module": "Development Control",
+    "status": "Completed",
+    "summary": "Fix deployment workflow validation by removing unsupported secrets condition",
+    "details": "Automatic entry from commit a2c6b69. Changed files: .github/workflows/deploy-terajuworks-auth.yml.",
+    "commit": "a2c6b69b405eb76d0c39af0d8d7bd0ff048398f1",
+    "updatedAt": "2026-12-23T16:32:28.237Z"
+  },
+  {
     "id": "DEV-20261224-6c5dcbb",
     "date": "2026-12-24",
     "title": "Include masked recipient in legacy notification failure diagnostics",
