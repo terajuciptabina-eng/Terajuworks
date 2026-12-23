@@ -66,6 +66,17 @@
     "updatedAt": "2026-12-23T07:19:34.161Z"
   },
   {
+    "id": "DEV-20261223-9af4dae",
+    "date": "2026-12-23",
+    "title": "Add controlled batch sending for pending legacy migration emails",
+    "module": "Admin / Rate Management",
+    "status": "Completed",
+    "summary": "Add controlled batch sending for pending legacy migration emails",
+    "details": "Automatic entry from commit 9af4dae. Changed files: admin-legacy-migration.html.",
+    "commit": "9af4dae5c28cd0721e51435726789d112f367ddc",
+    "updatedAt": "2026-12-23T15:47:54.436Z"
+  },
+  {
     "id": "DEV-20261223-8e680b1",
     "date": "2026-12-23",
     "title": "Add files via upload",
