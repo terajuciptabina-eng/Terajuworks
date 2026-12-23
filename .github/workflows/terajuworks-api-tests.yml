@@ -8,7 +8,10 @@ on:
       - "workers/auth/src/index.js"
       - "TerajuWorks/buildplanner-v2.html"
       - "TerajuWorks/renovationplanner-v2.html"
-      - "TerajuWorks/detailed-quotation-subscription.js"
+      - "detailed-quotation-subscription.js"
+      - "buildplanner-v2.html"
+      - "renovationplanner-v2.html"
+      - "tests/detail-quotation-subscription-flow.test.js"
       - "tests/terajuworks-api-worker.test.js"
       - ".github/workflows/terajuworks-api-tests.yml"
   push:
@@ -40,6 +43,6 @@ jobs:
           node --check workers/api/src/payment.js
           node --check workers/api/src/index.js
           node --check workers/auth/src/index.js
-          node --check TerajuWorks/detailed-quotation-subscription.js
+          node --check detailed-quotation-subscription.js
       - name: Run API Worker regression tests
-        run: node --test tests/terajuworks-api-worker.test.js
+        run: node --test tests/terajuworks-api-worker.test.js tests/detail-quotation-subscription-flow.test.js
