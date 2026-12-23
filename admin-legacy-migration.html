@@ -5,24 +5,16 @@
 <script>const API='https://api.hellogomogie.com/api/admin',KEY='teraju.admin.key',USER='teraju.admin.username';function adminSession(){const username=sessionStorage.getItem(USER)||'',password=sessionStorage.getItem(KEY)||'';if(!username||!password){location.replace('admin.html');throw new Error('Admin session not found.');}return{username,password};}async function legacyAdminRequest(action,method='GET',body){const s=adminSession();const response=await fetch(API+'?legacy-migration=1&action='+encodeURIComponent(action),{method,headers:{'X-Admin-Username':s.username,'X-Admin-Password':s.password,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});const data=await response.json().catch(()=>({message:'Invalid server response.'}));if(!response.ok)throw new Error(data.message||data.error||'Request failed ('+response.status+').');return data;}const counts=document.getElementById('legacyCounts'),message=document.getElementById('legacyStatusMessage'),pause=document.getElementById('legacyPauseToggle'),settingsMessage=document.getElementById('legacySettingsMessage');async function loadLegacyMigration(){message.textContent='Loading migration status…';try{const data=await legacyAdminRequest('status');const labels=[['Total legacy accounts','total'],['Ready to notify','ready'],['Needs review','needs_review'],['Notification accepted','notified'],['Activated','active'],['Password set','with_password']];counts.innerHTML=labels.map(([label,key])=>'<div class="metric"><div class="metric-label">'+label+'</div><div class="metric-value">'+Number(data.counts?.[key]||0).toLocaleString()+'</div></div>').join('');pause.checked=!!data.notificationsPaused;message.textContent='D1 production · Updated '+new Date(data.generatedAt).toLocaleString();}catch(error){message.textContent=error.message;counts.innerHTML='';}}document.getElementById('legacyRefresh').onclick=loadLegacyMigration;
 const notifyButton=document.getElementById('legacyNotify'),notifyMessage=document.getElementById('legacyNotifyMessage');
 notifyButton.onclick=async()=>{
- if(!window.confirm('Send account activation emails to all eligible legacy users who have not yet been notified? Emails will be sent in batches of up to 25.'))return;
- notifyButton.disabled=true;notifyMessage.textContent='Preparing pending notifications…';
- let totalSent=0,totalFailed=0,remaining=null;
+ if(!window.confirm('Send activation emails to the next batch of up to 25 eligible legacy users who have not yet been notified?'))return;
+ notifyButton.disabled=true;notifyMessage.textContent='Sending the next batch…';
  try{
-  for(let batch=0;batch<100;batch++){
-   const result=await legacyAdminRequest('notify','POST',{confirm:true,limit:25});
-   if(result.error)throw new Error(result.error);
-   const sent=Number(result.sent)||0,failed=Number(result.failed)||0;
-   totalSent+=sent;totalFailed+=failed;remaining=Number(result.remaining)||0;
-   notifyMessage.textContent='Sent '+totalSent+' · Failed '+totalFailed+' · Remaining '+remaining;
-   if(remaining===0||sent===0)break;
-  }
-  if(remaining===null)throw new Error('Notification result was not returned.');
+  const result=await legacyAdminRequest('notify','POST',{confirm:true,limit:25});
+  const sent=Number(result.sent)||0,failed=Number(result.failed)||0,remaining=Number(result.remaining)||0;
   notifyMessage.textContent=remaining===0
-   ?'Completed. '+totalSent+' email(s) accepted by the email provider; '+totalFailed+' failed. No pending eligible accounts remain.'
-   :'Stopped safely. '+totalSent+' email(s) accepted; '+totalFailed+' failed; '+remaining+' still pending. Review failures before retrying.';
+   ?'Batch complete. '+sent+' email(s) accepted by the email provider; '+failed+' failed. No eligible accounts remain pending.'
+   :'Batch complete. '+sent+' email(s) accepted by the email provider; '+failed+' failed; '+remaining+' still pending. Send the next batch when ready.';
   await loadLegacyMigration();
- }catch(error){notifyMessage.textContent='Notification stopped: '+error.message+' Sent so far: '+totalSent+'.';}
+ }catch(error){notifyMessage.textContent='Notification failed: '+error.message;}
  finally{notifyButton.disabled=false;}
 };
 document.getElementById('legacySaveSettings').onclick=async()=>{const button=document.getElementById('legacySaveSettings');button.disabled=true;settingsMessage.textContent='Saving…';try{const data=await legacyAdminRequest('settings','POST',{notificationsPaused:pause.checked});pause.checked=data.notificationsPaused;settingsMessage.textContent=data.notificationsPaused?'Activation emails paused.':'Activation emails resumed.';await loadLegacyMigration();}catch(error){settingsMessage.textContent=error.message;}finally{button.disabled=false;}};adminSession();loadLegacyMigration();</script><script src="shared/teraju-button-feedback.js?v=20260929-button-feedback-v1"></script></body></html>
