@@ -77,6 +77,17 @@
     "updatedAt": "2026-12-23T07:57:59.611Z"
   },
   {
+    "id": "DEV-20261223-6855d24",
+    "date": "2026-12-23",
+    "title": "Preserve workspace context after ToyyPay return (#29)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Preserve workspace context after ToyyPay return (#29)",
+    "details": "Automatic entry from commit 6855d24. Changed files: tests/terajuworks-api-worker.test.js, workers/api/src/subscription.js.",
+    "commit": "6855d248f4359c26ebcd7dc7648cfea0a3891feb",
+    "updatedAt": "2026-12-23T14:58:25.240Z"
+  },
+  {
     "id": "DEV-20261223-469716e",
     "date": "2026-12-23",
     "title": "Clarify README covers complete TerajuWorks source (#24)",
