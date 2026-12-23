@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../workers/api/src/index.js";
+import { transactionMatchesDetailPayment } from "../workers/api/src/subscription.js";
 
 test("health verifies D1, R2 and auth service bindings", async () => {
   const env = {
@@ -211,6 +212,25 @@ test("legacy detailed-quotation payment alias is retired and cannot bypass payme
   assert.equal(response.status, 410);
   const body = await response.json();
   assert.match(body.message, /retired/i);
+});
+
+test("Detail Cost Estimate verifies ToyyibPay RM amount and sen amount", () => {
+  assert.equal(transactionMatchesDetailPayment({ billpaymentStatus: "1", billpaymentAmount: "9.90" }, "TWDE-TEST"), true);
+  assert.equal(transactionMatchesDetailPayment({ billpaymentStatus: "1", billpaymentAmount: "990" }, "TWDE-TEST"), true);
+});
+
+test("Detail Cost Estimate verifies successful ToyyibPay amount including customer-paid FPX fee", () => {
+  assert.equal(transactionMatchesDetailPayment({
+    billpaymentStatus: "1", billpaymentAmount: "10.40", transactionCharge: "0.50", chargeOn: "amount"
+  }, "TWDE-TEST"), true);
+});
+
+test("Detail Cost Estimate rejects unsuccessful, wrong-amount and mismatched-order ToyyibPay transactions", () => {
+  assert.equal(transactionMatchesDetailPayment({ billpaymentStatus: "2", billpaymentAmount: "9.90" }, "TWDE-TEST"), false);
+  assert.equal(transactionMatchesDetailPayment({ billpaymentStatus: "1", billpaymentAmount: "12.00" }, "TWDE-TEST"), false);
+  assert.equal(transactionMatchesDetailPayment({
+    billpaymentStatus: "1", billpaymentAmount: "9.90", billExternalReferenceNo: "TWDE-OTHER"
+  }, "TWDE-TEST"), false);
 });
 
 test("Detail Cost Estimate subscription endpoint rejects requests without the Auth Worker proxy", async () => {
