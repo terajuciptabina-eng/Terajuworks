@@ -121,6 +121,17 @@
     "updatedAt": "2026-12-23T16:22:37.818Z"
   },
   {
+    "id": "DEV-20261224-1da5599",
+    "date": "2026-12-24",
+    "title": "Fix logout redirect to workspace selector (#38)",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Fix logout redirect to workspace selector (#38)",
+    "details": "Automatic entry from commit 1da5599. Changed files: auth-github.js, contractor.html, homeowner.html.",
+    "commit": "1da55991dc669ab95d92ca1cae1fe1f9a6ba226c",
+    "updatedAt": "2026-12-24T04:18:03.124Z"
+  },
+  {
     "id": "DEV-20261224-1b52130",
     "date": "2026-12-24",
     "title": "Proxy legacy email cleanup admin actions to Auth Worker",
