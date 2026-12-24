@@ -66,6 +66,17 @@
     "updatedAt": "2026-12-23T16:30:06.584Z"
   },
   {
+    "id": "DEV-20261224-5d8af9d",
+    "date": "2026-12-24",
+    "title": "Enforce strict workspace role isolation",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Enforce strict workspace role isolation",
+    "details": "Automatic entry from commit 5d8af9d. Changed files: auth-github.js, contractor.html, homeowner.html, workers/auth/src/index.js.",
+    "commit": "5d8af9ddfb293c91210d4d776550f579ce1a8904",
+    "updatedAt": "2026-12-24T04:04:01.092Z"
+  },
+  {
     "id": "DEV-20261224-4aa4773",
     "date": "2026-12-24",
     "title": "Fix bounce hash matching and bind cleanup deletion to preview",
