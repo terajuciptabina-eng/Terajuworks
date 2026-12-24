@@ -35,12 +35,7 @@ if(a){
  // into another workspace just because an older OAuth link points there.
  if(String(a.email||"").toLowerCase()!==String(profile.email||"").toLowerCase())return json({error:"The social account email no longer matches its linked TERAJUWORKS account. Sign in with the registered email or contact support."},403);
  if(a.role!==s.role){
-  stage="resolve_selected_workspace_account";
-  const selected=await e.DB.prepare("SELECT * FROM tw_accounts WHERE role=? AND (email=? COLLATE NOCASE OR lower(json_extract(profile_json, '$.email'))=lower(?)) ORDER BY CASE WHEN email=? COLLATE NOCASE THEN 0 ELSE 1 END LIMIT 3").bind(s.role,profile.email,profile.email,profile.email).all();
-  const selectedAccounts=selected.results||[];
-  if(selectedAccounts.length!==1)return json({error:selectedAccounts.length?"More than one account matches this email in the selected workspace. Contact support to verify the correct account.":"This social identity is linked to a different workspace and no matching account exists in the workspace you selected. No workspace switch was made."},409);
-  a=selectedAccounts[0];
-  await e.DB.prepare("UPDATE tw_oauth_identities SET account_id=? WHERE provider=? AND provider_user_id=?").bind(a.id,provider,profile.id).run();
+  return json({error:"This social identity is already linked to the "+a.role+" workspace. It cannot be used to enter the "+s.role+" workspace. No workspace switch was made."},403);
  }
 }else{
  stage="match_existing_email";
