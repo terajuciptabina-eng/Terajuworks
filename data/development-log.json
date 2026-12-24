@@ -44,6 +44,17 @@
     "updatedAt": "2026-12-23T16:32:28.237Z"
   },
   {
+    "id": "DEV-20261224-7797ec7",
+    "date": "2026-12-24",
+    "title": "Retire duplicate legacy workspace pages",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Retire duplicate legacy workspace pages",
+    "details": "Automatic entry from commit 7797ec7. Changed files: TerajuWorks/contractor.html, TerajuWorks/homeowner.html.",
+    "commit": "7797ec7292ddb05c45f449d5f69e42b0113f77fd",
+    "updatedAt": "2026-12-24T04:09:42.620Z"
+  },
+  {
     "id": "DEV-20261224-6c5dcbb",
     "date": "2026-12-24",
     "title": "Include masked recipient in legacy notification failure diagnostics",
