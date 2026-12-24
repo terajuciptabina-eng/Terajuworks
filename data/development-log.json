@@ -33,6 +33,17 @@
     "updatedAt": "2026-12-23T16:29:52.627Z"
   },
   {
+    "id": "DEV-20261224-c946af6",
+    "date": "2026-12-24",
+    "title": "Return to workspace selector after logout",
+    "module": "General",
+    "status": "Completed",
+    "summary": "Return to workspace selector after logout",
+    "details": "Automatic entry from commit c946af6. Changed files: auth-github.js.",
+    "commit": "c946af64b84608d58f2d622cad533131000bf4bd",
+    "updatedAt": "2026-12-24T04:13:18.043Z"
+  },
+  {
     "id": "DEV-20261224-a2c6b69",
     "date": "2026-12-24",
     "title": "Fix deployment workflow validation by removing unsupported secrets condition",
