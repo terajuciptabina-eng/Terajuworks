@@ -527,11 +527,14 @@ ${workspaceUrl}`;
     if (!result.account) throw new Error('No active session');
     const sessionRole = String(result.account.role || '').toLowerCase();
     if (sessionRole && sessionRole !== role) {
-      // A previously authenticated role must not override the workspace the user
-      // explicitly selected. Keep this workspace's sign-in screen visible; signing
-      // in here will replace the shared session cookie with the selected role.
-      setMode('signin');
-      return;
+      // A signed-in account is bound to its registered workspace. Never offer a
+      // cross-workspace sign-in/switch from an active session.
+      if (sessionRole === 'homeowner' || sessionRole === 'contractor') {
+        const ownWorkspace = sessionRole === 'homeowner' ? 'homeowner.html' : 'contractor.html';
+        window.location.replace(new URL(ownWorkspace, location.href).toString());
+        return;
+      }
+      throw new Error('Your account workspace could not be verified. Please sign in again.');
     }
     const sessionId = String(result.account.legacy_account_id || result.account.id || '').toUpperCase();
     const expectedPrefix = role === 'homeowner' ? 'HME-' : 'CTR-';
